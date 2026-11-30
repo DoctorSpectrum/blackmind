@@ -506,7 +506,7 @@ screen psychic_splash(details):
                     linear 0.25:
                         yoffset -5
 
-            image "images/menu/jack_menu.png":
+            image ("images/menu/jack_menu.png" if branch == None else "images/sprites/lloyd_ws_psychic_splash.png"):
                 xalign 1.0
                 yalign 1.0
 
@@ -516,6 +516,7 @@ screen psychic_splash(details):
                     crop (103, 0, 1397, 1300)
                     xoffset 100
                     yoffset 1000
+                    xzoom (1.0 if branch == None else -1.0)
 
                     linear 0.25:
                         alpha 1.0
@@ -530,7 +531,7 @@ screen psychic_splash(details):
                     linear 0.25:
                         yoffset -5
 
-            image "images/sprites/lloyd_psychic_splash.png":
+            image ("images/sprites/lloyd_ws_psychic_splash.png" if branch in ["f", "g"] else "images/sprites/lloyd_psychic_splash.png"):
                 xalign 0.0
                 yalign 0.0
 
@@ -561,12 +562,16 @@ style psychic_splash_lloyd_text is psychic_splash_jack_text:
     xalign 0.975
 
 screen psychic_read():
-    if False:   #Check for Lloyd/Jack
+    default character = "jack" if branch == None or (branch == "e" and day == 4) else "lloyd"
+
+    if character == "lloyd":
         timer 2.25:
             action Hide("psychic_read")
 
-        image "images/menu/ring.png":
-            at ring_mind_read_expand(0, 200)
+        image "images/menu/camera_frame.png"
+
+        #image "images/menu/ring.png":
+        #    at ring_mind_read_expand(0, 200)
     else:
         timer 3.25:
             action Hide("psychic_read")
@@ -602,13 +607,36 @@ screen psychic_read():
                         xsize 0
 
 screen psychic_wipe():
-    timer 2.5:
-        action Hide("psychic_wipe")
+    default character = "jack" if branch == None or (branch == "e" and day == 4) else "lloyd"
 
-    if False:
-        image "images/menu/ring.png":
-            at ring_mind_rewind_pause(0, 200)
+    if character == "lloyd":
+        timer 0.5:
+            action [
+                # TODO: play a camera flash sound
+                Hide("psychic_wipe", white_flash)
+            ]
+
+        image "images/menu/camera_frame_1.png":
+            xanchor 0.5
+            yanchor 0.5
+            at transform:
+                zoom 5.0
+
+                linear 0.25:
+                    zoom 1.0
+                    xoffset 920
+                    yoffset 540
+
+        image "images/menu/camera_frame_2.png":
+            at transform:
+                alpha 0.0
+                pause 0.2
+                linear 0.25:
+                    alpha 1.0
     else:
+        timer 2.5:
+            action Hide("psychic_wipe")
+
         image "gui/icons/nail.png":
             xalign 0.5
             yalign 0.0

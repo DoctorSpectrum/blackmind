@@ -3,8 +3,8 @@ BLACKMIND TODO
         - Delivery Date: 31/12/2027
         - Deliverables:
             - Big tasks:
-                - Psychic powers:
-                    - Different effects for Lloyd
+                - Different psychic effects for Lloyd:
+                    - Mind read: camera shutter effect
                 - Flow chart
                     - Create icons for each node type
                         - Morning
@@ -23,6 +23,7 @@ BLACKMIND TODO
                         - Swap nodes around - e.g. if we do Barbara/Cat/Eddie on A-1, then jump back later and visit Eddie on the first section of the day, it should then be Eddie/Cat/Barbara.
                             If we went to the first node and visited Graves instead, it should then be Graves/Cat/Eddie.
                 - Add in future vision/keywords for all scenes
+                    - Can potentially replace the character variable by reading the current_mind_read_block
                 - Go through all TODOs and updoot/remove them
                 - Finish placeholder CGs
                 - Add in placeholder music
