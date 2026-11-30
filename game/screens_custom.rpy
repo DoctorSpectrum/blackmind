@@ -482,6 +482,7 @@ screen psychic_powers():
                 ]
 
 screen psychic_splash(details):
+    default character = "jack" if branch == None or (branch == "e" and day == 4) else "lloyd"
     timer details["time"]:
         action Hide("psychic_splash")
 
@@ -491,41 +492,73 @@ screen psychic_splash(details):
         background Solid ("#00000066")
 
         text _(details["line"]):
-            color "#F2EE29"
-            font "gui/twoweekendgo-bold.otf"
-            xalign 0.025
-            yalign 0.25
-            size 96
+            style ("psychic_splash_jack_text" if character == "jack" else "psychic_splash_lloyd_text")
             at fade_side_to_side(-10) 
             at transform:
                 rotate -5
 
-        frame:
-            background Solid("#F2EE29")
-            style "title_half_card_right"
-            at transform:
-                yoffset -1080
-                linear 0.25:
-                    yoffset -5
+        if (character == "jack"):
+            frame:
+                background Solid("#F2EE29")
+                style "title_half_card_right"
+                at transform:
+                    yoffset -1080
+                    linear 0.25:
+                        yoffset -5
 
-        image "images/menu/jack_menu.png":
-            xalign 1.0
-            yalign 1.0
+            image "images/menu/jack_menu.png":
+                xalign 1.0
+                yalign 1.0
 
-            at transform:
-                alpha 0.0
-                zoom 0.75
-                crop (103, 0, 1397, 1300)
-                xoffset 100
-                yoffset 1000
+                at transform:
+                    alpha 0.0
+                    zoom 0.75
+                    crop (103, 0, 1397, 1300)
+                    xoffset 100
+                    yoffset 1000
 
-                linear 0.25:
-                    alpha 1.0
-                    yoffset 10
+                    linear 0.25:
+                        alpha 1.0
+                        yoffset 10
+        else:
+            frame:
+                background Solid("#F2EE29")
+                style "title_half_card"
+                xoffset -8
+                at transform:
+                    yoffset 1080
+                    linear 0.25:
+                        yoffset -5
+
+            image "images/sprites/lloyd_psychic_splash.png":
+                xalign 0.0
+                yalign 0.0
+
+                at transform:
+                    alpha 0.0
+                    zoom 0.75
+                    crop (120, 0, 1280, 1300)
+                    xoffset -7
+                    yoffset 1000
+
+                    linear 0.25:
+                        alpha 1.0
+                        yoffset 100
+
     
     if (not config.developer):
         key "K_TAB":
             action NullAction()
+
+style psychic_splash_jack_text:
+    color "#F2EE29"
+    font "gui/twoweekendgo-bold.otf"
+    xalign 0.025
+    yalign 0.25
+    size 96
+
+style psychic_splash_lloyd_text is psychic_splash_jack_text:
+    xalign 0.975
 
 screen psychic_read():
     if False:   #Check for Lloyd/Jack

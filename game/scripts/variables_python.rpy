@@ -56,49 +56,94 @@ init python:
         voice("audio/voice/partials/docherty/docherty_" + line + ".ogg")
 
     def mind_read_line():
-        #In the full version, account for whether we're having Lloyd or Jack read this line
+        character = "jack" if branch == None or (branch == "e" and day == 4) else "lloyd"
+        
         line = random.choice([
             "audio/voice/partials/jack/jack_mind_read_01.ogg",
             "audio/voice/partials/jack/jack_mind_read_02.ogg"
+        ] if character == "jack" else [
+            "audio/voice/partials/jack/jack_mind_read_01.ogg",  # TODO: Updoot with actual lines
+            "audio/voice/partials/jack/jack_mind_read_02.ogg"
         ])
-        voice(line)
-        if (preferences.get_mute("voice") or preferences.get_mixer("voice") < 0.1):
-            return {
-                "time": 2.0,
-                "line": "TELL ME\nWHAT YOU'RE \nTHINKING!"
-            }
-        elif (line == "audio/voice/partials/jack/jack_mind_read_01.ogg"):
-            return {
-                "time": 2.2,
-                "line": "TELL ME\nWHAT YOU'RE \nTHINKING!"
-            }
-        elif (line == "audio/voice/partials/jack/jack_mind_read_02.ogg"):
-            return {
-                "time": 3.2,
-                "line": "YOU CAN'T\nHIDE YOUR\nSECRETS\nFROM ME!"
-            }
+
+        if (character == "jack"):
+            voice(line)     #TODO: Remove this from the block once we have the lines
+            if (preferences.get_mute("voice") or preferences.get_mixer("voice") < 0.1):
+                return {
+                    "time": 2.0,
+                    "line": "TELL ME\nWHAT YOU'RE \nTHINKING!"
+                }
+            elif (line == "audio/voice/partials/jack/jack_mind_read_01.ogg"):
+                return {
+                    "time": 2.2,
+                    "line": "TELL ME\nWHAT YOU'RE \nTHINKING!"
+                }
+            elif (line == "audio/voice/partials/jack/jack_mind_read_02.ogg"):
+                return {
+                    "time": 3.2,
+                    "line": "YOU CAN'T\nHIDE YOUR\nSECRETS\nFROM ME!"
+                }
+        else:
+            if (preferences.get_mute("voice") or preferences.get_mixer("voice") < 0.1):
+                return {
+                    "time": 2.0,
+                    "line": "WHAT'S ON\n YOUR MIND...?"
+                }
+            elif (line == "audio/voice/partials/jack/jack_mind_read_01.ogg"):
+                return {
+                    "time": 2.2,
+                    "line": "WHAT'S ON\n YOUR MIND...?"
+                }
+            elif (line == "audio/voice/partials/jack/jack_mind_read_02.ogg"):
+                return {
+                    "time": 3.2,
+                    "line": "YOUR\n SECRETS\n ARE MINE..."
+                }
 
     def mind_rewind_line():
+        character = "jack" if branch == None or (branch == "e" and day == 4) else "lloyd"
+        
         line = random.choice([
             "audio/voice/partials/jack/jack_mind_wipe_01.ogg",
             "audio/voice/partials/jack/jack_mind_wipe_02.ogg"
+        ] if character == "jack" else [
+            "audio/voice/partials/jack/jack_mind_wipe_01.ogg",  # TODO: Updoot with actual lines
+            "audio/voice/partials/jack/jack_mind_wipe_02.ogg"
         ])
-        voice(line)
-        if (preferences.get_mute("voice") or preferences.get_mixer("voice") < 0.1):
-            return {
-                "time": 2.0,
-                "line": "FORGET ALL\nOF THIS!"
-            }
-        elif (line == "audio/voice/partials/jack/jack_mind_wipe_01.ogg"):
-            return {
-                "time": 2.2,
-                "line": "FORGET ALL\nOF THIS!"
-            }
-        elif (line == "audio/voice/partials/jack/jack_mind_wipe_02.ogg"):
-            return {
-                "time": 2.8,
-                "line": "YOU WILL NOT\nREMEMBER..."
-            }
+
+        if (character == "jack"):
+            voice(line)                 #TODO: Remove from this block once we have actual lines
+            if (preferences.get_mute("voice") or preferences.get_mixer("voice") < 0.1):
+                return {
+                    "time": 2.0,
+                    "line": "FORGET ALL\nOF THIS!"
+                }
+            elif (line == "audio/voice/partials/jack/jack_mind_wipe_01.ogg"):
+                return {
+                    "time": 2.2,
+                    "line": "FORGET ALL\nOF THIS!"
+                }
+            elif (line == "audio/voice/partials/jack/jack_mind_wipe_02.ogg"):
+                return {
+                    "time": 2.8,
+                    "line": "YOU WILL NOT\nREMEMBER..."
+                }
+        else:
+            if (preferences.get_mute("voice") or preferences.get_mixer("voice") < 0.1):
+                return {
+                    "time": 2.0,
+                    "line": "EMPTY\n YOUR MIND!"
+                }
+            elif (line == "audio/voice/partials/jack/jack_mind_wipe_01.ogg"):
+                return {
+                    "time": 2.2,
+                    "line": "EMPTY\n YOUR MIND!"
+                }
+            elif (line == "audio/voice/partials/jack/jack_mind_wipe_02.ogg"):
+                return {
+                    "time": 2.8,
+                    "line": "YOUR\n MIND\n GROWS\n HAZY..."
+                }
 
     def unlock_music(handle):
         tracks = list(filter(lambda x: x["handle"] == handle, persistent.music_tracks))
