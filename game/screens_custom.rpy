@@ -565,13 +565,79 @@ screen psychic_read():
     default character = "jack" if branch == None or (branch == "e" and day == 4) else "lloyd"
 
     if character == "lloyd":
-        timer 2.25:
+        timer 1.2:
             action Hide("psychic_read")
 
-        image "images/menu/camera_frame.png"
+        image "images/menu/shutter.png":            
+            xoffset 600
+            yoffset -200
+            at transform:
+                linear 1.0:
+                    xoffset -465
+                    yoffset 200
+                linear 0.2:
+                    alpha 0.0
 
-        #image "images/menu/ring.png":
-        #    at ring_mind_read_expand(0, 200)
+        image "images/menu/shutter.png":
+            xoffset 950
+            yoffset -270
+            at transform:
+                rotate 60
+
+                linear 1.0:
+                    yoffset -190
+                    xoffset -485
+                linear 0.2:
+                    alpha 0.0
+
+        image "images/menu/shutter.png":
+            xoffset 830
+            yoffset 290
+            at transform:
+                rotate 120
+
+                linear 1.0:
+                    yoffset -200
+                    xoffset -465
+                linear 0.2:
+                    alpha 0.0
+
+        image "images/menu/shutter.png":
+            xoffset 250
+            yoffset 480
+            at transform:
+                rotate 180
+
+                linear 1.0:
+                    yoffset -200
+                    xoffset 465
+                linear 0.2:
+                    alpha 0.0
+
+        image "images/menu/shutter.png":
+            xoffset -175
+            yoffset 200
+            at transform:
+                rotate -120
+
+                linear 1.0:
+                    yoffset 200
+                    xoffset 465
+                linear 0.2:
+                    alpha 0.0
+
+        image "images/menu/shutter.png":
+            xoffset -175
+            yoffset -300
+            at transform:
+                rotate -60
+
+                linear 1.0:
+                    yoffset 435
+                    xoffset 170
+                linear 0.2:
+                    alpha 0.0
+        
     else:
         timer 3.25:
             action Hide("psychic_read")
