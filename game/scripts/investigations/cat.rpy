@@ -1112,7 +1112,7 @@ label cat_c_4_rewind:
     $ current_thought = "cat_thought_141"
     show screen psychic_powers
     cat "Hello, Lloyd."
-    scene cg7_0 with slow_dissolve
+    scene cg8_0 with slow_dissolve
     lloyd_narrating neutral "I don’t know how long I’ve been knocked out for.[wait_1] I try to move but the ropes are too tight."
     lloyd_narrating neutral "All that I can do for now is talk."
     scene library_night with slow_dissolve
@@ -1132,7 +1132,7 @@ label cat_c_4_rewind:
     cat "You’re working with Sergei’s killer.[wait_1] You led them to him."
     lloyd_narrating neutral "Cat reaches into a bag." 
     lloyd_narrating neutral "I don’t know what I’m expecting to see, but it isn’t what she pulls out next."
-    scene cg7_1 with slow_dissolve
+    scene cg8_1 with slow_dissolve
     cat "I can’t undo what you did to him.[wait_1] But I can avenge him."
     lloyd scared "W-wait, Cat![wait_1] I’m –[wait_05] I’m not working with Sergei’s killer!"
     cat "You were asking all sorts of questions about Sergei...[wait_1]trying to find out about him."

@@ -677,9 +677,8 @@ label branch_a_b_4_4:
     lloyd_narrating neutral "It’s the last thought that goes through my head before the bullet follows."
     hide screen psychic_powers
     $ play_sound("gunshot.mp3", transition=white_flash)
-    scene cg5_0 with slow_dissolve
+    scene cg6_0 with slow_dissolve
     
-    # Ending A/B, display how to get to the next branch
     if (branch == "a"):
         call screen ending_screen("ENDING A", "Lloyd was killed by the man in black.", "On Day 3, visit the bar. Read the bartender's mind when she describes the visitor she had.")
     else:
