@@ -611,7 +611,7 @@ label graves_a_4_rewind:
     graves "And that’s how you know that it’s worth doing."
     graves "Not that –[wait_05] not that we should have guilt motivating us a lot of the time, but if we –[wait_05] if you know that something’s the right thing to do, then why shouldn’t you –[wait_05] why not do it?"
     lloyd_narrating neutral "Graves leans against his desk as though a weight has come off his shoulders.[wait_1] For the first time since I’ve met him, he removes his sunglasses."
-    scene cg4_0 with slow_dissolve
+    scene cg5_0 with slow_dissolve
     $ current_thought = "graves_thought_110"
     graves "In this job I sometimes –[wait_05] there’s a lot of pressure, a lot of the time, to make progress and find stuff out."
     graves "Sometimes I get really stressed out, and I often feel that I’m not –[wait_05] that I should be doing things differently, or that I’m not getting things done as efficiently as I should."

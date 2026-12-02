@@ -224,7 +224,7 @@ label branch_c_2_4:
         lloyd_narrating neutral "Fortunately for me, the library is still open despite the hour."
         lloyd_narrating neutral "I wander around for a few minutes, trying to find Cat.[wait_1] I assumed that she would be here, but now that I’m here it occurs to me that her shift may have ended earlier."
         lloyd_narrating neutral "I begin my second lap of the silent library when I see something that takes me by surprise."
-        scene cg6_0 with slow_dissolve
+        scene cg7_0 with slow_dissolve
         lloyd_thinking thinking "It’s the man in the loud suit![wait_1] And it’s telling me where to find him!"
         lloyd_narrating neutral "According to the flyer, the man’s name is Sergei Maskelyne, and he’s performing a “one-of-a-kind magic act” tonight."
         lloyd_narrating neutral "I don’t know whether the flyer was here during the day and I missed it, or whether it was placed up after I left."
@@ -265,7 +265,7 @@ label branch_c_2_4_eddie_rewind:
     lloyd neutral "Eddie, I –"
     eddie "Save it.[wait_1] The faster we get this over with, the sooner I can get back to the important shit."
     lloyd_narrating neutral "Eddie unfolds a piece of paper and passes it over to me."
-    scene cg6_0 with slow_dissolve
+    scene cg7_0 with slow_dissolve
     $ current_thought = "eddie_thought_150"
     eddie "This is the guy you wanted me to find, right?[wait_1] Sergei Maskelyne?"
     lloyd neutral "Yes.[wait_1] It’s a perfect match."
@@ -303,7 +303,7 @@ label branch_c_2_4_graves_rewind:
     lloyd neutral "Thank you, Graves, but I’d much rather hear whether you’ve discovered anything about the man in the loud suit."
     lloyd_thinking thinking "Because if you haven’t, I need to get out of here and seek a different source of information."
     graves "No worries, Lloyd.[wait_1] Take a squiz at this –[wait_05] look familiar?"
-    scene cg6_0 with slow_dissolve
+    scene cg7_0 with slow_dissolve
     lloyd_thinking thinking "It’s a perfect match for the man in the loud suit.[wait_1] It’s advertising a magic act of some kind."
     $ current_thought = "graves_thought_162"
     graves "If this is your guy, his name is Sergei Maskelyne.[wait_1] Apparently he’s playing at a venue up north tonight."
@@ -689,7 +689,7 @@ label lloyd_pdf_interjection_5:
     lloyd_narrating neutral "I thought that I would be able to stay out of the firing line for at least a few more days."
     lloyd_narrating neutral "But if the killer is tracking people with his abilities, then there’s no telling how long it will take for him to target me."
     lloyd_thinking thinking "There’s only one thing that I can do now."
-    scene cg8_0 with slow_dissolve
+    scene cg9_0 with slow_dissolve
     lloyd_narrating neutral "I hurriedly pack the essentials into my bags and exit my apartment."
     lloyd_narrating neutral "I don’t know where I’m going, but I can’t stay in this city for as long as the killer is active."
     lloyd_narrating neutral "Another person with psychic abilities might be targeted in my stead, but I can’t worry about them."

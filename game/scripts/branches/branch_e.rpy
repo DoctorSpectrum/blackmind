@@ -37,7 +37,7 @@ label branch_e_3_4:
     $ rewind_point = "branch_d_3_4_eddie_docherty_rewind"
     show screen psychic_powers
     eddie "You’re welcome, Chen."
-    scene cg9_1 with slow_dissolve
+    scene cg10_1 with slow_dissolve
     lloyd_narrating neutral "I’m not listening to Eddie."
     lloyd_narrating neutral "A pool of red is spreading below Docherty.[wait_1] His top is already soaked through with blood."
     lloyd_narrating neutral "Eddie has turned out to be a fantastic shot with his gun.[wait_1] Docherty won’t survive for long."
@@ -67,7 +67,7 @@ label branch_e_3_4:
     docherty "{size=-8}Don’t trust...[wait_1]anyone...[wait_1]His...[wait_1]control...{/size}"
     lloyd_narrating neutral "Docherty erupts into a coughing fit then, spraying both Eddie and myself with blood.[wait_1] I don’t care about it; I just want answers."
     lloyd_narrating neutral "But it’s too late."
-    scene cg9_0 with slow_dissolve
+    scene cg10_0 with slow_dissolve
     lloyd_narrating neutral "Docherty has breathed his last."
     scene office_interview_room with slow_dissolve
     $ swap_sprites("eddie_angry")
@@ -96,7 +96,7 @@ label branch_e_4_0:
     $ branch = "e"
     $ day = 4
     call screen chapter_breaks("FRIDAY", "Lloyd went to bed determined to find out who Killian Morgensen is.\n\nThe next day, it isn’t Lloyd who wakes up in his body.")
-    scene cg11_0 with slow_dissolve
+    scene cg12_0 with slow_dissolve
     jack_possessing_thinking smug "I’m pretty damn good." (name="???")
     jack_possessing_thinking smug "Who else would feel their psychic abilities transferring into another person’s body as the life started bleeding out of them, and think to push the rest of their mind along with them?" (name="???")
     jack_possessing_thinking smug "Who else would be able to hide in the back of the new host’s mind without being noticed?" (name="???")
@@ -177,7 +177,7 @@ label branch_e_4_4:
     # TODO: Use powers to kill Killian
     hide screen psychic_powers
     hide killian_despairing
-    scene cg12_0 with slow_dissolve
+    scene cg13_0 with slow_dissolve
     jack_possessing_thinking worried "Whoo...[wait_05]all that energy at once...[wait_05]put a bit of strain on Lloyd’s body...[wait_05]but I’m alright...[wait_05]I think."
     jack_possessing_thinking worried "I’ve done what I needed to...[wait_05]wiped out Killian’s mind completely..."
     jack_possessing_thinking worried "He probably would have blocked it...[wait_05]but he let his guard down around me..."

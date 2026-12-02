@@ -27,7 +27,7 @@ label branch_d_2_4_rewind:
     barbara "Oh, right![wait_1] As a matter of fact, you’re in luck!"
     barbara "Take a look at this."
     lloyd_narrating neutral "She fumbles around for a few moments before finding a folded up piece of paper in her breast pocket."
-    scene cg6_0 with slow_dissolve
+    scene cg7_0 with slow_dissolve
     $ current_thought = "barbara_thought_232"
     barbara "Does this look like the right guy to you?"
     lloyd_narrating neutral "It’s a perfect match."
@@ -156,7 +156,7 @@ label branch_d_2_4_rewind:
     lloyd_thinking thinking "Someone might stop him before he leaves the building.[wait_1] I’ve got to reach Sergei while there’s still time."
     lloyd_narrating neutral "I run backstage and try to find Sergei.[wait_1] It doesn’t take me too long."
     lloyd_narrating neutral "All that I need to do is follow the stench of blood."
-    scene cg3_2 with slow_dissolve
+    scene cg4_0 with slow_dissolve
     lloyd_narrating scared "Blood drips down Sergei’s suit, dripping a dull red pattern into the floor."
     lloyd_narrating scared "The blood is clearly fresh and still oozing out of his chest.[wait_1] The thing that sticks out to me is how wet it all is."
     lloyd_narrating scared "Most day-to-day injuries bleed briefly before the wound seals itself up.[wait_1] This wound won’t dry or stop bleeding for a long time."
@@ -370,7 +370,7 @@ label branch_d_3_4_eddie_safety:
     hide screen psychic_powers
     lloyd_thinking thinking "But how did he avoid getting shot?[wait_1] And why didn’t the gunman fire any more bullets once Eddie left?"
     lloyd_narrating neutral "I’m not going to find answers to my questions in here.[wait_1] I follow Eddie into the office."
-    scene cg9_0 with slow_dissolve
+    scene cg10_0 with slow_dissolve
     lloyd_narrating neutral "Unsurprisingly, the shooter was Docherty.[wait_1] He’s the only person that I know with a gun who has committed murder before."
     lloyd_narrating neutral "He probably wanted to silence me since I saw him last night."
     lloyd_thinking thinking "But then how did he know that I was here?"
@@ -472,7 +472,7 @@ label branch_d_4_4:
     eddie "Of course I do."
     eddie "It was obvious from the way you were sticking your nose into my plans.[wait_1] You almost ruined them, too."
     lloyd scared "Your plans?[wait_1] But –[wait_05] but Docherty was –"
-    scene cg10_0 with slow_dissolve
+    scene cg11_0 with slow_dissolve
     eddie "Don’t you get it?[wait_1] Docherty wasn’t acting on his own."
     eddie "A man like him, working with such precision and care?[wait_1] Don’t be ridiculous."
     eddie "He was under my control the entire time."

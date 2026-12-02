@@ -213,7 +213,7 @@ label branch_f_4_4:
     lloyd_ws_thinking worried "What?!"
     lloyd_ws_narrating worried "Killian reaches for the gun and has it in his hand before I can do anything."
     hide killian_cold
-    scene cg13_0 with slow_dissolve
+    scene cg14_0 with slow_dissolve
     killian "You really shouldn’t look so surprised, Lloyd.[wait_1] You were practically screaming your thoughts at me."
     killian "You should learn how to ward your mind.[wait_1] Or, rather, if you weren’t about to die, you should."
     lloyd_ws neutral "You’d rather shoot me than debate, huh?"
@@ -429,7 +429,7 @@ label branch_g_4_4:
     lloyd_ws_narrating neutral "I follow Killian inside."
     scene black_bg with slow_dissolve
     lloyd_ws_narrating neutral "What I find next is a complete surprise."
-    scene cg14_0 with slow_dissolve
+    scene cg15_0 with slow_dissolve
     unknown "SURPRISE!" (name="Everyone")
     lloyd_ws friendly "Aww, guys.[wait_1] How did you know that it was my birthday?"
     barbara "Jack told us![wait_1] He found all sorts of information while he was in your head."
@@ -448,5 +448,5 @@ label branch_g_4_4:
     unknown "Ready!" (name="Everyone")
     eddie "Three...[wait_05]two...[wait_05]one..."
     unknown "CHEESE!" (name="Everyone")
-    scene cg15_0 with slow_dissolve
+    scene cg16_0 with slow_dissolve
     call screen ending_screen("ENDING G", "Lloyd had the best birthday ever!")
