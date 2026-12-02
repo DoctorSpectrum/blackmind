@@ -574,7 +574,7 @@ screen psychic_read():
             at transform:
                 linear 1.0:
                     xoffset -465
-                    yoffset 200
+                    yoffset -150
                 linear 0.2:
                     alpha 0.0
 
@@ -585,8 +585,8 @@ screen psychic_read():
                 rotate 60
 
                 linear 1.0:
-                    yoffset -190
                     xoffset -485
+                    yoffset -540
                 linear 0.2:
                     alpha 0.0
 
@@ -597,8 +597,8 @@ screen psychic_read():
                 rotate 120
 
                 linear 1.0:
-                    yoffset -200
                     xoffset -465
+                    yoffset -550
                 linear 0.2:
                     alpha 0.0
 
@@ -609,8 +609,8 @@ screen psychic_read():
                 rotate 180
 
                 linear 1.0:
-                    yoffset -200
                     xoffset 465
+                    yoffset -550
                 linear 0.2:
                     alpha 0.0
 
@@ -621,8 +621,8 @@ screen psychic_read():
                 rotate -120
 
                 linear 1.0:
-                    yoffset 200
                     xoffset 465
+                    yoffset -150
                 linear 0.2:
                     alpha 0.0
 
@@ -633,8 +633,8 @@ screen psychic_read():
                 rotate -60
 
                 linear 1.0:
-                    yoffset 435
                     xoffset 170
+                    yoffset 85
                 linear 0.2:
                     alpha 0.0
         
@@ -1290,96 +1290,98 @@ screen flow_chart():
                     yoffset offset
                     zoom zoom_level
 
-                vbox:
-                    hbox:
-                        xsize 960
-                        spacing 0
+                text _("Grid of 13 x 47")
 
-                        frame:
-                            background None
-                            xalign 0.0
-                            xsize 0
+                #vbox:
+                #    hbox:
+                #        xsize 960
+                #        spacing 0
 
-                            text _("PROLOGUE"):
-                                color "#000"
-                                font "gui/chubhand.ttf"
-                                size 96
+                #        frame:
+                #            background None
+                #            xalign 0.0
+                #            xsize 0
+
+                #            text _("PROLOGUE"):
+                #                color "#000"
+                #                font "gui/chubhand.ttf"
+                #                size 96
                         
-                        vbox:
-                            xalign 1.0
-                            yoffset 60
-                            xsize 98
-                            spacing 10
+                #        vbox:
+                #            xalign 1.0
+                #            yoffset 60
+                #            xsize 98
+                #            spacing 10
 
-                            frame: 
-                                background Solid("#000")
-                                xsize 70
-                                ysize 70
-                                padding (6, 6, 6, 6)
-                                at transform:
-                                    rotate -45
+                #            frame: 
+                #                background Solid("#000")
+                #                xsize 70
+                #                ysize 70
+                #                padding (6, 6, 6, 6)
+                #                at transform:
+                #                    rotate -45
 
-                                imagebutton:
-                                    idle Solid("#F2EE29")
-                                    hover Solid("#D1CE21")
-                                    action SetScreenVariable("loaded_node", "prologue_1")
+                #                imagebutton:
+                #                    idle Solid("#F2EE29")
+                #                    hover Solid("#D1CE21")
+                #                    action SetScreenVariable("loaded_node", "prologue_1")
                                         
-                            image Solid("#000"):
-                                xsize 5
-                                ysize 125
-                                xalign 0.5
+                #            image Solid("#000"):
+                #                xsize 5
+                #                ysize 125
+                #                xalign 0.5
 
-                            frame: 
-                                background Solid("#000")
-                                xsize 70
-                                ysize 70
-                                padding (6, 6, 6, 6)
-                                at transform:
-                                    rotate -45
+                #            frame: 
+                #                background Solid("#000")
+                #                xsize 70
+                #                ysize 70
+                #                padding (6, 6, 6, 6)
+                #                at transform:
+                #                    rotate -45
 
-                                imagebutton:
-                                    idle Solid("#F2EE29")
-                                    hover Solid("#D1CE21")
-                                    action SetScreenVariable("loaded_node", "prologue_2")
+                #                imagebutton:
+                #                    idle Solid("#F2EE29")
+                #                    hover Solid("#D1CE21")
+                #                    action SetScreenVariable("loaded_node", "prologue_2")
 
-                            image Solid("#000"):
-                                xsize 5
-                                ysize 125
-                                xalign 0.5
+                #            image Solid("#000"):
+                #                xsize 5
+                #                ysize 125
+                #                xalign 0.5
                         
-                    image Solid("#000"):
-                        xsize 1700
-                        ysize 5
+                #    image Solid("#000"):
+                #        xsize 1700
+                #        ysize 5
                     
-                    hbox:
-                        xsize 960
-                        ysize 600
-                        spacing 0
+                #    hbox:
+                #        xsize 960
+                #        ysize 600
+                #        spacing 0
 
-                        frame:
-                            background None
-                            xalign 0.0
-                            xsize 400
+                #        frame:
+                #            background None
+                #            xalign 0.0
+                #            xsize 400
 
-                            text _("DAY 1"):
-                                color "#000"
-                                font "gui/chubhand.ttf"
-                                size 96
-                                yoffset 10
+                #            text _("DAY 1"):
+                #                color "#000"
+                #                font "gui/chubhand.ttf"
+                #                size 96
+                #                yoffset 10
                         
-                        vbox:
-                            xalign 1.0
-                            yoffset 60
-                            xsize 98
-                            spacing 10
+                #        vbox:
+                #            xalign 1.0
+                #            yoffset 60
+                #            xsize 98
+                #            spacing 10
 
-                            frame: 
-                                background Solid("#000")
-                                xsize 70
-                                ysize 70
-                                padding (6, 6, 6, 6)
-                                at transform:
-                                    rotate -45
+                #            frame: 
+                #                background Solid("#000")
+                #                xsize 70
+                #                ysize 70
+                #                padding (6, 6, 6, 6)
+                #                at transform:
+                #                    rotate -45
 
                                 #image Solid("#F2EE29")
 
@@ -1418,9 +1420,9 @@ screen flow_chart():
                             #    ysize 125
                             #    xalign 0.5
                         
-                    image Solid("#000"):
-                        xsize 1700
-                        ysize 5
+            #        image Solid("#000"):
+            #            xsize 1700
+            #            ysize 5
 
 
                     #textbutton _("End of Day #1" if renpy.can_load(str(game_id) + "_A_01_03") else "-"):
@@ -1938,10 +1940,9 @@ screen pause_menu():
         yalign 0.55
         spacing 50
         at trans_fade(1.0, 0.5), fade_side_to_side(-1000, 0.5)
-        textbutton _("Locked"): #"Flow Chart"):
+        textbutton _("Flow Chart" if check_boolean("flow_chart_unlocked") else "Locked"):
             style "yellow_button_on_yellow"
-            #action ShowMenu("flow_chart")
-            action (Show("modal_popup", message="This function is disabled during the demo", option_actions=[Hide("modal_popup")]) if clickable_button() else NullAction())
+            action ((ShowMenu("flow_chart") if check_boolean("flow_chart_unlocked") else Show("modal_popup", message="You have not unlocked this function yet", option_actions=[Hide("modal_popup")])) if clickable_button() else NullAction())
         textbutton _("Locked"): #"Characters"):
             style "yellow_button_on_yellow"
             #action ShowMenu("characters")

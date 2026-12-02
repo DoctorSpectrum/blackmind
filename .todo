@@ -3,8 +3,6 @@ BLACKMIND TODO
         - Delivery Date: 31/12/2027
         - Deliverables:
             - Big tasks:
-                - Different psychic effects for Lloyd:
-                    - Mind read: camera shutter effect
                 - Flow chart
                     - Create icons for each node type
                         - Morning
@@ -19,12 +17,15 @@ BLACKMIND TODO
                     - Add in functionality so that clicking on a node gives us a summary of what happens there, plus any booleans we've unlocked
                     - Add in functionality so that we can jump to a node
                         - Need to act as though it's our first time going there in the day; don't account for other days
+                            - We'll need to have a variable that keeps track of the timeline separately to the days variable
                         - When we jump to a node, wipe any booleans we could gain there
                         - Swap nodes around - e.g. if we do Barbara/Cat/Eddie on A-1, then jump back later and visit Eddie on the first section of the day, it should then be Eddie/Cat/Barbara.
                             If we went to the first node and visited Graves instead, it should then be Graves/Cat/Eddie.
                 - Add in future vision/keywords for all scenes
                     - Can potentially replace the character variable by reading the current_mind_read_block
-                - Go through all TODOs and updoot/remove them
+                - Time permitting:
+                    - Go through all TODOs and updoot/remove them
+                    - Improve camera shutter effect for Lloyd mind read
                 - Finish placeholder CGs
                 - Add in placeholder music
 

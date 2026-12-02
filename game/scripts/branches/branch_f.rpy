@@ -1,4 +1,5 @@
 label branch_f_4_4:
+    $ branch = "f"
     jack_possessing_thinking worried "Yeah...[wait_05]still got one thing to do.[wait_1] Kinda don’t want to...[wait_05]but...[wait_05]I guess it’s the right thing to do."
     scene black_bg with slow_dissolve
     lloyd_ws_narrating neutral "I open up my eyes and find myself in a strange place."
