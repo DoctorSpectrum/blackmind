@@ -4,28 +4,33 @@ BLACKMIND TODO
         - Deliverables:
             - Big tasks:
                 - Flow chart
-                    - Create icons for each node type
-                        - Morning
+                    - Create icons for each node type                           // Thursday
+                        - Morning (sunrise)
                         - Barbara (drink)
                         - Cat (book)
                         - Eddie (newspaper)
                         - Graves (magnifying glass)
-                        - Evening
-                    - Create imagebuttons for each node, spread out in a tree
-                        - Use a grid to help with placement?
+                        - Evening (sunset or moon)
+                        - Game over
+                    
                     - Updoot it so that we only show each imagebutton + the lines connecting them if we've done that scene
+                    - Set it up so the node data shows up next to the node we clicked on
                     - Add in functionality so that clicking on a node gives us a summary of what happens there, plus any booleans we've unlocked
-                    - Add in functionality so that we can jump to a node
+                    - Fix up the way scrolling works so we can always go from the top to the botttom
+                    
+                    - Add in functionality so that we can jump to a node        // Friday
                         - Need to act as though it's our first time going there in the day; don't account for other days
                             - We'll need to have a variable that keeps track of the timeline separately to the days variable
                         - When we jump to a node, wipe any booleans we could gain there
                         - Swap nodes around - e.g. if we do Barbara/Cat/Eddie on A-1, then jump back later and visit Eddie on the first section of the day, it should then be Eddie/Cat/Barbara.
                             If we went to the first node and visited Graves instead, it should then be Graves/Cat/Eddie.
+                    - Add in the lines breaking up each day
                 - Add in future vision/keywords for all scenes
                     - Can potentially replace the character variable by reading the current_mind_read_block
                 - Time permitting:
                     - Go through all TODOs and updoot/remove them
                     - Improve camera shutter effect for Lloyd mind read
+                    - Opening up the flow chart has it automatically scrolled to where you currently are
                 - Finish placeholder CGs
                     - Add in CGs to gallery and add in functionality for unlocking them
                 - Add in placeholder music
@@ -43,6 +48,7 @@ BLACKMIND TODO
                 - Add in a modal with multiple slides, Fortune's Weave style, for the info at the start if nothing else
                 - Modal prompt a save before we jump to the fourth scene of each day
                 - Potential idea: unlocking info gets you XP or upgrade points; you can upgrade abilities further beyond one point for each
+                - Add in the corner lines to the flow chart (like an upside-down L-shape)
 
             - Delivery FYIs:
                 - Unsure about quality of script; took me a little while to get the hang of things
