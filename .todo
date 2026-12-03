@@ -4,11 +4,7 @@ BLACKMIND TODO
         - Deliverables:
             - Big tasks:
                 - Flow chart
-                    - Create icons for each node type                           // Friday
-                        - Cat (book)
-                        - Eddie (newspaper)
-                        - Graves (magnifying glass)
-                    
+                    // Friday
                     - Flow chart needs to be updooted so that the fourth node (i.e. the evening choice of where to go) is its own node; atm you can't jump to it
                     - Set it up so the node data shows up next to the node we clicked on
                     - Updoot it so that we only show each imagebutton + the lines connecting them if we've done that scene
@@ -46,6 +42,7 @@ BLACKMIND TODO
                 - Add in a modal with multiple slides, Fortune's Weave style, for the info at the start if nothing else
                 - Modal prompt a save before we jump to the fourth scene of each day
                 - Add in the corner lines to the flow chart (like an upside-down L-shape)
+                - Take note of a decent site for free, attribution-free icons: https://uxwing.com (add to credits?)
 
             - Delivery FYIs:
                 - Unsure about quality of script; took me a little while to get the hang of things
