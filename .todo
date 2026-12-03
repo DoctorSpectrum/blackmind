@@ -8,10 +8,12 @@ BLACKMIND TODO
                     - Flow chart needs to be updooted so that the fourth node (i.e. the evening choice of where to go) is its own node; atm you can't jump to it
                     - Set it up so the node data shows up next to the node we clicked on
                     - Updoot it so that we only show each imagebutton + the lines connecting them if we've done that scene
+                        - This'll involve setting up the timeline variable - have a think about it. Could we have it as a big list and we output the tree based on it?
                     - Add in functionality so that clicking on a node gives us a summary of what happens there, plus any booleans we've unlocked
-                    - Fix up the way scrolling works so we can always go from the top to the botttom
+                        - For now let's just say "Lloyd visited X", and worry about booleans later
                     
-                    - Add in functionality so that we can jump to a node        // Weekend
+                    // Weekend
+                    - Add in functionality so that we can jump to a node
                         - Need to act as though it's our first time going there in the day; don't account for other days
                             - We'll need to have a variable that keeps track of the timeline separately to the days variable
                         - When we jump to a node, wipe any booleans we could gain there
@@ -24,6 +26,7 @@ BLACKMIND TODO
                     - Go through all TODOs and updoot/remove them
                     - Improve camera shutter effect for Lloyd mind read
                     - Opening up the flow chart has it automatically scrolled to where you currently are
+                    - Updoot the save screen to show when we've saved (day + period at the very least) when we load a save
                 - Run through the notes docco and check what needs to be changed according to that
                 - Finish placeholder CGs
                     - Add in CGs to gallery and add in functionality for unlocking them

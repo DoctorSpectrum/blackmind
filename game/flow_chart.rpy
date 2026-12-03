@@ -1,7 +1,7 @@
 screen flow_chart():
     tag menu
     default zoom_level = 1.0
-    default offset = 10
+    default offset = 0
     default zooming_in = False
     default zooming_out = False
     default scrolling_up = False
@@ -27,23 +27,23 @@ screen flow_chart():
 
         if (scrolling_up):
             timer (0.01):
-                action SetScreenVariable("offset", offset - 4 if offset > -1350 else -1350)
+                action SetScreenVariable("offset", offset - 4 if offset > -3400 else -3400)
                 repeat True
         
         if (scrolling_down):
             timer (0.01):
-                action SetScreenVariable("offset", offset + 4 if offset < 1350 else 1350)
+                action SetScreenVariable("offset", offset + 4 if offset < 450 else 450)
                 repeat True
 
         #Mouse wheel up/down should scroll it up/down
                     
         if (show_content):
-            #text _(str(offset))
+            text _(str(offset))
             frame:
                 xfill True
                 yfill True
                 xalign 0.5
-                yalign 0.5
+                yalign 0.0
                 background None
 
                 at trans_fade(0.0, 0.5)
@@ -61,15 +61,9 @@ screen flow_chart():
                     null
                     null
                     null
-                    frame: 
-                        style_prefix "timeline_node"
-                        at transform:
-                            rotate -45
-
-                        imagebutton:
-                            idle Solid("#F2EE29")
-                            hover Solid("#D1CE21")
-                            action SetScreenVariable("loaded_node", "prologue_1")
+                    imagebutton:
+                        auto "gui/icons/timeline_node_barbara_%s.png"
+                        action SetScreenVariable("loaded_node", "prologue_1")
                     null
                     null
                     null
@@ -104,15 +98,9 @@ screen flow_chart():
                     null
                     null
                     null
-                    frame: 
-                        style_prefix "timeline_node"
-                        at transform:
-                            rotate -45
-
-                        imagebutton:
-                            idle Solid("#F2EE29")
-                            hover Solid("#D1CE21")
-                            action SetScreenVariable("loaded_node", "prologue_2")
+                    imagebutton:
+                        auto ("gui/icons/timeline_node_music_venue_%s.png" if location == "music_venue" else "gui/icons/timeline_node_restaurant_%s.png")
+                        action SetScreenVariable("loaded_node", "prologue_2")
                     null
                     null
                     null
@@ -147,15 +135,9 @@ screen flow_chart():
                     null
                     null
                     null
-                    frame: 
-                        style_prefix "timeline_node"
-                        at transform:
-                            rotate -45
-
-                        imagebutton:
-                            idle Solid("#F2EE29")
-                            hover Solid("#D1CE21")
-                            action SetScreenVariable("loaded_node", "prologue_3")
+                    imagebutton:
+                        auto "gui/icons/timeline_node_lloyd_%s.png"
+                        action SetScreenVariable("loaded_node", "prologue_3")
                     null
                     null
                     null
@@ -1252,15 +1234,9 @@ screen flow_chart():
                         action SetScreenVariable("loaded_node", "c_4_4")
                     null
                     null
-                    frame: 
-                        style_prefix "timeline_node"
-                        at transform:
-                            rotate -45
-
-                        imagebutton:
-                            idle Solid("#F2EE29")
-                            hover Solid("#D1CE21")
-                            action SetScreenVariable("loaded_node", "d_end")
+                    imagebutton:
+                        auto "gui/icons/timeline_node_d_%s.png"
+                        action SetScreenVariable("loaded_node", "d_end")
                     null
                     null
                     imagebutton:
@@ -1296,69 +1272,33 @@ screen flow_chart():
                         style "timeline_line_vertical" #TODO: change this to be squiggly
 
                     # Row #47
-                    frame: 
-                        style_prefix "timeline_node"
-                        at transform:
-                            rotate -45
-
-                        imagebutton:
-                            idle Solid("#F2EE29")
-                            hover Solid("#D1CE21")
-                            action SetScreenVariable("loaded_node", "a_end")
+                    imagebutton:
+                        auto "gui/icons/timeline_node_a_%s.png"
+                        action SetScreenVariable("loaded_node", "a_end")
                     null
-                    frame: 
-                        style_prefix "timeline_node"
-                        at transform:
-                            rotate -45
-
-                        imagebutton:
-                            idle Solid("#F2EE29")
-                            hover Solid("#D1CE21")
-                            action SetScreenVariable("loaded_node", "b_end")
+                    imagebutton:
+                        auto "gui/icons/timeline_node_b_%s.png"
+                        action SetScreenVariable("loaded_node", "b_end")
                     null
                     null
-                    frame: 
-                        style_prefix "timeline_node"
-                        at transform:
-                            rotate -45
-
-                        imagebutton:
-                            idle Solid("#F2EE29")
-                            hover Solid("#D1CE21")
-                            action SetScreenVariable("loaded_node", "c_end")
+                    imagebutton:
+                        auto "gui/icons/timeline_node_c_%s.png"
+                        action SetScreenVariable("loaded_node", "c_end")
                     null
                     null
                     null
                     null
                     null
-                    frame: 
-                        style_prefix "timeline_node"
-                        at transform:
-                            rotate -45
-
-                        imagebutton:
-                            idle Solid("#F2EE29")
-                            hover Solid("#D1CE21")
-                            action SetScreenVariable("loaded_node", "e_end")
+                    imagebutton:
+                        auto "gui/icons/timeline_node_e_%s.png"
+                        action SetScreenVariable("loaded_node", "e_end")
                     null
-                    frame: 
-                        style_prefix "timeline_node"
-                        at transform:
-                            rotate -45
-
-                        imagebutton:
-                            idle Solid("#F2EE29")
-                            hover Solid("#D1CE21")
-                            action SetScreenVariable("loaded_node", "f_end")
-                    frame: 
-                        style_prefix "timeline_node"
-                        at transform:
-                            rotate -45
-
-                        imagebutton:
-                            idle Solid("#F2EE29")
-                            hover Solid("#D1CE21")
-                            action SetScreenVariable("loaded_node", "g_end")
+                    imagebutton:
+                        auto "gui/icons/timeline_node_f_%s.png"
+                        action SetScreenVariable("loaded_node", "f_end")
+                    imagebutton:
+                        auto "gui/icons/timeline_node_g_%s.png"
+                        action SetScreenVariable("loaded_node", "g_end")
 
                 #vbox:
                 #    hbox:
