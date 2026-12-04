@@ -158,6 +158,7 @@ label branch_c_1_4_rewind:
     scene black_bg with slow_dissolve
     mental_jack "Dammit...[wait_05]the migraine is too much...[wait_05]I can’t do it tonight."
     mental_jack "I’ll have to try again another time."
+    $ add_boolean("c_1_4_complete")
 
 label branch_c_2_0:
     hide screen calendar
