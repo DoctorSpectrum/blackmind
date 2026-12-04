@@ -15,7 +15,6 @@ BLACKMIND TODO
                         - When we jump to a node, wipe any booleans we could gain there
                         - Swap nodes around - e.g. if we do Barbara/Cat/Eddie on A-1, then jump back later and visit Eddie on the first section of the day, it should then be Eddie/Cat/Barbara.
                             If we went to the first node and visited Graves instead, it should then be Graves/Cat/Eddie.
-                    - Add in the lines breaking up each day
                 - Add in future vision/keywords for all scenes
                     - Can potentially replace the character variable by reading the current_mind_read_block
                 - Time permitting:
@@ -71,7 +70,9 @@ BLACKMIND TODO
             - Tasks:
                 - Update the code so that whenever we rewind, we're not getting repeats of unnecessary stuff, like Lloyd describing himself walking
                     towards someone
-                - Updoot the nodes in the flow chart so that they're more descriptive, and show whether we got all the booleans (marked by a tick)
+                - Flow chart:
+                    - Updoot the nodes in the flow chart so that they're more descriptive, and show whether we got all the booleans (marked by a tick)
+                    - Fix up the zooming/scrolling so that if we zoom out, scroll down, then zoom in we zoom in to the centre
                 - Psychic powers:
                     - Buttons need cleaning up:
                         - Read mind has some spots that look to be changing colour too dramatically

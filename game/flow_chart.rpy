@@ -35,10 +35,10 @@ screen flow_chart():
                 action SetScreenVariable("offset", offset + 4 if offset < 450 else 450)
                 repeat True
 
-        #Mouse wheel up/down should scroll it up/down
+        #TODO: Mouse wheel up/down should scroll it up/down; same for controller stuff
                     
         if (show_content):
-            text _(str(offset))
+            #text _(str(offset))
             frame:
                 xfill True
                 yfill True
@@ -1466,138 +1466,46 @@ screen flow_chart():
                     imagebutton:
                         auto "gui/icons/timeline_node_g_%s.png"
                         action SetScreenVariable("loaded_node", "g_end")
-
-                #vbox:
-                #    hbox:
-                #        xsize 960
-                #        spacing 0
-
-                #        frame:
-                #            background None
-                #            xalign 0.0
-                #            xsize 0
-
-                #            text _("PROLOGUE"):
-                #                color "#000"
-                #                font "gui/chubhand.ttf"
-                #                size 96
-                        
-                #        vbox:
-                #            xalign 1.0
-                #            yoffset 60
-                #            xsize 98
-                #            spacing 10
-
-                #            frame: 
-                #                background Solid("#000")
-                #                xsize 70
-                #                ysize 70
-                #                padding (6, 6, 6, 6)
-                #                at transform:
-                #                    rotate -45
-
-                #                imagebutton:
-                #                    idle Solid("#F2EE29")
-                #                    hover Solid("#D1CE21")
-                #                    action SetScreenVariable("loaded_node", "prologue_1")
-                                        
-                #            image Solid("#000"):
-                #                xsize 5
-                #                ysize 125
-                #                xalign 0.5
-
-                #            frame: 
-                #                background Solid("#000")
-                #                xsize 70
-                #                ysize 70
-                #                padding (6, 6, 6, 6)
-                #                at transform:
-                #                    rotate -45
-
-                #                imagebutton:
-                #                    idle Solid("#F2EE29")
-                #                    hover Solid("#D1CE21")
-                #                    action SetScreenVariable("loaded_node", "prologue_2")
-
-                #            image Solid("#000"):
-                #                xsize 5
-                #                ysize 125
-                #                xalign 0.5
-                        
-                #    image Solid("#000"):
-                #        xsize 1700
-                #        ysize 5
                     
-                #    hbox:
-                #        xsize 960
-                #        ysize 600
-                #        spacing 0
+                text _("PROLOGUE"):
+                    color "#000"
+                    font "gui/chubhand.ttf"
+                    size 96
+                    xalign 0.0
+                    ypos 0
 
-                #        frame:
-                #            background None
-                #            xalign 0.0
-                #            xsize 400
+                frame:
+                    style "day_linebreak"
+                    ypos 455
 
-                #            text _("DAY 1"):
-                #                color "#000"
-                #                font "gui/chubhand.ttf"
-                #                size 96
-                #                yoffset 10
-                        
-                #        vbox:
-                #            xalign 1.0
-                #            yoffset 60
-                #            xsize 98
-                #            spacing 10
+                text _("DAY 1"):
+                    style "day_title"
+                    ypos 495
 
-                #            frame: 
-                #                background Solid("#000")
-                #                xsize 70
-                #                ysize 70
-                #                padding (6, 6, 6, 6)
-                #                at transform:
-                #                    rotate -45
+                frame:
+                    style "day_linebreak"
+                    ypos 1465
+                
+                text _("DAY 2"):
+                    style "day_title"
+                    ypos 1505
 
-                                #image Solid("#F2EE29")
+                frame:
+                    style "day_linebreak"
+                    ypos 2475
+                
+                text _("DAY 3"):
+                    style "day_title"
+                    ypos 2515
 
-                            #image Solid("#000"):
-                            #    xsize 5
-                            #    ysize 125
-                            #    xalign 0.5
+                frame:
+                    style "day_linebreak"
+                    ypos 3485
+                
+                text _("DAY 4"):
+                    style "day_title"
+                    ypos 3525
 
-                            #frame: 
-                            #    background Solid("#000")
-                            #    xsize 70
-                            #    ysize 70
-                            #    padding (6, 6, 6, 6)
-                            #    at transform:
-                            #        rotate -45
-
-                                #image Solid("#F2EE29")
-
-                            #image Solid("#000"):
-                            #    xsize 5
-                            #    ysize 125
-                            #    xalign 0.5
-                            
-                            #frame: 
-                            #    background Solid("#000")
-                            #    xsize 70
-                            #    ysize 70
-                            #    padding (6, 6, 6, 6)
-                            #    at transform:
-                            #        rotate -45
-
-                                #image Solid("#F2EE29")
-                                        
-                            #image Solid("#000"):
-                            #    xsize 5
-                            #    ysize 125
-                            #    xalign 0.5
-                        
-            #        image Solid("#000"):
-            #            xsize 1700
-            #            ysize 5
 
                 if (loaded_node is not None):
                     use node_selected_display(loaded_node)
@@ -1688,6 +1596,17 @@ style timeline_node_frame:
     ysize 50
     padding (6, 6, 6, 6)
 
+style day_linebreak:
+    background Solid("#000")
+    ysize 8
+    xsize 1500
+    xalign 0.0
+
+style day_title:
+    color "#000"
+    font "gui/chubhand.ttf"
+    size 96
+    xalign 0.0
 
 screen node_selected_display(loaded_node):
     zorder 100
