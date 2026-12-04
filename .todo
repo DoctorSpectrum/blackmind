@@ -5,7 +5,6 @@ BLACKMIND TODO
             - Big tasks:
                 - Flow chart
                     // Friday
-                    - Fix up the ending nodes so that letter is at the same point for both states
                     - Updoot it so that we only show each imagebutton + the lines connecting them if we've done that scene
                         - This'll involve setting up the timeline variable - have a think about it. Could we have it as a big list and we output the tree based on it?
                     
