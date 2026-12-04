@@ -854,7 +854,8 @@ label barbara_b_4_rewind:
     lloyd_narrating friendly "But not before purchasing a pint of pilsner." 
     lloyd_narrating friendly "After all, it’s good to support your local."
 
-    $ visit_person("barbara", "b", 0)
+    #$ visit_person("barbara", "b", 0)
+    $ add_boolean("b_4_4_complete")
     jump branch_a_b_4_4
 
 label barbara_c_2:

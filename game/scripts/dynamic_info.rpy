@@ -453,5 +453,17 @@ init python:
             return check_boolean("a_4_4_complete")
         elif (node == "a_end"):
             return check_boolean("a_end_complete")
+        elif (node in ["b_3_4", "b_4_0"]):
+            return check_boolean("b_3_4_complete")
+        elif (node == "b_4_1"):
+            return len(timeline["day_b_0"]) > 0
+        elif (node == "b_4_2"):
+            return len(timeline["day_b_0"]) > 1
+        elif (node == "b_4_3"):
+            return len(timeline["day_b_0"]) > 2
+        elif (node == "b_4_4"):
+            return check_boolean("b_4_4_complete")
+        elif (node == "b_end"):
+            return check_boolean("b_end_complete")
 
         return False

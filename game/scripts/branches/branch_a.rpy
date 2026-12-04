@@ -691,4 +691,5 @@ label branch_a_b_4_4:
         $ add_boolean("a_end_complete")
         call screen ending_screen("ENDING A", "Lloyd was killed by the man in black.", "On Day 3, visit the bar. Read the bartender's mind when she describes the visitor she had.")
     else:
+        $ add_boolean("b_end_complete")
         call screen ending_screen("ENDING B", "Lloyd was killed by the man in black.", "On Day 1, visit the newspaper. Rewind the employee's mind after learning his name, and visit him in the evening.")
