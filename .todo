@@ -5,11 +5,9 @@ BLACKMIND TODO
             - Big tasks:
                 - Flow chart
                     // Friday
-                    - Set it up so the node data shows up next to the node we clicked on
+                    - Fix up the ending nodes so that letter is at the same point for both states
                     - Updoot it so that we only show each imagebutton + the lines connecting them if we've done that scene
                         - This'll involve setting up the timeline variable - have a think about it. Could we have it as a big list and we output the tree based on it?
-                    - Add in functionality so that clicking on a node gives us a summary of what happens there, plus any booleans we've unlocked
-                        - For now let's just say "Lloyd visited X", and worry about booleans later
                     
                     // Weekend
                     - Add in functionality so that we can jump to a node
@@ -74,6 +72,7 @@ BLACKMIND TODO
             - Tasks:
                 - Update the code so that whenever we rewind, we're not getting repeats of unnecessary stuff, like Lloyd describing himself walking
                     towards someone
+                - Updoot the nodes in the flow chart so that they're more descriptive, and show whether we got all the booleans (marked by a tick)
                 - Psychic powers:
                     - Buttons need cleaning up:
                         - Read mind has some spots that look to be changing colour too dramatically

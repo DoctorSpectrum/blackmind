@@ -344,7 +344,7 @@ screen flow_chart():
                         style "timeline_line_horizontal"
                     imagebutton:
                         auto "gui/icons/timeline_node_evening_%s.png"
-                        action SetScreenVariable("loaded_node", "a_1_4")
+                        action SetScreenVariable("loaded_node", "a_1_4_restaurant")
                     frame:
                         style "timeline_line_horizontal"
                     frame:
@@ -627,7 +627,7 @@ screen flow_chart():
                         style "timeline_line_horizontal_half"
                     imagebutton:
                         auto "gui/icons/timeline_node_evening_%s.png"
-                        action SetScreenVariable("loaded_node", "a_2_4")
+                        action SetScreenVariable("loaded_node", "a_2_4_restaurant")
                     frame:
                         style "timeline_line_horizontal_half"
                     null
@@ -638,7 +638,7 @@ screen flow_chart():
                         style "timeline_line_horizontal"
                     imagebutton:
                         auto "gui/icons/timeline_node_evening_%s.png"
-                        action SetScreenVariable("loaded_node", "c_2_4")
+                        action SetScreenVariable("loaded_node", "c_2_4_restaurant")
                     frame:
                         style "timeline_line_horizontal"
                     frame:
@@ -954,7 +954,7 @@ screen flow_chart():
                         style "timeline_line_horizontal_half"
                     imagebutton:
                         auto "gui/icons/timeline_node_evening_%s.png"
-                        action SetScreenVariable("loaded_node", "a_3_4")
+                        action SetScreenVariable("loaded_node", "a_3_4_restaurant")
                     frame: 
                         style "timeline_line_horizontal_half"
                     null
@@ -963,7 +963,7 @@ screen flow_chart():
                         style "timeline_line_horizontal_half"
                     imagebutton:
                         auto "gui/icons/timeline_node_evening_%s.png"
-                        action SetScreenVariable("loaded_node", "c_3_4")
+                        action SetScreenVariable("loaded_node", "c_3_4_restaurant")
                     frame: 
                         style "timeline_line_horizontal_half"
                     frame: 
@@ -972,7 +972,7 @@ screen flow_chart():
                         style "timeline_line_horizontal"
                     imagebutton:
                         auto "gui/icons/timeline_node_evening_%s.png"
-                        action SetScreenVariable("loaded_node", "d_3_4")
+                        action SetScreenVariable("loaded_node", "d_3_4_restaurant")
                     frame: 
                         style "timeline_line_horizontal"
                     frame: 
@@ -1370,7 +1370,7 @@ screen flow_chart():
                         style "timeline_line_horizontal_half"
                     imagebutton:
                         auto "gui/icons/timeline_node_evening_%s.png"
-                        action SetScreenVariable("loaded_node", "e_4_4")
+                        action SetScreenVariable("loaded_node", "e_4_4_afternoon")
                     frame:
                         style "timeline_line_horizontal_half"
                     null
@@ -1599,8 +1599,8 @@ screen flow_chart():
             #            xsize 1700
             #            ysize 5
 
-                #if (loaded_node is not None):
-                #    use node_selected_display(loaded_node)
+                if (loaded_node is not None):
+                    use node_selected_display(loaded_node)
 
             vbox:
                 xalign 0.98
@@ -1701,25 +1701,487 @@ screen node_selected_display(loaded_node):
             ease 0.5:
                 xsize 400
 
-        text _(loaded_node):
-            style "node_active_text"
-            at trans_fade(0.6, 0.5)
+        if (loaded_node == "prologue_1"):
+            xpos 850
+            ypos 40
 
-        #if (loaded_node == "prologue_1"):
-        #    xpos 980
-        #    ypos 50
-
-        #    text _("prologue_1 text"):
-        #        style "node_active_text"
-        #        at trans_fade(0.6, 0.5)
+            text _("Jack went to a bar and was able to con multiple drinks out of the bartender before the alcohol caught up to him."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
                 
-        #elif (loaded_node == "prologue_2"):
-        #    xpos 980
-        #    ypos 300
+        elif (loaded_node == "prologue_2"):
+            xpos 850
+            ypos 150
 
-        #    text _("Jack chose to go to the Restaurant. While there, he had a psychic vision of an attack that would be happening soon."):
-        #        style "node_active_text"
-        #        at trans_fade(0.6, 0.5)
+            text _("Jack chose to go to the Restaurant. While there, he had a psychic vision of an attack that would be happening soon."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "prologue_3"):
+            xpos 850
+            ypos 320
+            text _("Lloyd encountered a man with a white streak, who died before him. Afterwards, he awoke his psychic powers."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_1_0"):
+            xpos 850
+            ypos 490
+            text _("Lloyd thought about where to go today."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_1_1"):
+            xpos 850
+            ypos 660
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_1_2"):
+            xpos 850
+            ypos 830
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_1_3"):
+            xpos 850
+            ypos 1000
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_1_4_restaurant"):
+            xpos 850
+            ypos 1170
+            text _("Lloyd thought about where to go next."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_1_4"):
+            xpos 590
+            ypos 1330
+            text _("Lloyd visited a contact, but didn't learn anything about the man in black."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_2_0"):
+            xpos 590
+            ypos 1490
+            text _("Lloyd thought about where to go today."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_2_1"):
+            xpos 590
+            ypos 1650
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_2_2"):
+            xpos 590
+            ypos 1810
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_2_3"):
+            xpos 590
+            ypos 1970
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_2_4_restaurant"):
+            xpos 590
+            ypos 2130
+            text _("Lloyd thought about where to go next."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_2_4"):
+            xpos 500
+            ypos 2290
+            text _("Lloyd received information from Cat about the man in black's past victims."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_2_4_game_over"):
+            xpos 680
+            ypos 2290
+            text _("Lloyd failed to continue his mission."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_3_0"):
+            xpos 500
+            ypos 2450
+            text _("Lloyd thought about where to go today."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_3_1"):
+            xpos 500
+            ypos 2610
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_3_2"):
+            xpos 500
+            ypos 2770
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_3_3"):
+            xpos 500
+            ypos 2930
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_3_4_restaurant"):
+            xpos 500
+            ypos 3090
+            text _("Lloyd thought about where to go next."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_3_4"):
+            xpos 410
+            ypos 3320
+            text _("Lloyd visited Graves. He found out that he knew who the man with the white streak was - a man named Jack Usbourne."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_4_0"):
+            xpos 410
+            ypos 3480
+            text _("Lloyd thought about where to go today."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_4_1"):
+            xpos 410
+            ypos 3640
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_4_2"):
+            xpos 410
+            ypos 3800
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_4_3"):
+            xpos 410
+            ypos 3960
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_4_4"):
+            xpos 410
+            ypos 4120
+            text _("Lloyd visited Graves. Neither of them had discovered anything new about Jack but they vowed to work together."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_end"):
+            xpos 410
+            ypos 4280
+            text _("Lloyd returned home, where he found the man in black. He was shot and killed."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_3_4_game_over"):
+            xpos 500
+            ypos 3320
+            text _("Lloyd was unable to find the man in black. His investigation came to an end."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "b_3_4"):
+            xpos 590
+            ypos 3320
+            text _("Lloyd visited Barbara. He discovered that the man with the white streak had visited her and that he had psychic powers."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "b_4_0"):
+            xpos 590
+            ypos 3480
+            text _("Lloyd thought about where to go today."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "b_4_1"):
+            xpos 590
+            ypos 3640
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "b_4_2"):
+            xpos 590
+            ypos 3800
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "b_4_3"):
+            xpos 590
+            ypos 3960
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "b_4_4"):
+            xpos 590
+            ypos 4120
+            text _("Lloyd visited Barbara and told her everything. They agreed to work together to stop the man in black."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "b_end"):
+            xpos 590
+            ypos 4280
+            text _("Lloyd returned home, where he found the man in black. He was shot and killed."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_1_4"):
+            xpos 1130
+            ypos 1330
+            text _("Lloyd visited Eddie, and discovered that the man in black was called Allan Docherty. He was also dead."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_2_0"):
+            xpos 1130
+            ypos 1490
+            text _("Lloyd thought about where to go today."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_2_1"):
+            xpos 1130
+            ypos 1650
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_2_2"):
+            xpos 1130
+            ypos 1810
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_2_3"):
+            xpos 1130
+            ypos 1970
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_2_4_restaurant"):
+            xpos 1130
+            ypos 2130
+            text _("Lloyd thought about where to go next."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_2_4"):
+            xpos 950
+            ypos 2290
+            text _("Lloyd found out about the man in the loud suit but was unable to reach the music venue in time."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_3_0"):
+            xpos 950
+            ypos 2450
+            text _("Lloyd thought about where to go today."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_3_1"):
+            xpos 950
+            ypos 2610
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_3_2"):
+            xpos 950
+            ypos 2770
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_3_3"):
+            xpos 950
+            ypos 2930
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_3_4_restaurant"):
+            xpos 950
+            ypos 3090
+            text _("Lloyd thought about where to go next."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_3_4"):
+            xpos 860
+            ypos 3320
+            text _("Lloyd visited Cat. He received some notes from her about psychic abilities, but they'd been truncated."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_4_0"):
+            xpos 860
+            ypos 3480
+            text _("Lloyd thought about where to go today."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_4_1"):
+            xpos 860
+            ypos 3640
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_4_2"):
+            xpos 860
+            ypos 3800
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_4_3"):
+            xpos 860
+            ypos 3960
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_4_4"):
+            xpos 860
+            ypos 4120
+            text _("Lloyd visited Cat. She almost killed him but was convinced that he hadn't been behind Sergei's death."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_end"):
+            xpos 860
+            ypos 4280
+            text _("Lloyd realised that the killer would target him for his psychic powers. He chose to flee rather than risk being killed."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_3_4_game_over"):
+            xpos 1040
+            ypos 3320
+            text _("Lloyd tried visiting the venue where Sergei had been killed, but was caught and arrested."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "d_2_4"):
+            xpos 1310
+            ypos 2290
+            text _("Lloyd found Sergei at the music venue. Docherty arrived and was able to kill him."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "d_3_0"):
+            xpos 1310
+            ypos 2450
+            text _("Lloyd thought about where to go today."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "d_3_1"):
+            xpos 1310
+            ypos 2610
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "d_3_2"):
+            xpos 1310
+            ypos 2770
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "d_3_3"):
+            xpos 1310
+            ypos 2930
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "d_3_4_restaurant"):
+            xpos 1310
+            ypos 3090
+            text _("Lloyd thought about where to go next."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "d_3_4"):
+            xpos 1130
+            ypos 3320
+            text _("Lloyd visited Eddie. They were attacked by Docherty, but Eddie killed him."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "d_4_0"):
+            xpos 1130
+            ypos 3480
+            text _("Lloyd thought about where to go today."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "d_4_1"):
+            xpos 1130
+            ypos 3640
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "d_4_2"):
+            xpos 1130
+            ypos 3800
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "d_4_3"):
+            xpos 1130
+            ypos 3960
+            text _("Lloyd visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "d_end"):
+            xpos 1130
+            ypos 4120
+            text _("Lloyd visited Eddie, who revealed that he was behind Docherty. He then killed Lloyd."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "e_3_4"):
+            xpos 1400
+            ypos 3320
+            text _("Lloyd visited Eddie. They were attacked by Docherty, who was killed by Eddie and revealed he was controlled by someone named Killian Morgensen."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "e_4_0"):
+            xpos 1400
+            ypos 3480
+            text _("Jack thought about where to go today."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "e_4_1"):
+            xpos 1400
+            ypos 3640
+            text _("Jack visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "e_4_2"):
+            xpos 1400
+            ypos 3800
+            text _("Jack visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "e_4_3"):
+            xpos 1400
+            ypos 3960
+            text _("Jack visited a contact."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "e_4_4_afternoon"):
+            xpos 1400
+            ypos 4120
+            text _("Jack went to confront Killian Morgensen."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "e_4_4"):
+            xpos 1310
+            ypos 4280
+            text _("Jack killed Killian Morgensen, his father."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "e_end"):
+            xpos 1310
+            ypos 4440
+            text _("Jack made plans to continue living his life as Lloyd."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "f_4_4"):
+            xpos 940
+            ypos 4280
+            text _("Lloyd confronted Killian Morgensen and wiped his memories so that he'd stop his plan."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "f_end"):
+            xpos 940
+            ypos 4440
+            text _("Lloyd thanked all of his friends, before making plans with Killian to improve the world"):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "g_end"):
+            xpos 1030
+            ypos 4440
+            text _("Lloyd was treated to the best birthday party ever!"):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        else:
+            text _(loaded_node):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
             
         hbox:
             yalign 0.9
