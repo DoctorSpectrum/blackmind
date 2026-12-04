@@ -5,7 +5,6 @@ BLACKMIND TODO
             - Big tasks:
                 - Flow chart
                     // Friday
-                    - Flow chart needs to be updooted so that the fourth node (i.e. the evening choice of where to go) is its own node; atm you can't jump to it
                     - Set it up so the node data shows up next to the node we clicked on
                     - Updoot it so that we only show each imagebutton + the lines connecting them if we've done that scene
                         - This'll involve setting up the timeline variable - have a think about it. Could we have it as a big list and we output the tree based on it?
