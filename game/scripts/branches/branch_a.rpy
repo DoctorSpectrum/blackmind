@@ -109,6 +109,7 @@ label branch_a_1_4_barbara_rewind:
     lloyd_narrating "I’m tired and feel like the day has gone poorly."
     lloyd_narrating "All that I want to do now is rest up before looking further into the man in black tomorrow."
     lloyd_narrating "I just hope that I’m not mistaken in leaving the bar, and that he won’t strike again tonight."
+    $ update_timeline_node("barbara", "a", 0, 3)
     jump branch_a_1_4_bar
 
 label branch_a_1_4_cat:
@@ -176,6 +177,7 @@ label branch_a_1_4_cat_rewind:
     lloyd_narrating neutral "I can feel my eyelids growing heavier and heavier as I walk back through the park."
     lloyd_narrating neutral "Any ideas I had about visiting another contact fade away as I grow closer and closer to my apartment."
     lloyd_narrating neutral "For now all that I want to do is rest.[wait_1] I can look further into the mystery of the man in black and my new abilities tomorrow."
+    $ update_timeline_node("cat", "a", 0, 3)
     jump branch_a_1_4_bar
 
 label branch_a_1_4_graves:
@@ -257,7 +259,7 @@ label branch_a_1_4_graves_rewind:
     lloyd_narrating neutral "I start planning out which of my other contacts I have the time to meet with tonight, but before I know it my eyelids start growing heavy."
     lloyd_narrating neutral "The day has taken more out of me than I anticipated."
     lloyd_narrating neutral "Eventually I decide that the wiser move is to rest. Finding the man in black can continue tomorrow."
-    
+    $ update_timeline_node("graves", "a", 0, 3)
     jump branch_a_1_4_bar
 
 label branch_a_1_4_bar:
@@ -327,6 +329,7 @@ label branch_a_1_4_bar_rewind:
         lloyd_narrating neutral "Icarus.[wait_1] An interesting name."
         lloyd_narrating neutral "It rings a bell but I can’t make the connection.[wait_1] I shrug it off and continue to the train."
     lloyd_narrating neutral "It’s far too late by the time I finally reach home and go to bed."
+    $ add_boolean("a_1_4_complete")
     
 label branch_a_2_0:
     hide screen calendar
@@ -401,6 +404,7 @@ label branch_a_2_4:
         lloyd_narrating neutral "There’s no more investigating, and I turn my focus in the next few days to some personal matters."
         lloyd_narrating neutral "What I don’t anticipate is that the case isn’t done with me."
         lloyd_narrating neutral "But without the information I could have discovered, there’s no way for me to avoid my fate."
+        $ add_boolean("a_2_4_game_over_complete")
         call screen ending_screen("GAME OVER", "Lloyd lost the trail of the killer.", "Visit the library, and be honest to the librarian.")
     
     lloyd_narrating neutral "The answer is decided for me as my phone receives a notification."
@@ -421,6 +425,7 @@ label branch_a_2_4:
     lloyd_narrating neutral "If I can find out who exactly he is then I’ll begin to unravel the method to the man in black’s madness."
     lloyd_narrating neutral "I send Cat a text thanking her and then finish my meal." 
     lloyd_narrating neutral "I may not have made significant progress today, but I’m feeling more confident about tomorrow."
+    $ add_boolean("a_2_4_complete")
     scene black_bg with slow_dissolve
 
 label branch_a_3_0:
@@ -485,6 +490,7 @@ label branch_a_3_4:
             lloyd_narrating neutral "Reading the mind of the officer I’m questioning doesn’t give me anything useful, and things go awry when I push a bit harder."
             lloyd_narrating neutral "It doesn’t take long for me to be arrested and placed in a holding cell."
             lloyd_narrating neutral "My investigation is over for good.[wait_1] I won’t be able to stop the man in black or save any of his future victims."
+            $ add_boolean("a_3_4_game_over_complete")
             call screen ending_screen("GAME OVER", "Lloyd was mistakenly arrested.", "Visit the detective agency, and read the detective's mind when describing the man with the white streak.")
 
 label branch_a_3_4_graves:
@@ -618,6 +624,7 @@ label branch_a_3_4_graves_rewind:
     mental_jack "{size=-8}(Dammit...[wait_05]I’m too weak.){/size}"
     mental_jack "{size=-8}(I thought I could build up my strength more...[wait_05]but I can’t.[wait_1] It’s all over.){/size}"
     mental_jack "{size=-8}(At least I had a bit of fun the other night...){/size}"
+    $ add_boolean("a_3_4_complete")
     jump branch_a_4_0
 
 label branch_a_4_0:
@@ -681,6 +688,7 @@ label branch_a_b_4_4:
     #scene cg6_0 with slow_dissolve
     
     if (branch == "a"):
+        $ add_boolean("a_end_complete")
         call screen ending_screen("ENDING A", "Lloyd was killed by the man in black.", "On Day 3, visit the bar. Read the bartender's mind when she describes the visitor she had.")
     else:
         call screen ending_screen("ENDING B", "Lloyd was killed by the man in black.", "On Day 1, visit the newspaper. Rewind the employee's mind after learning his name, and visit him in the evening.")

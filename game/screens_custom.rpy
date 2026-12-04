@@ -1808,9 +1808,14 @@ screen ending_screen(title, description, hint=None):
         spacing 10
         at trans_fade(1.25, 1.5), fade_side_to_side(100, 0.75)
 
-        textbutton _("LOAD"):
-            style "yellow_button_on_yellow"
-            action ShowMenu("saves_list", menu_action=Return())
+        if (check_boolean("flow_chart_unlocked")):
+            textbutton _("FLOW CHART"):
+                style "yellow_button_on_yellow"
+                action ShowMenu("flow_chart")
+        else:
+            textbutton _("LOAD"):
+                style "yellow_button_on_yellow"
+                action ShowMenu("saves_list", menu_action=Return())
         textbutton _("MAIN MENU"):
             style "yellow_button_on_yellow"
             action MainMenu(confirm=False)

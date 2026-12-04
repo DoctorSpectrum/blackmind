@@ -656,7 +656,8 @@ label graves_a_4_rewind:
     hide screen psychic_powers
     scene black_bg with slow_dissolve
 
-    $ visit_person("graves", "a", 3)
+    #$ visit_person("graves", "a", 3)
+    $ add_boolean("a_4_4_complete")
     jump branch_a_b_4_4
 
 label graves_b_4:

@@ -410,3 +410,48 @@ init python:
             return not person_visited("graves", "a", 0) and not person_visited("graves", "c", 0) and not person_visited("graves", "d", 0)
 
         return False
+
+    # Timeline functionality
+    def node_active(node):
+        if (node == "a_1_1"):
+            return len(timeline["day_a_0"]) > 0
+        elif (node == "a_1_2"):
+            return len(timeline["day_a_0"]) > 1
+        elif (node in ["a_1_3", "a_1_4_restaurant"]):
+            return len(timeline["day_a_0"]) > 2
+        elif (node == "a_1_4"):
+            return len(timeline["day_a_0"]) > 3
+        elif (node == "a_2_0"):
+            return check_boolean("a_1_4_complete")
+        elif (node == "a_2_1"):
+            return len(timeline["day_a_1"]) > 0
+        elif (node == "a_2_2"):
+            return len(timeline["day_a_1"]) > 1
+        elif (node in ["a_2_3", "a_2_4_restaurant"]):
+            return len(timeline["day_a_1"]) > 2
+        elif (node == "a_2_4_game_over"):
+            return check_boolean("a_2_4_game_over_complete")
+        elif (node in ["a_2_4", "a_3_0"]):
+            return check_boolean("a_2_4_complete")
+        elif (node == "a_3_1"):
+            return len(timeline["day_a_2"]) > 0
+        elif (node == "a_3_2"):
+            return len(timeline["day_a_2"]) > 1
+        elif (node in ["a_3_3", "a_3_4_restaurant"]):
+            return len(timeline["day_a_2"]) > 2
+        elif (node == "a_3_4_game_over"):
+            return check_boolean("a_3_4_game_over_complete")
+        elif (node in ["a_3_4", "a_4_0"]):
+            return check_boolean("a_3_4_complete")
+        elif (node == "a_4_1"):
+            return len(timeline["day_a_3"]) > 0
+        elif (node == "a_4_2"):
+            return len(timeline["day_a_3"]) > 1
+        elif (node == "a_4_3"):
+            return len(timeline["day_a_3"]) > 2
+        elif (node == "a_4_4"):
+            return check_boolean("a_4_4_complete")
+        elif (node == "a_end"):
+            return check_boolean("a_end_complete")
+
+        return False

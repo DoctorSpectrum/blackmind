@@ -4,17 +4,20 @@ BLACKMIND TODO
         - Deliverables:
             - Big tasks:
                 - Flow chart
-                    // Friday
-                    - Updoot it so that we only show each imagebutton + the lines connecting them if we've done that scene
-                        - This'll involve setting up the timeline variable - have a think about it. Could we have it as a big list and we output the tree based on it?
-                    
                     // Weekend
+                    - Updoot it so that we only show each imagebutton + the lines connecting them if we've done that scene
+                        - Only display the line breaks and labels for Days 2/3/4 if we've got at least one node there - can just use the node_active() function to check for section 0 of each relevant branch
                     - Add in functionality so that we can jump to a node
                         - Need to act as though it's our first time going there in the day; don't account for other days
-                            - We'll need to have a variable that keeps track of the timeline separately to the days variable
-                        - When we jump to a node, wipe any booleans we could gain there
-                        - Swap nodes around - e.g. if we do Barbara/Cat/Eddie on A-1, then jump back later and visit Eddie on the first section of the day, it should then be Eddie/Cat/Barbara.
-                            If we went to the first node and visited Graves instead, it should then be Graves/Cat/Eddie.
+                        - When we jump to a node:
+                            - wipe any booleans we could gain there
+                            - if it's one of the three day activities, remove the activity on that slot and any future ones
+                            - if we're jumping to any node, check any of the days variables that is missing data, and updoot according to the timeline array. that way if we jump to activity 1 for a day then jump ahead to the evening before finishing the activity we won't lose data
+                            - might need to do it that we also restore any booleans we previously had?
+                        - when we finish an activity:
+                            - might need to save booleans we've gained to the timeline?
+                            - swap nodes around - if we do Barbara/Cat/Eddie on A-1, then jump back later and visit Eddie on the first section of the day, the timeline (and days variable) should updoot
+                                to be Eddie/Cat/Barbara. If we then jumped back to the first section and visited Graves, the timeline and days variable should be Graves/Cat/Barbara.
                 - Add in future vision/keywords for all scenes
                     - Can potentially replace the character variable by reading the current_mind_read_block
                 - Time permitting:
@@ -42,6 +45,7 @@ BLACKMIND TODO
                 - Modal prompt a save before we jump to the fourth scene of each day
                 - Add in the corner lines to the flow chart (like an upside-down L-shape)
                 - Take note of a decent site for free, attribution-free icons: https://uxwing.com (add to credits?)
+                - Change the load option in the game over stuff to be flow chart and open that up
 
             - Delivery FYIs:
                 - Unsure about quality of script; took me a little while to get the hang of things
@@ -70,6 +74,7 @@ BLACKMIND TODO
             - Tasks:
                 - Update the code so that whenever we rewind, we're not getting repeats of unnecessary stuff, like Lloyd describing himself walking
                     towards someone
+                - Replace article pictures with stuff I have licenses for
                 - Flow chart:
                     - Updoot the nodes in the flow chart so that they're more descriptive, and show whether we got all the booleans (marked by a tick)
                     - Fix up the zooming/scrolling so that if we zoom out, scroll down, then zoom in we zoom in to the centre

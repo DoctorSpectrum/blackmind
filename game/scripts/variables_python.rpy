@@ -298,6 +298,13 @@ init python:
 
     def visit_person(person, branch, day):
         days[branch][day].append(person)
+        update_timeline_node(person, branch, day, len(days[branch][day]) - 1)
+
+    def update_timeline_node(person, branch, day, index):
+        if (len(timeline["day_" + branch + "_" + str(day)]) > index):
+            timeline["day_" + branch + "_" + str(day)][index] = person
+        else:
+            timeline["day_" + branch + "_" + str(day)].append(person)
 
     def person_visited(person, branch, day):
         return person in days[branch][day]

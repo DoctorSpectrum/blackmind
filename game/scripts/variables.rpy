@@ -891,7 +891,6 @@ label variables:
     image red_pulse:
         Solid("#cc0000")
         pulse
-        
 
     #Other images
     image rewind = Image("gui/icons/mind_wipe_icon_idle.png", tag="rewind")
@@ -917,8 +916,6 @@ label variables:
     default money = 12
 
     #Timeline variables
-    #default game_id = persistent.game_id
-    #$ persistent.game_id += 1
     default branch = None
     default day = 0
     default person = "barbara_prologue"
@@ -928,6 +925,19 @@ label variables:
         "c": [[], [], []],
         "d": [[], []],
         "e": [[]]
+    }
+    default timeline = {
+        "day_a_0": [],
+        "day_a_1": [],
+        "day_a_2": [],
+        "day_a_3": [],
+        "day_b_0": [],
+        "day_c_0": [],
+        "day_c_1": [],
+        "day_c_2": [],
+        "day_d_0": [],
+        "day_d_1": [],
+        "day_e_0": []
     }
 
     #Misc. variables
