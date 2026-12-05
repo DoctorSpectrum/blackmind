@@ -6,16 +6,8 @@ BLACKMIND TODO
                 - Flow chart
                     // Weekend
                     - Add in functionality so that we can jump to a node
-                        - Need to act as though it's our first time going there in the day; don't account for other days
-                        - When we jump to a node:
-                            - wipe any booleans we could gain there
-                            - if it's one of the three day activities, remove the activity on that slot and any future ones
-                            - if we're jumping to any node, check any of the days variables that is missing data, and updoot according to the timeline array. that way if we jump to activity 1 for a day then jump ahead to the evening before finishing the activity we won't lose data
-                            - might need to do it that we also restore any booleans we previously had?
-                        - when we finish an activity:
-                            - might need to save booleans we've gained to the timeline?
-                            - swap nodes around - if we do Barbara/Cat/Eddie on A-1, then jump back later and visit Eddie on the first section of the day, the timeline (and days variable) should updoot
-                                to be Eddie/Cat/Barbara. If we then jumped back to the first section and visited Graves, the timeline and days variable should be Graves/Cat/Barbara.
+                        - see notes - lotta shit to be donezo here!
+                        - we'll also need to add labels for each node; some of the game overs at least will need their own labels so we can jump there
                 - Add in future vision/keywords for all scenes
                     - Can potentially replace the character variable by reading the current_mind_read_block
                 - Time permitting:
@@ -54,6 +46,7 @@ BLACKMIND TODO
                 - Rewinding gonna have some inconsistencies; will fix these up down the line
                 - Psychic power buttons not perfect on hover; any suggestions for a fix?
                 - Potential idea: unlocking info gets you XP or upgrade points; you can upgrade abilities further beyond one point for each
+                - Currently not showing you how far through a convo you are - do people think this should be added, or does the keywords stuff kind of offset it?
 
     - Feedback Phase
         - Delivery Date: 30/03/2027
