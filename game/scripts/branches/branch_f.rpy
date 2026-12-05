@@ -44,8 +44,8 @@ label branch_f_4_4:
     unknown "Heh, you could say that."
     unknown "Actually, speaking of him –[wait_05] I oughta see myself out.[wait_1] Should give you a bit more mental energy for when you confront him."
     lloyd_ws neutral "..."
-    # TODO: only do this if we've got the other endings
-    $ current_thought = "jack_thought_02"
+    if (check_boolean("a_end_complete") and check_boolean("b_end_complete") and check_boolean("c_end_complete") and check_boolean("d_end_complete") and check_boolean("e_end_complete") and check_boolean("f_end_complete")):
+        $ current_thought = "jack_thought_02"
     unknown "Goodbye, Lloyd.[wait_1] I hope you have a good life."
     unknown "Heh. You know, now that I’m disappearing...[wait_05]{size=-8}I think I kinda like this whole helping people out thing.{/size}"
     show jack_smug at semi_trans(0.75), center
@@ -274,6 +274,7 @@ label branch_f_ending:
     lloyd_ws neutral "I know what you’re speaking of.[wait_1] It’s a plan that we made together."
     killian "It is?"
     lloyd_ws neutral "Yes.[wait_1] We’re going to use our psychic powers to improve the world."
+    $ add_boolean("f_4_4_complete")
     hide killian_despairing with quick_dissolve
     hide screen psychic_powers
     scene black_bg with slow_dissolve
@@ -403,6 +404,7 @@ label branch_f_ending:
     hide killian_smiling with quick_dissolve
     hide screen psychic_powers
     scene black_bg with slow_dissolve
+    $ add_boolean("f_end_complete")
     call screen ending_screen("ENDING F", "Lloyd stopped the killer, and vowed to make the world a better place.", "What does Jack think about Lloyd?")
 
 label branch_f_4_4_female_rewind:
@@ -449,4 +451,5 @@ label branch_g_4_4:
     eddie "Three...[wait_05]two...[wait_05]one..."
     unknown "CHEESE!" (name="Everyone")
     scene cg16_0 with slow_dissolve
+    $ add_boolean("g_end_complete")
     call screen ending_screen("ENDING G", "Lloyd had the best birthday ever!")

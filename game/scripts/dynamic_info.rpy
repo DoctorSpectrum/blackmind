@@ -515,5 +515,24 @@ init python:
             return len(timeline["day_d_1"]) > 2
         elif (node == "d_end"):
             return check_boolean("d_end_complete")
+        elif (node in ["e_3_4", "e_4_0"]):
+            return check_boolean("e_3_4_complete")
+        elif (node == "e_4_1"):
+            return len(timeline["day_e_0"]) > 0
+        elif (node == "e_4_2"):
+            return len(timeline["day_e_0"]) > 1
+        elif (node in ["e_4_3", "e_4_4_afternoon"]):
+            return len(timeline["day_e_0"]) > 2
+        elif (node == "e_4_4"):
+            return check_boolean("e_4_4_complete")
+        elif (node == "e_end"):
+            return check_boolean("e_end_complete")
+        elif (node == "f_4_4"):
+            return check_boolean("f_4_4_complete")
+        elif (node == "f_end"):
+            return check_boolean("f_end_complete")
+        elif (node == "g_end"):
+            return check_boolean("g_end_complete")
+
 
         return False

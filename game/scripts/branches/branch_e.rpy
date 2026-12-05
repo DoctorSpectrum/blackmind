@@ -88,6 +88,7 @@ label branch_e_3_4:
     mental_jack "{size=-8}(Fucking Killian?![wait_1] He was responsible?!){/size}"
     mental_jack "{size=-8}(That bastard...[wait_05]I...[wait_05]I thought that I was too weak, but –[wait_05] no...[wait_05]I can’t just let myself fade away.){/size}"
     mental_jack "({size=-8}I{/size} – I won’t! He won’t get away with this!)"
+    $ add_boolean("e_3_4_complete")
     jump branch_e_4_0
 
 label branch_e_4_0:
@@ -186,6 +187,7 @@ label branch_e_4_4:
     jack_possessing_thinking smug "Get rid of the threat to this body?[wait_1] Check."
     jack_possessing_thinking smug "Set myself up with a new body, new life, and enough cash to keep me going for a while?[wait_1] Check, check, and check."
     jack_possessing_thinking smug "Things are looking like they’ll be pretty good for Jack Usbourne."
+    $ add_boolean("e_4_4_complete")
     scene black_bg
     call screen chapter_breaks("LATER", "Jack has a new lease on life and new opportunities. He has a fresh new start that few are ever given.\n\nNobody actually believes that he’s going to use it wisely though, right?")
     scene bar with slow_dissolve
@@ -203,6 +205,7 @@ label branch_e_4_4:
     jack_possessing_thinking "Man, it’s a good life."
     hide screen psychic_powers
     scene black_bg
+    $ add_boolean("e_end_complete")
     call screen ending_screen("ENDING E", "Jack got away with it.", "Find the thoughts related to how people feel about Lloyd while playing as Jack. Enough of them will make him rethink his plan.")
 
 label branch_e_4_4_rewind:

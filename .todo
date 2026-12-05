@@ -5,8 +5,6 @@ BLACKMIND TODO
             - Big tasks:
                 - Flow chart
                     // Weekend
-                    - Updoot it so that we only show each imagebutton + the lines connecting them if we've done that scene
-                        - Only display the line breaks and labels for Days 2/3/4 if we've got at least one node there - can just use the node_active() function to check for section 0 of each relevant branch
                     - Add in functionality so that we can jump to a node
                         - Need to act as though it's our first time going there in the day; don't account for other days
                         - When we jump to a node:
