@@ -1615,10 +1615,10 @@ screen pause_menu():
         textbutton _("Flow Chart" if check_boolean("flow_chart_unlocked") else "Locked"):
             style "yellow_button_on_yellow"
             action ((ShowMenu("flow_chart") if check_boolean("flow_chart_unlocked") else Show("modal_popup", message="You have not unlocked this function yet", option_actions=[Hide("modal_popup")])) if clickable_button() else NullAction())
-        textbutton _("Locked"): #"Characters"):
-            style "yellow_button_on_yellow"
+        #textbutton _("Locked"): #"Characters"):
+        #    style "yellow_button_on_yellow"
             #action ShowMenu("characters")
-            action (Show("modal_popup", message="This function is disabled during the demo", option_actions=[Hide("modal_popup")]) if clickable_button() else NullAction())
+        #    action (Show("modal_popup", message="This function is disabled during the demo", option_actions=[Hide("modal_popup")]) if clickable_button() else NullAction())
         textbutton _("Load"):
             style "yellow_button_on_yellow"
             action (ShowMenu("saves_list") if clickable_button() else NullAction())
@@ -1631,17 +1631,17 @@ screen pause_menu():
 
     vbox:
         xalign 0.775
-        yalign 0.75
+        yalign 0.55
         spacing 50
         at trans_fade(1.0, 0.5), fade_side_to_side(1000, 0.5)
-        textbutton _("Locked"): #Psychic Powers"):
-            style "black_button_on_black"
-            #action ShowMenu("upgrades_screen")
-            action (Show("modal_popup", message="This function is disabled during the demo", option_actions=[Hide("modal_popup")]) if clickable_button() else NullAction())
-        textbutton _("Locked"): #Notes"):
-            style "black_button_on_black"
+        #textbutton _("Locked"): #Psychic Powers"):
+        #    style "black_button_on_black"
+        #    #action ShowMenu("upgrades_screen")
+        #    action (Show("modal_popup", message="This function is disabled during the demo", option_actions=[Hide("modal_popup")]) if clickable_button() else NullAction())
+        #textbutton _("Locked"): #Notes"):
+        #    style "black_button_on_black"
             #action ShowMenu("notes")
-            action (Show("modal_popup", message="This function is disabled during the demo", option_actions=[Hide("modal_popup")]) if clickable_button() else NullAction())
+        #    action (Show("modal_popup", message="This function is disabled during the demo", option_actions=[Hide("modal_popup")]) if clickable_button() else NullAction())
         textbutton _("Settings"):
             style "black_button_on_black"
             action (ShowMenu("preferences") if clickable_button() else NullAction())

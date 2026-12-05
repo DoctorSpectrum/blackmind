@@ -7,6 +7,12 @@ BLACKMIND TODO
                     // Weekend
                     - Add in functionality so that we can jump to a node
                         - see notes - lotta shit to be donezo here!
+                            - WHY THE FUCK DOES IT HATE RENPY.JUMP()???!!!! WHAT THE FUCK IS WRONG WITH THAT????
+                                - it's not to do with flow_chart being in a menu, nor is it to do with the fact that it's being called via a python command; Jump("move_location") also doesn't work
+
+                            - not sure what "for all other days, fill it out with the info from the timeline variable" means?
+                            - work out how to clear out the future booleans - we can't just loop through all the keys in the booleans attribute; c won't be affected by a-2+ and so on
+                            - getting a bit confused about how I'm going to do the boolean stuff but I'll work it out in the morning; the logic makes sense
                         - we'll also need to add labels for each node; some of the game overs at least will need their own labels so we can jump there
                 - Add in future vision/keywords for all scenes
                     - Can potentially replace the character variable by reading the current_mind_read_block
@@ -47,6 +53,7 @@ BLACKMIND TODO
                 - Psychic power buttons not perfect on hover; any suggestions for a fix?
                 - Potential idea: unlocking info gets you XP or upgrade points; you can upgrade abilities further beyond one point for each
                 - Currently not showing you how far through a convo you are - do people think this should be added, or does the keywords stuff kind of offset it?
+                - Do people want notes? psychic powers? characters?
 
     - Feedback Phase
         - Delivery Date: 30/03/2027

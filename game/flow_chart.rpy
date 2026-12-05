@@ -2375,7 +2375,7 @@ screen node_selected_display(loaded_node):
                 style "yellow_button"
                 text_font "gui/chubhand.ttf"
                 text_yoffset 2
-                action NullAction()
+                action Function(node_jump, loaded_node)
 
             textbutton _("Back"):
                 xalign 1.0

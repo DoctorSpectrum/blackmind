@@ -302,7 +302,7 @@ init python:
 
     def update_timeline_node(person, branch, day, index):
         key = "day_" + branch + "_" + str(day)
-        if (person in timeline[key] and timeline[key].index(person) not index and index < 3):
+        if (person in timeline[key] and timeline[key].index(person) != index and index < 3):
             person_index = timeline[key].index(person)
             timeline[key][person_index] = timeline[key][index]
 
@@ -316,13 +316,196 @@ init python:
         if (branch == None):
             key = "prologue_1"
         else:
-            key = "branch_" + str(day) + "_" + str(index)
+            key = branch + "_" + str(day) + "_" + str(index)
 
         timeline["booleans"][key].clear()
 
         for boolean in booleans:
             if check_boolean(boolean):
                 timeline["booleans"][key].append(boolean)
+
+    def node_jump(node):
+        #renpy.log(node)
+        global progress_convo, reading_mind, rewound_mind, minds_rewound, minds_read, thoughts_read, branch, day, days
+
+        progress_convo = True
+        reading_mind = False
+        rewound_mind = False
+        minds_rewound = 0
+        minds_read = 0
+        thoughts_read.clear()
+
+        if (node not in ["prologue_1", "prologue_2", "prologue_3"]):
+            branch = node[0]
+            day = int(node[2])
+            if (node[4] in ["0", "1"]):
+                days[branch][day - 1].clear()
+            elif (node[4] in ["2", "3"]):
+                days[branch][day - 1] = days[branch][day - 1][int(node[4]):len(days[branch][day - 1]) - 1]
+
+            if (node[4] in ["1", "2", "3"]):
+                renpy.jump("move_location")
+
+        if (node in ["prologue_1", "prologue_2", "prologue_3"]):
+            branch = None
+            day = 0
+            renpy.log(node)
+        elif (node == "a_1_0"):
+            renpy.log(node)
+        elif (node == "a_1_1"):
+            renpy.log(node)
+        elif (node == "a_1_2"):
+            renpy.log(node)
+        elif (node == "a_1_3"):
+            renpy.log(node)
+        elif (node == "a_1_4_restaurant"):
+            renpy.log(node)
+        elif (node == "a_1_4"):
+            renpy.log(node)
+        elif (node == "a_2_0"):
+            renpy.log(node)
+        elif (node == "a_2_1"):
+            renpy.log(node)
+        elif (node == "a_2_2"):
+            renpy.log(node)
+        elif (node == "a_2_3"):
+            renpy.log(node)
+        elif (node == "a_2_4_restaurant"):
+            renpy.log(node)
+        elif (node == "a_2_4"):
+            renpy.log(node)
+        elif (node == "a_2_4_game_over"):
+            renpy.log(node)
+        elif (node == "a_3_0"):
+            renpy.log(node)
+        elif (node == "a_3_1"):
+            renpy.log(node)
+        elif (node == "a_3_2"):
+            renpy.log(node)
+        elif (node == "a_3_3"):
+            renpy.log(node)
+        elif (node == "a_3_4_restaurant"):
+            renpy.log(node)
+        elif (node == "a_3_4"):
+            renpy.log(node)
+        elif (node == "a_4_0"):
+            renpy.log(node)
+        elif (node == "a_4_1"):
+            renpy.log(node)
+        elif (node == "a_4_2"):
+            renpy.log(node)
+        elif (node == "a_4_3"):
+            renpy.log(node)
+        elif (node == "a_4_4"):
+            renpy.log(node)
+        elif (node == "a_end"):
+            renpy.log(node)
+        elif (node == "a_3_4_game_over"):
+            renpy.log(node)
+        elif (node == "b_3_4"):
+            renpy.log(node)
+        elif (node == "b_4_0"):
+            renpy.log(node)
+        elif (node == "b_4_1"):
+            renpy.log(node)
+        elif (node == "b_4_2"):
+            renpy.log(node)
+        elif (node == "b_4_3"):
+            renpy.log(node)
+        elif (node == "b_4_4"):
+            renpy.log(node)
+        elif (node == "b_end"):
+            renpy.log(node)
+        elif (node == "c_1_4"):
+            renpy.log(node)
+        elif (node == "c_2_0"):
+            renpy.log(node)
+        elif (node == "c_2_1"):
+            renpy.log(node)
+        elif (node == "c_2_2"):
+            renpy.log(node)
+        elif (node == "c_2_3"):
+            renpy.log(node)
+        elif (node == "c_2_4_restaurant"):
+            renpy.log(node)
+        elif (node == "c_2_4"):
+            renpy.log(node)
+        elif (node == "c_3_0"):
+            renpy.log(node)
+        elif (node == "c_3_1"):
+            renpy.log(node)
+        elif (node == "c_3_2"):
+            renpy.log(node)
+        elif (node == "c_3_3"):
+            renpy.log(node)
+        elif (node == "c_3_4_restaurant"):
+            renpy.log(node)
+        elif (node == "c_3_4"):
+            renpy.log(node)
+        elif (node == "c_4_0"):
+            renpy.log(node)
+        elif (node == "c_4_1"):
+            renpy.log(node)
+        elif (node == "c_4_2"):
+            renpy.log(node)
+        elif (node == "c_4_3"):
+            renpy.log(node)
+        elif (node == "c_4_4"):
+            renpy.log(node)
+        elif (node == "c_end"):
+            renpy.log(node)
+        elif (node == "c_3_4_game_over"):
+            renpy.log(node)
+        elif (node == "d_2_4"):
+            renpy.log(node)
+        elif (node == "d_3_0"):
+            renpy.log(node)
+        elif (node == "d_3_1"):
+            renpy.log(node)
+        elif (node == "d_3_2"):
+            renpy.log(node)
+        elif (node == "d_3_3"):
+            renpy.log(node)
+        elif (node == "d_3_4_restaurant"):
+            renpy.log(node)
+        elif (node == "d_3_4_game_over"):
+            renpy.log(node)
+        elif (node == "d_3_4"):
+            renpy.log(node)
+        elif (node == "d_4_0"):
+            renpy.log(node)
+        elif (node == "d_4_1"):
+            renpy.log(node)
+        elif (node == "d_4_2"):
+            renpy.log(node)
+        elif (node == "d_4_3"):
+            renpy.log(node)
+        elif (node == "d_end"):
+            renpy.log(node)
+        elif (node == "e_3_4"):
+            renpy.log(node)
+        elif (node == "e_4_0"):
+            renpy.log(node)
+        elif (node == "e_4_1"):
+            renpy.log(node)
+        elif (node == "e_4_2"):
+            renpy.log(node)
+        elif (node == "e_4_3"):
+            renpy.log(node)
+        elif (node == "e_4_4_afternoon"):
+            renpy.log(node)
+        elif (node == "e_4_4"):
+            renpy.log(node)
+        elif (node == "e_end"):
+            renpy.log(node)
+        elif (node == "f_4_4"):
+            renpy.log(node)
+        elif (node == "f_end"):
+            renpy.log(node)
+        elif (node == "g_end"):
+            renpy.log(node)
+        else:
+            renpy.log("error")
 
     def person_visited(person, branch, day):
         return person in days[branch][day]
