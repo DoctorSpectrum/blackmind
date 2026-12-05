@@ -1209,7 +1209,8 @@ label cat_c_4_rewind:
     hide screen psychic_powers
     scene black_bg with slow_dissolve
 
-    $ visit_person("cat", "c", 2)
+    #$ visit_person("cat", "c", 2)
+    $ add_boolean("c_4_4_complete")
     jump branch_c_4_4
 
 label cat_d_3:

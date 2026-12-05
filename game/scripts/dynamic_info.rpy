@@ -473,5 +473,27 @@ init python:
             return len(timeline["day_c_0"]) > 1
         elif (node in ["c_2_3", "c_2_4_restaurant"]):
             return len(timeline["day_c_0"]) > 2
+        elif (node in ["c_2_4", "c_3_0"]):
+            return len(timeline["day_c_0"]) > 3
+        elif (node == "c_3_1"):
+            return len(timeline["day_c_1"]) > 0
+        elif (node == "c_3_2"):
+            return len(timeline["day_c_1"]) > 1
+        elif (node in ["c_3_3", "c_3_4_restaurant"]):
+            return len(timeline["day_c_1"]) > 2
+        elif (node == "c_3_4_game_over"):
+            return check_boolean("c_3_4_game_over_complete")
+        elif (node in ["c_3_4", "c_4_0"]):
+            return check_boolean("c_3_4_complete")
+        elif (node == "c_4_1"):
+            return len(timeline["day_c_2"]) > 0
+        elif (node == "c_4_2"):
+            return len(timeline["day_c_2"]) > 1
+        elif (node == "c_4_3"):
+            return len(timeline["day_c_2"]) > 2
+        elif (node == "c_4_4"):
+            return check_boolean("c_4_4_complete")
+        elif (node == "c_end"):
+            return check_boolean("c_end_complete")
 
         return False

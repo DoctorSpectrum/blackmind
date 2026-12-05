@@ -412,6 +412,12 @@ label branch_c_2_4_cat:
     lloyd_thinking thinking "But why was the killer coming for him?[wait_1] What was it about Sergei –[wait_05] and the man with the white streak –[wait_05] that made the killer determined to silence them?"
     lloyd_thinking thinking "I’ll have to look further into Sergei tomorrow –[wait_05] I know his name, but I don’t have enough information about who he is."
     lloyd_narrating neutral "I won’t learn anything else here.[wait_1] I return to the train station and head home."
+    if (c_2_4_visited == "cat"):
+        $ update_timeline_node("cat", "c", 0, 3)
+    elif (c_2_4_visited == "eddie"):
+        $ update_timeline_node("eddie", "c", 0, 3)
+    elif (c_2_4_visited == "graves"):
+        $ update_timeline_node("graves", "c", 0, 3)
     scene black_bg with slow_dissolve
 
 label branch_c_3_0:
@@ -491,6 +497,7 @@ label branch_c_3_4:
             lloyd_narrating neutral "I’m questioned by the officer who caught me and although I protest my innocence, they stop listening once I’m recognised as the person who was found with the man with the white streak."
             lloyd_narrating neutral "If I hadn’t gone to Sergei’s venue, I wouldn’t have been locked up for questioning."
             lloyd_narrating neutral "And while I doubt that I’ll end up with strong charges, for now my role in the investigation is done."
+            $ add_boolean("c_3_4_game_over_complete")
             call screen ending_screen("GAME OVER", "Lloyd's investigation ended with him being arrested.", "Visit the library during the day. Read the librarian's mind when Lloyd asks about Sergei directly.")
         "Visit Cat" (locked=not person_visited("cat", "c", 1) or not check_boolean("cat_retrieves_notes"), message=("You did not visit the library today" if not person_visited("cat", "c", 1) else "You did not convince Cat to retrieve Sergei's notes")):
             jump branch_c_3_4_cat
@@ -620,6 +627,7 @@ label lloyd_pdf_interjection_3:
     mental_jack "{size=-8}(Dammit...[wait_05]I’m too weak.){/size}"
     mental_jack "{size=-8}(I thought I could build up my strength more...[wait_05]but I can’t.[wait_1] It’s all over.){/size}"
     mental_jack "{size=-8}(I didn’t even get to have any fun the other night...){/size}"
+    $ add_boolean("c_3_4_complete")
     jump branch_c_4_0
 
 label branch_c_4_0:
@@ -697,4 +705,5 @@ label lloyd_pdf_interjection_5:
     lloyd_narrating neutral "It’s my life that’s important, that I need to protect now."
     lloyd_thinking thinking "I’ll see what I can do once I’ve made it somewhere safe, but for the time  being, I have to look after myself."
     
+    $ add_boolean("c_end_complete")
     call screen ending_screen("ENDING C", "Lloyd fled the city out of fear.", "On Day 2, visit the bar. Read the bartender's mind when she describes her tasks, and find the task she doesn't like. Then visit her in the evening.")
