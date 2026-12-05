@@ -124,6 +124,7 @@ label eddie_unrecognised:
     lloyd_thinking neutral "If I come back another day, he might be in a better mood.[wait_1] For now I’d better keep moving."
     
     $ visit_person("eddie", "a", 0)
+    $ update_timeline_booleans("a", 1, len(days["a"][0]), ["eddie_pretend_indifference", "eddie_name_learned", "eddie_investigates_docherty"])
     jump move_location
 
 label eddie_recognised:
@@ -196,6 +197,7 @@ label eddie_recognised:
 
     $ add_boolean("eddie_investigates_docherty")
     $ visit_person("eddie", "a", 0)
+    $ update_timeline_booleans("a", 1, len(days["a"][0]), ["eddie_pretend_indifference", "eddie_name_learned", "eddie_investigates_docherty"])
     jump move_location
 
 label eddie_a_2:
@@ -449,6 +451,7 @@ label eddie_a_3_rewind:
                 lloyd_thinking thinking "That didn’t go so well.[wait_1] It might not be worth returning here tomorrow if this is how he’s feeling about me."
                 $ visit_person("eddie", "a", 2)
                 $ add_boolean("eddie_ejects_lloyd")
+                $ update_timeline_booleans("a", 3, len(days["a"][2]), ["eddie_bribeable", "eddie_ejects_lloyd"])
                 jump move_location
     elif (person_visited("eddie", "a", 0)):
         $ swap_sprites("eddie_angry")
@@ -581,6 +584,7 @@ label eddie_a_3_rewind:
     lloyd_narrating neutral "I leave the building and think about what to do next."
 
     $ visit_person("eddie", "a", 2)
+    $ update_timeline_booleans("a", 3, len(days["a"][2]), ["eddie_bribeable", "eddie_ejects_lloyd"])
     jump move_location
 
 label eddie_a_b_4:
@@ -881,6 +885,7 @@ label eddie_a_b_4_rewind:
         lloyd_narrating neutral "I decide not to dwell on it for now.[wait_1] I still have things to do."
         lloyd_narrating neutral "Beating myself up won’t stop the man in black."
         $ visit_person("eddie", "a", 3)
+        $ update_timeline_booleans("a", 4, len(days["a"][3]), ["eddie_bribeable_2"])
     else:
         $ current_thought = "eddie_thought_102"
         lloyd neutral "How likely is it that you can find people who are...[wait_05]special?"
@@ -1092,6 +1097,7 @@ label eddie_c_2_rewind:
             lloyd_narrating neutral "I leave the building and begin thinking about where to go next."
 
     $ visit_person("eddie", "c", 0)
+    $ update_timeline_booleans("c", 2, len(days["c"][0]), ["eddie_work_unimportant", "eddie_investigates_sergei"])
     jump move_location
 
 label eddie_c_3:
@@ -1548,6 +1554,7 @@ label eddie_d_3_rewind:
     lloyd_narrating neutral "I leave the building and start thinking about my next destination."
 
     $ visit_person("eddie", "d", 0)
+    $ update_timeline_booleans("d", 3, len(days["d"][0]), ["eddie_interested_docherty", "eddie_investigates_docherty2"])
     jump move_location
 
 label eddie_e_4:
@@ -1663,4 +1670,5 @@ label eddie_e_4_rewind:
     jack_possessing_thinking smug "I’ve got other places to be, anyway."
 
     $ visit_person("eddie", "e", 0)
+    $ update_timeline_booleans("e", 4, len(days["e"][0]), ["eddie_sympathetic"])
     jump move_location

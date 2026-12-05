@@ -154,6 +154,7 @@ label cat_a_1_rewind:
             lloyd_narrating neutral "If not then I can return another day."
     
     $ visit_person("cat", "a", 0)
+    $ update_timeline_booleans("a", 1, len(days["a"][0]), ["cat_books_missing", "cat_name_discovered"])
     jump move_location
 
 label cat_a_2:
@@ -366,6 +367,7 @@ label cat_a_2_rewind:
 
     scene black_bg with quick_dissolve
     $ visit_person("cat", "a", 1)
+    $ update_timeline_booleans("a", 2, len(days["a"][1]), ["cat_named_discovered", "cat_investigates_murders"])
     jump move_location
 
 label cat_a_3:
@@ -916,6 +918,7 @@ label cat_c_2_rewind:
     lloyd_narrating neutral "I leave the library and start thinking about my next destination."
 
     $ visit_person("cat", "c", 0)
+    $ update_timeline_booleans("c", 2, len(days["c"][0]), ["cat_named_discovered", "sergei_name_mentioned", "cat_sergei_mentioned"])
     jump move_location
 
 label cat_c_3:
@@ -1076,6 +1079,7 @@ label cat_c_3_rewind:
             lloyd_narrating neutral "Whatever Cat knew, I hope that it wasn’t anything important."
 
     $ visit_person("cat", "c", 1)
+    $ update_timeline_booleans("c", 3, len(days["c"][1]), ["cat_knows_sergei", "cat_references_community", "cat_retrieves_notes"])
     jump move_location
 
 label cat_c_4:
@@ -1211,6 +1215,7 @@ label cat_c_4_rewind:
 
     #$ visit_person("cat", "c", 2)
     $ add_boolean("c_4_4_complete")
+    $ update_timeline_booleans("c", 3, 4, ["cat_preparing_trap"])
     jump branch_c_4_4
 
 label cat_d_3:
@@ -1554,6 +1559,7 @@ label cat_d_4_rewind:
     lloyd_narrating neutral "For now though, I have other places to visit."
 
     $ visit_person("cat", "d", 1)
+    $ update_timeline_booleans("d", 4, len(days["d"][1]), ["cat_name_discovered"])
     jump move_location
 
 label cat_e_4:
@@ -1701,4 +1707,5 @@ label cat_e_4_rewind:
     jack_possessing_thinking angry "This place is pretty lame.[wait_1] Time to head somewhere else."
 
     $ visit_person("cat", "e", 0)
+    $ update_timeline_booleans("e", 4, len(days["e"][0]), ["cat_sympathetic"])
     jump move_location

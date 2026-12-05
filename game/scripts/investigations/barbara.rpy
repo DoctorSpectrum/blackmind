@@ -168,6 +168,7 @@ label barbara_a_1_rewind:
     lloyd_narrating neutral "One of Barbara’s neighbours might have seen or heard something...[wait_05]but is returning here tonight the best use of my time?"
     
     $ visit_person("barbara", "a", 0)
+    $ update_timeline_booleans("a", 1, len(days["a"][0]), ["barbara_convinced_investigate", "barbara_broken_door", "barbara_family_community"])
     jump move_location
 
 label barbara_a_2:
@@ -476,6 +477,7 @@ label barbara_a_3_rewind:
     lloyd_narrating neutral "For now I should head elsewhere."
 
     $ visit_person("barbara", "a", 2)
+    $ update_timeline_booleans("a", 3, len(days["a"][2]), ["barbara_offer_bribe", "barbara_retrieves_footage"])
     jump move_location
 
 label barbara_a_4:
@@ -1055,6 +1057,7 @@ label barbara_c_2_rewind:
     lloyd_narrating neutral "I leave Icarus behind me and think about my next destination."
 
     $ visit_person("barbara", "c", 0)
+    $ update_timeline_booleans("c", 2, len(days["c"][0]), ["barbara_cleaning_offer", "barbara_investigates_sergei", "barbara_paperwork_offer", "lloyd_offers_paperwork"])
     jump move_location
 
 label barbara_c_3:
@@ -1828,4 +1831,5 @@ label barbara_e_4_rewind:
     jack_possessing_thinking smug "But for now I’ve got elsewhere to be."
 
     $ visit_person("barbara", "e", 0)
+    $ update_timeline_booleans("e", 4, len(days["e"][0]), ["barbara_sympathetic"])
     jump move_location

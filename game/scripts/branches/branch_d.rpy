@@ -170,6 +170,7 @@ label branch_d_2_4_rewind:
     lloyd_thinking thinking "Who the hell is Jack?"
     scene black_bg with slow_dissolve
     mental_jack "Another one dead...[wait_05]bastard."
+    $ update_timeline_booleans("d", 2, 4, ["sergei_mind_read"])
     $ add_boolean("d_2_4_complete")
     jump branch_d_3_0
 

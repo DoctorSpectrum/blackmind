@@ -628,6 +628,7 @@ label lloyd_pdf_interjection_3:
     mental_jack "{size=-8}(I thought I could build up my strength more...[wait_05]but I can’t.[wait_1] It’s all over.){/size}"
     mental_jack "{size=-8}(I didn’t even get to have any fun the other night...){/size}"
     $ add_boolean("c_3_4_complete")
+    $ update_timeline_booleans("c", 3, 4, ["lloyd_pdf_interjection_1", "lloyd_pdf_interjection_2", "lloyd_pdf_interjection_3"])
     jump branch_c_4_0
 
 label branch_c_4_0:
@@ -704,6 +705,7 @@ label lloyd_pdf_interjection_5:
     lloyd_narrating neutral "Another person with psychic abilities might be targeted in my stead, but I can’t worry about them."
     lloyd_narrating neutral "It’s my life that’s important, that I need to protect now."
     lloyd_thinking thinking "I’ll see what I can do once I’ve made it somewhere safe, but for the time  being, I have to look after myself."
+    $ update_timeline_booleans("c", 4, 4, ["lloyd_pdf_interjection_4"])
     
     $ add_boolean("c_end_complete")
     call screen ending_screen("ENDING C", "Lloyd fled the city out of fear.", "On Day 2, visit the bar. Read the bartender's mind when she describes her tasks, and find the task she doesn't like. Then visit her in the evening.")

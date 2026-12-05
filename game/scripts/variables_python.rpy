@@ -301,10 +301,28 @@ init python:
         update_timeline_node(person, branch, day, len(days[branch][day]) - 1)
 
     def update_timeline_node(person, branch, day, index):
-        if (len(timeline["day_" + branch + "_" + str(day)]) > index):
-            timeline["day_" + branch + "_" + str(day)][index] = person
+        key = "day_" + branch + "_" + str(day)
+        if (person in timeline[key] and timeline[key].index(person) not index and index < 3):
+            person_index = timeline[key].index(person)
+            timeline[key][person_index] = timeline[key][index]
+
+        if (len(timeline[key]) > index):
+            timeline[key][index] = person
         else:
-            timeline["day_" + branch + "_" + str(day)].append(person)
+            timeline[key].append(person)
+
+    def update_timeline_booleans(branch, day, index, booleans):
+        key = "_errors"
+        if (branch == None):
+            key = "prologue_1"
+        else:
+            key = "branch_" + str(day) + "_" + str(index)
+
+        timeline["booleans"][key].clear()
+
+        for boolean in booleans:
+            if check_boolean(boolean):
+                timeline["booleans"][key].append(boolean)
 
     def person_visited(person, branch, day):
         return person in days[branch][day]

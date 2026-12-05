@@ -544,6 +544,7 @@ label prologue_12:
     jack worried "How -[wait_05] how did you know?[wait_1] You -[wait_05] you shouldn’t know...[wait_05]you couldn’t know..."
     $ barbara_partial("angry_01")
     bartender "I have no clue what you’re talking about, but that’s enough.[wait_1] Get out of my bar."
+    $ update_timeline_booleans(None, 0, 0, ["prologue_bar_interested", "prologue_bar_history", "prologue_interior_designing", "prologue_interior_designing_2", "prologue_drink_policies", "prologue_drink_discounts", "prologue_drink_review"])
     scene black_bg with quick_dissolve
 
 label prologue_13:

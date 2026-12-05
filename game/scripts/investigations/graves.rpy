@@ -160,6 +160,7 @@ label graves_a_1_rewind:
     lloyd_narrating neutral "If I come by, I might be able to help steer him in the right direction, and he’ll hopefully have a better sense of how long things will take."
 
     $ visit_person("graves", "a", 0)
+    $ update_timeline_booleans("a", 1, len(days["a"][0]), ["graves_no_cases", "identify_graves_lie"])
     jump move_location
 
 label graves_a_2:
@@ -526,6 +527,7 @@ label graves_a_3_rewind:
     lloyd_narrating neutral "I’ll return to his office in the future and see what he manages to uncover."
 
     $ visit_person("graves", "a", 2)
+    $ update_timeline_booleans("a", 3, len(days["a"][2]), ["graves_recognises_jack", "graves_mentioned_jack"])
     jump move_location
 
 label graves_a_4:
@@ -1873,4 +1875,5 @@ label graves_e_4_rewind:
     jack_possessing_thinking worried "I have to keep moving."
 
     $ visit_person("graves", "e", 0)
+    $ update_timeline_booleans("e", 4, len(days["e"][0]), ["graves_sympathetic"])
     jump move_location
