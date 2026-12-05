@@ -708,7 +708,7 @@ screen flow_chart():
                         null
                     null
                     null
-                    if (node_active("c_2_4")):
+                    if (node_active("c_2_4_restaurant")):
                         frame: 
                             style "timeline_line_vertical"
                     else:
@@ -716,8 +716,11 @@ screen flow_chart():
                     null
                     null
                     null
-                    frame: 
-                        style "timeline_line_vertical"
+                    if (node_active("c_2_4_restaurant")):
+                        frame: 
+                            style "timeline_line_vertical"
+                    else:
+                        null
                     null
                     null
                     null
@@ -749,9 +752,12 @@ screen flow_chart():
                     null
                     null
                     null
-                    imagebutton:
-                        auto "gui/icons/timeline_node_barbara_%s.png"
-                        action SetScreenVariable("loaded_node", "d_2_4")
+                    if (node_active("d_2_4")):
+                        imagebutton:
+                            auto "gui/icons/timeline_node_barbara_%s.png"
+                            action SetScreenVariable("loaded_node", "d_2_4")
+                    else:
+                        null
                     null
                     null
                     null
@@ -776,8 +782,11 @@ screen flow_chart():
                     null
                     null
                     null
-                    frame: 
-                        style "timeline_line_vertical"
+                    if (node_active("d_3_0")):
+                        frame: 
+                            style "timeline_line_vertical"
+                    else:
+                        null
                     null
                     null
                     null
@@ -804,9 +813,12 @@ screen flow_chart():
                     null
                     null
                     null
-                    imagebutton:
-                        auto "gui/icons/timeline_node_morning_%s.png"
-                        action SetScreenVariable("loaded_node", "d_3_0")
+                    if (node_active("d_3_0")):
+                        imagebutton:
+                            auto "gui/icons/timeline_node_morning_%s.png"
+                            action SetScreenVariable("loaded_node", "d_3_0")
+                    else:
+                        null
                     null
                     null
                     null
@@ -831,8 +843,11 @@ screen flow_chart():
                     null
                     null
                     null
-                    frame: 
-                        style "timeline_line_vertical"
+                    if (node_active("d_3_1")):
+                        frame: 
+                            style "timeline_line_vertical"
+                    else:
+                        null
                     null
                     null
                     null
@@ -859,15 +874,12 @@ screen flow_chart():
                     null
                     null
                     null
-                    frame: 
-                        style_prefix "timeline_node"
-                        at transform:
-                            rotate -45
-
+                    if (node_active("d_3_1")):
                         imagebutton:
-                            idle Solid("#F2EE29")
-                            hover Solid("#D1CE21")
+                            auto "gui/icons/timeline_node_" + timeline["day_d_0"][0] + "_%s.png"
                             action SetScreenVariable("loaded_node", "d_3_1")
+                    else:
+                        null
                     null
                     null
                     null
@@ -892,8 +904,11 @@ screen flow_chart():
                     null
                     null
                     null
-                    frame: 
-                        style "timeline_line_vertical"
+                    if (node_active("d_3_2")):
+                        frame: 
+                            style "timeline_line_vertical"
+                    else:
+                        null
                     null
                     null
                     null
@@ -920,15 +935,12 @@ screen flow_chart():
                     null
                     null
                     null
-                    frame: 
-                        style_prefix "timeline_node"
-                        at transform:
-                            rotate -45
-
+                    if (node_active("d_3_2")):
                         imagebutton:
-                            idle Solid("#F2EE29")
-                            hover Solid("#D1CE21")
+                            auto "gui/icons/timeline_node_" + timeline["day_d_0"][1] + "_%s.png"
                             action SetScreenVariable("loaded_node", "d_3_2")
+                    else:
+                        null
                     null
                     null
                     null
@@ -953,8 +965,11 @@ screen flow_chart():
                     null
                     null
                     null
-                    frame: 
-                        style "timeline_line_vertical"
+                    if (node_active("d_3_3")):
+                        frame: 
+                            style "timeline_line_vertical"
+                    else:
+                        null
                     null
                     null
                     null
@@ -981,15 +996,12 @@ screen flow_chart():
                     null
                     null
                     null
-                    frame: 
-                        style_prefix "timeline_node"
-                        at transform:
-                            rotate -45
-
+                    if (node_active("d_3_3")):
                         imagebutton:
-                            idle Solid("#F2EE29")
-                            hover Solid("#D1CE21")
+                            auto "gui/icons/timeline_node_" + timeline["day_d_0"][2] + "_%s.png"
                             action SetScreenVariable("loaded_node", "d_3_3")
+                    else:
+                        null
                     null
                     null
                     null
@@ -1014,8 +1026,11 @@ screen flow_chart():
                     null
                     null
                     null
-                    frame: 
-                        style "timeline_line_vertical"
+                    if (node_active("d_3_4_restaurant")):
+                        frame: 
+                            style "timeline_line_vertical"
+                    else:
+                        null
                     null
                     null
                     null
@@ -1048,17 +1063,24 @@ screen flow_chart():
                         null
                         null
                         null
-                    frame: 
-                        style "timeline_line_horizontal_half"
-                    frame: 
-                        style "timeline_line_horizontal"
-                    imagebutton:
-                        auto "gui/icons/timeline_node_evening_%s.png"
-                        action SetScreenVariable("loaded_node", "d_3_4_restaurant")
-                    frame: 
-                        style "timeline_line_horizontal"
-                    frame: 
-                        style "timeline_line_horizontal_half"
+                    if (node_active("d_3_4_restaurant")):
+                        frame: 
+                            style "timeline_line_horizontal_half"
+                        frame: 
+                            style "timeline_line_horizontal"
+                        imagebutton:
+                            auto "gui/icons/timeline_node_evening_%s.png"
+                            action SetScreenVariable("loaded_node", "d_3_4_restaurant")
+                        frame: 
+                            style "timeline_line_horizontal"
+                        frame: 
+                            style "timeline_line_horizontal_half"
+                    else:
+                        null
+                        null
+                        null
+                        null
+                        null
                     null
                     null
 
@@ -1086,14 +1108,21 @@ screen flow_chart():
                         null
                         null
                         null
-                    frame: 
-                        style "timeline_line_vertical"
-                    null
-                    frame: 
-                        style "timeline_line_vertical"
-                    null
-                    frame: 
-                        style "timeline_line_vertical"
+                    if (node_active("d_3_4_restaurant")):
+                        frame: 
+                            style "timeline_line_vertical"
+                        null
+                        frame: 
+                            style "timeline_line_vertical"
+                        null
+                        frame: 
+                            style "timeline_line_vertical"
+                    else:
+                        null
+                        null
+                        null
+                        null
+                        null
                     null
                     null
 
@@ -1131,13 +1160,19 @@ screen flow_chart():
                             action SetScreenVariable("loaded_node", "c_3_4_game_over")
                     else:
                         null
-                    imagebutton:
-                        auto "gui/icons/timeline_node_eddie_%s.png"
-                        action SetScreenVariable("loaded_node", "d_3_4")
+                    if (node_active("d_3_4")):
+                        imagebutton:
+                            auto "gui/icons/timeline_node_eddie_%s.png"
+                            action SetScreenVariable("loaded_node", "d_3_4")
+                    else:
+                        null
                     null
-                    imagebutton:
-                        auto "gui/icons/timeline_node_game_over_%s.png"
-                        action SetScreenVariable("loaded_node", "d_3_4_game_over")
+                    if (node_active("d_3_4_game_over")):
+                        imagebutton:
+                            auto "gui/icons/timeline_node_game_over_%s.png"
+                            action SetScreenVariable("loaded_node", "d_3_4_game_over")
+                    else:
+                        null
                     null
                     imagebutton:
                         auto "gui/icons/timeline_node_eddie_%s.png"
@@ -1166,8 +1201,11 @@ screen flow_chart():
                         null
                     null
                     null
-                    frame:
-                        style "timeline_line_vertical"
+                    if (node_active("d_4_0")):
+                        frame:
+                            style "timeline_line_vertical"
+                    else:
+                        null
                     null
                     null
                     null
@@ -1200,9 +1238,12 @@ screen flow_chart():
                         null
                     null
                     null
-                    imagebutton:
-                        auto "gui/icons/timeline_node_morning_%s.png"
-                        action SetScreenVariable("loaded_node", "d_4_0")
+                    if (node_active("d_4_0")):
+                        imagebutton:
+                            auto "gui/icons/timeline_node_morning_%s.png"
+                            action SetScreenVariable("loaded_node", "d_4_0")
+                    else:
+                        null
                     null
                     null
                     null
@@ -1233,8 +1274,11 @@ screen flow_chart():
                         null
                     null
                     null
-                    frame:
-                        style "timeline_line_vertical"
+                    if (node_active("d_4_1")):
+                        frame:
+                            style "timeline_line_vertical"
+                    else:
+                        null
                     null
                     null
                     null
@@ -1267,15 +1311,12 @@ screen flow_chart():
                         null
                     null
                     null
-                    frame: 
-                        style_prefix "timeline_node"
-                        at transform:
-                            rotate -45
-
+                    if (node_active("d_4_1")):
                         imagebutton:
-                            idle Solid("#F2EE29")
-                            hover Solid("#D1CE21")
+                            auto "gui/icons/timeline_node_" + timeline["day_d_1"][0] + "_%s.png"
                             action SetScreenVariable("loaded_node", "d_4_1")
+                    else:
+                        null
                     null
                     null
                     null
@@ -1312,8 +1353,11 @@ screen flow_chart():
                         null
                     null
                     null
-                    frame:
-                        style "timeline_line_vertical"
+                    if (node_active("d_4_2")):
+                        frame:
+                            style "timeline_line_vertical"
+                    else:
+                        null
                     null
                     null
                     null
@@ -1346,15 +1390,12 @@ screen flow_chart():
                         null
                     null
                     null
-                    frame: 
-                        style_prefix "timeline_node"
-                        at transform:
-                            rotate -45
-
+                    if (node_active("d_4_2")):
                         imagebutton:
-                            idle Solid("#F2EE29")
-                            hover Solid("#D1CE21")
+                            auto "gui/icons/timeline_node_" + timeline["day_d_1"][1] + "_%s.png"
                             action SetScreenVariable("loaded_node", "d_4_2")
+                    else:
+                        null
                     null
                     null
                     null
@@ -1391,8 +1432,11 @@ screen flow_chart():
                         null
                     null
                     null
-                    frame:
-                        style "timeline_line_vertical"
+                    if (node_active("d_4_3")):
+                        frame:
+                            style "timeline_line_vertical"
+                    else:
+                        null
                     null
                     null
                     null
@@ -1425,15 +1469,12 @@ screen flow_chart():
                         null
                     null
                     null
-                    frame: 
-                        style_prefix "timeline_node"
-                        at transform:
-                            rotate -45
-
+                    if (node_active("d_4_3")):
                         imagebutton:
-                            idle Solid("#F2EE29")
-                            hover Solid("#D1CE21")
+                            auto "gui/icons/timeline_node_" + timeline["day_d_1"][2] + "_%s.png"
                             action SetScreenVariable("loaded_node", "d_4_3")
+                    else:
+                        null
                     null
                     null
                     null
@@ -1470,8 +1511,11 @@ screen flow_chart():
                         null
                     null
                     null
-                    frame:
-                        style "timeline_line_vertical"
+                    if (node_active("d_end")):
+                        frame:
+                            style "timeline_line_vertical"
+                    else:
+                        null
                     null
                     null
                     null
@@ -1504,9 +1548,12 @@ screen flow_chart():
                         null
                     null
                     null
-                    imagebutton:
-                        auto "gui/icons/timeline_node_d_%s.png"
-                        action SetScreenVariable("loaded_node", "d_end")
+                    if (node_active("d_end")):
+                        imagebutton:
+                            auto "gui/icons/timeline_node_d_%s.png"
+                            action SetScreenVariable("loaded_node", "d_end")
+                    else:
+                        null
                     null
                     null
                     frame:
@@ -2154,6 +2201,12 @@ screen node_selected_display(loaded_node):
             xpos 1310
             ypos 3090
             text _("Lloyd thought about where to go next."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "d_3_4_game_over"):
+            xpos 1220
+            ypos 3320
+            text _("Lloyd returned home, but his apartment was broken into by Docherty. Docherty then killed him."):
                 style "node_active_text"
                 at trans_fade(0.6, 0.5)
         elif (loaded_node == "d_3_4"):

@@ -170,6 +170,7 @@ label branch_d_2_4_rewind:
     lloyd_thinking thinking "Who the hell is Jack?"
     scene black_bg with slow_dissolve
     mental_jack "Another one dead...[wait_05]bastard."
+    $ add_boolean("d_2_4_complete")
     jump branch_d_3_0
 
 label branch_d_2_4_sergei_rewind:
@@ -256,6 +257,7 @@ label branch_d_3_4:
             $ play_sound("gunshot.mp3", pause=0.75, transition=white_flash)
             hide screen psychic_powers
             scene black_bg
+            $ add_boolean("d_3_4_game_over_complete")
             call screen ending_screen("GAME OVER", "Lloyd was found by Docherty and killed.", "Visit Eddie during the day and read his mind when he brings up Docherty. Then visit him in the evening.")
         "Visit Eddie" (locked=not person_visited("eddie", "d", 0) or not check_boolean("eddie_investigates_docherty2"), message=("You did not visit Eddie today" if not person_visited("eddie", "d", 0) else "You did not convince Eddie to help you")):
             jump branch_d_3_4_eddie
@@ -404,6 +406,7 @@ label branch_d_3_4_eddie_safety:
     mental_jack "{size=-8}(Dammit...[wait_05]I’m too weak.){/size}"
     mental_jack "{size=-8}(I thought I could build up my strength more...[wait_05]but I can’t.[wait_1] It’s all over. ){/size}"
     mental_jack "{size=-8}(Still...[wait_05]at least...[wait_05]that fucker was offed...[wait_05]That’ll show him...)"
+    $ add_boolean("d_3_4_complete")
 
 label branch_d_4_0:
     hide screen calendar
@@ -483,4 +486,5 @@ label branch_d_4_4:
     $ play_sound("gunshot.mp3", pause=0.75, transition=white_flash)
     hide screen psychic_powers
     scene black_bg
+    $ add_boolean("d_end_complete")
     call screen ending_screen("ENDING D", "Lloyd was killed by Eddie, the mastermind behind Docherty.", "In addition to Eddie, visit the detective on Day 3. Then help Eddie when Docherty attacks.")
