@@ -338,10 +338,21 @@ init python:
         if (node not in ["prologue_1", "prologue_2", "prologue_3"]):
             branch = node[0]
             day = int(node[2])
+            day_index = day
+
+            if (branch == "a"):
+                day_index = day - 1
+            elif (branch == "c"):
+                day_index = day - 2
+            elif (branch == "d"):
+                day_index = day -3
+            elif (branch in ["b", "e"]):
+                day_index = day -4
+
             if (node[4] in ["0", "1"]):
-                days[branch][day - 1].clear()
+                days[branch][day_index].clear()
             elif (node[4] in ["2", "3"]):
-                days[branch][day - 1] = days[branch][day - 1][int(node[4]):len(days[branch][day - 1]) - 1]
+                days[branch][day_index] = days[branch][day_index][0:int(node[4]) - 1]
 
             if (node[4] in ["1", "2", "3"]):
                 renpy.jump("move_location")
