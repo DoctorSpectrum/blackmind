@@ -1890,7 +1890,7 @@ screen node_selected_display(loaded_node):
             xpos 850
             ypos 150
 
-            text _("Jack chose to go to the Restaurant. While there, he had a psychic vision of an attack that would be happening soon."):
+            text _("Jack chose to go to the " + ("restaurant" if location == "restaurant" else "music venue") + ". While there, he had a psychic vision of an attack that would be happening soon."):
                 style "node_active_text"
                 at trans_fade(0.6, 0.5)
         elif (loaded_node == "prologue_3"):

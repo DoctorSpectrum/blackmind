@@ -32,3 +32,8 @@ label move_location():
             jump branch_e_4_4
 
     call screen map_navigation() 
+
+
+label error_handling():
+    narrator "An error has occurred in jumping you to your destination. Please report this error on our {a=https://toomanyteeth.net/contact}contact page (https://toomanyteeth.net/contact){/a} or {a=https://discord.gg/HYkSGNa5MZ}Discord (https://discord.gg/HYkSGNa5MZ){/a}"
+    $ MainMenu()

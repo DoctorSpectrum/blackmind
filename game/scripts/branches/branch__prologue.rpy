@@ -545,9 +545,9 @@ label prologue_12:
     $ barbara_partial("angry_01")
     bartender "I have no clue what you’re talking about, but that’s enough.[wait_1] Get out of my bar."
     $ update_timeline_booleans(None, 0, 0, ["prologue_bar_interested", "prologue_bar_history", "prologue_interior_designing", "prologue_interior_designing_2", "prologue_drink_policies", "prologue_drink_discounts", "prologue_drink_review"])
-    scene black_bg with quick_dissolve
 
 label prologue_13:
+    scene black_bg with quick_dissolve
     hide screen psychic_powers
     $ _history_list = []
     $ play_music("ambient_1")

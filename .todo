@@ -3,31 +3,37 @@ BLACKMIND TODO
         - Delivery Date: 31/12/2027
         - Deliverables:
             - Big tasks:
+                // Monday
                 - Flow chart
-                    // Weekend
                     - Add in functionality so that we can jump to a node
-                        - see notes - lotta shit to be donezo here!
-                            - WHY THE FUCK DOES IT HATE RENPY.JUMP()???!!!! WHAT THE FUCK IS WRONG WITH THAT????
-                                - it's not to do with flow_chart being in a menu, nor is it to do with the fact that it's being called via a python command; Jump("move_location") also doesn't work
-
-                            - not sure what "for all other days, fill it out with the info from the timeline variable" means?
-                            - work out how to clear out the future booleans - we can't just loop through all the keys in the booleans attribute; c won't be affected by a-2+ and so on
-                            - getting a bit confused about how I'm going to do the boolean stuff but I'll work it out in the morning; the logic makes sense
+                        - Keep working through the node list - I think that I've sorted out most of what I need
                         - we'll also need to add labels for each node; some of the game overs at least will need their own labels so we can jump there
+
+                // Tuesday
                 - Add in future vision/keywords for all scenes
                     - Can potentially replace the character variable by reading the current_mind_read_block
+                        - deffo do this - it should fix up docherty showing up if we jump back to prologue_01
+
+                // Wednesday
                 - Time permitting:
                     - Go through all TODOs and updoot/remove them
                     - Improve camera shutter effect for Lloyd mind read
                     - Opening up the flow chart has it automatically scrolled to where you currently are
                     - Updoot the save screen to show when we've saved (day + period at the very least) when we load a save
+
+                // Thursday/Friday
                 - Run through the notes docco and check what needs to be changed according to that
+
+                // Monday - Friday
                 - Finish placeholder CGs
                     - Add in CGs to gallery and add in functionality for unlocking them
                 - Add in Lloyd pic for psychic effects, plus a version with the white streak
+
+                // Saturday (?)
                 - Add in placeholder music
 
-            - Smol tasks:                
+            // Sunday (?)
+            - Smol tasks:
                 - Clear the thoughts_read array when we jump back to location selection
                 - Flag to stop psychic effects occurring when we use them (for use during CGs)
                 - Stop fast-forwarding when we go to the location selection

@@ -326,7 +326,7 @@ init python:
 
     def node_jump(node):
         #renpy.log(node)
-        global progress_convo, reading_mind, rewound_mind, minds_rewound, minds_read, thoughts_read, branch, day, days
+        global progress_convo, reading_mind, rewound_mind, minds_rewound, minds_read, thoughts_read, branch, day, days, timeline
 
         progress_convo = True
         reading_mind = False
@@ -335,44 +335,87 @@ init python:
         minds_read = 0
         thoughts_read.clear()
 
-        if (node not in ["prologue_1", "prologue_2", "prologue_3"]):
-            branch = node[0]
-            day = int(node[2])
-            day_index = day
+        renpy.hide_screen("calendar")
 
-            if (branch == "a"):
-                day_index = day - 1
-            elif (branch == "c"):
-                day_index = day - 2
-            elif (branch == "d"):
-                day_index = day -3
-            elif (branch in ["b", "e"]):
-                day_index = day -4
+        #renpy.log(timeline["booleans"])
+        #renpy.log(generate_day_names(["a", "b", "c", "d", "e"]))
+        #renpy.log(generate_day_names(["a_0", "c_0", "d"]))
+        #renpy.log(generate_boolean_names(["a_1", "a_2", "a_3", "a_4", "c_4_4", "d_2_4"]))
 
-            if (node[4] in ["0", "1"]):
-                days[branch][day_index].clear()
-            elif (node[4] in ["2", "3"]):
-                days[branch][day_index] = days[branch][day_index][0:int(node[4]) - 1]
+        # we always clear the booleans/days for future nodes from our destination
+        # we always fill in the booleans/days for past nodes from our destination
 
-            if (node[4] in ["1", "2", "3"]):
-                renpy.jump("move_location")
-
-        if (node in ["prologue_1", "prologue_2", "prologue_3"]):
+        if (node == "prologue_1"):
             branch = None
             day = 0
-            renpy.log(node)
-        elif (node == "a_1_0"):
-            renpy.log(node)
+
+            clear_future_nodes(generate_day_names(["a", "b", "c", "d", "e"]), generate_boolean_names(["prologue_1", "a_1", "a_2", "a_3", "a_4", "c_2", "c_3", "c_4_4", "d_2_4", "d_3", "d_4", "e_4"]))
+            renpy.jump_out_of_context("prologue_01")
+        elif (node == "prologue_2"):
+            branch = None
+            day = 0
+            
+            refresh_past_nodes([], ["prologue_1"])
+            clear_future_nodes(generate_day_names(["a", "b", "c", "d", "e"]), generate_boolean_names(["a_1", "a_2", "a_3", "a_4", "c_2", "c_3", "c_4_4", "d_2_4", "d_3", "d_4", "e_4"]))
+            renpy.jump_out_of_context("prologue_13")
+        elif (node == "prologue_3"):
+            branch = None
+            day = 0
+
+            refresh_past_nodes([], ["prologue_1"])
+            clear_future_nodes(generate_day_names(["a", "b", "c", "d", "e"]), generate_boolean_names(["a_1", "a_2", "a_3", "a_4", "c_2", "c_3", "c_4_4", "d_2_4", "d_3", "d_4", "e_4"]))
+            renpy.jump_out_of_context("prologue_15")
+
+        branch = node[0]
+        day = int(node[2])
+        day_index = day
+
+        if (branch == "a"):
+            day_index = day - 1
+        elif (branch == "c"):
+            day_index = day - 2
+        elif (branch == "d"):
+            day_index = day -3
+        elif (branch in ["b", "e"]):
+            day_index = day -4
+
+        if (node[4] in ["0", "1"]):
+            days[branch][day_index].clear()
+        elif (node[4] in ["2", "3"]):
+            days[branch][day_index].extend(days[branch][day_index][0:int(node[4]) - 1])
+            #days[branch][day_index] = days[branch][day_index][0:int(node[4]) - 1]
+
+        destination_label = "error_handling"
+
+        if (node == "a_1_0"):
+            refresh_past_nodes([], ["prologue_1"])
+            clear_future_nodes(generate_day_names(["a", "b", "c", "d", "e"]), generate_boolean_names(["a_1", "a_2", "a_3", "a_4", "c_2", "c_3", "c_4_4", "d_2_4", "d_3", "d_4", "e_4"]))
+            destination_label = "branch_a_1_0"
         elif (node == "a_1_1"):
-            renpy.log(node)
+            refresh_past_nodes([], ["prologue_1"])
+            clear_future_nodes(generate_day_names(["a", "b", "c", "d", "e"]), generate_boolean_names(["a_1", "a_2", "a_3", "a_4", "c_2", "c_3", "c_4_4", "d_2_4", "d_3", "d_4", "e_4"]))
+            destination_label = "move_location"
         elif (node == "a_1_2"):
-            renpy.log(node)
+            refresh_past_nodes([], ["prologue_1", "a_1_1"])
+            clear_future_nodes(generate_day_names(["a_1", "a_2", "a_3", "b", "c", "d", "e"]), generate_boolean_names(["a_1_2", "a_1_3", "a_2", "a_3", "a_4", "c_2", "c_3", "c_4_4", "d_2_4", "d_3", "d_4", "e_4"]))
+            destination_label = "move_location"
         elif (node == "a_1_3"):
-            renpy.log(node)
+            refresh_past_nodes([], ["prologue_1", "a_1_1", "a_1_2"])
+            clear_future_nodes(generate_day_names(["a_1", "a_2", "a_3", "b", "c", "d", "e"]), generate_boolean_names(["a_1_3", "a_2", "a_3", "a_4", "c_2", "c_3", "c_4_4", "d_2_4", "d_3", "d_4", "e_4"]))
+            destination_label = "move_location"
         elif (node == "a_1_4_restaurant"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0"], generate_boolean_names(["prologue_1", "a_1"]))
+            clear_future_nodes(generate_day_names(["a_1", "a_2", "a_3", "b", "c", "d", "e"]), generate_boolean_names(["a_2", "a_3", "a_4", "c_2", "c_3", "c_4_4", "d_2_4", "d_3", "d_4", "e_4"]))
+            destination_label = "branch_a_1_4"
         elif (node == "a_1_4"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0"], generate_boolean_names(["prologue_1", "a_1"]))
+            clear_future_nodes(generate_day_names(["a_1", "a_2", "a_3", "b", "c", "d", "e"]), generate_boolean_names(["a_2", "a_3", "a_4", "c_2", "c_3", "c_4_4", "d_2_4", "d_3", "d_4", "e_4"]))
+            if (timeline["day_a_3"] == "barbara"):
+                destination_label = "branch_a_1_4_barbara"
+            elif (timeline["day_a_3"] == "cat"):
+                destination_label = "branch_a_1_4_cat"
+            elif (timeline["day_a_3"] == "graves"):
+                destination_label = "branch_a_1_4_graves"
         elif (node == "a_2_0"):
             renpy.log(node)
         elif (node == "a_2_1"):
@@ -517,6 +560,103 @@ init python:
             renpy.log(node)
         else:
             renpy.log("error")
+
+        renpy.jump_out_of_context(destination_label)
+
+    def generate_day_names(day_names):
+        new_days = []
+        for day_name in day_names:
+            if (day_name == "a"):
+                new_days.append("a_0")
+                new_days.append("a_1")
+                new_days.append("a_2")
+                new_days.append("a_3")
+            elif (day_name == "b"):
+                new_days.append("b_0")
+            elif (day_name == "c"):
+                new_days.append("c_0")
+                new_days.append("c_1")
+                new_days.append("c_2")
+            elif (day_name == "d"):
+                new_days.append("d_0")
+                new_days.append("d_1")
+            elif (day_name == "e"):
+                new_days.append("e_0")
+            else:
+                new_days.append(day_name)
+
+        return new_days
+
+    def generate_boolean_names(boolean_names):
+        new_booleans = []
+        for boolean_name in boolean_names:
+            if (boolean_name == "a_1"):
+                new_booleans.append("a_1_1")
+                new_booleans.append("a_1_2")
+                new_booleans.append("a_1_3")
+            elif (boolean_name == "a_2"):
+                new_booleans.append("a_2_1")
+                new_booleans.append("a_2_2")
+                new_booleans.append("a_2_3")
+            elif (boolean_name == "a_3"):
+                new_booleans.append("a_3_1")
+                new_booleans.append("a_3_2")
+                new_booleans.append("a_3_3")
+            elif (boolean_name == "a_4"):
+                new_booleans.append("a_4_1")
+                new_booleans.append("a_4_2")
+                new_booleans.append("a_4_3")
+            elif (boolean_name == "c_2"):
+                new_booleans.append("c_2_1")
+                new_booleans.append("c_2_2")
+                new_booleans.append("c_2_3")
+            elif (boolean_name == "c_3"):
+                new_booleans.append("c_3_1")
+                new_booleans.append("c_3_2")
+                new_booleans.append("c_3_3")
+                new_booleans.append("c_3_4")
+            elif (boolean_name == "d_3"):
+                new_booleans.append("d_3_1")
+                new_booleans.append("d_3_2")
+                new_booleans.append("d_3_3")
+            elif (boolean_name == "d_4"):
+                new_booleans.append("d_4_1")
+                new_booleans.append("d_4_2")
+                new_booleans.append("d_4_3")
+            elif (boolean_name == "e_4"):
+                new_booleans.append("e_4_1")
+                new_booleans.append("e_4_2")
+                new_booleans.append("e_4_3")
+            else:
+                new_booleans.append(boolean_name)
+
+        return new_booleans
+
+    def refresh_past_nodes(day_names=[], boolean_nodes=[]):
+        global days, timeline
+
+        for day in day_names:
+            branch_name = day[0]
+            branch_day = day[2]
+            #days[branch_name][int(branch_day)] = timeline["day_" + branch_name + "_" + branch_day]
+            days[branch_name][int(branch_day)].extend(timeline["day_" + branch_name + "_" + branch_day])
+
+        for boolean_node in boolean_nodes:
+            for boolean in timeline["booleans"][boolean_node]:
+                if not check_boolean(boolean):
+                    add_boolean(boolean)
+
+    def clear_future_nodes(day_names=[], boolean_nodes=[]):
+        global days, timeline
+
+        for day in day_names:
+            branch_name = day[0]
+            branch_day = day[2]
+            days[branch_name][int(branch_day)].clear()
+
+        for boolean_node in boolean_nodes:
+            for boolean in timeline["booleans"][boolean_node]:
+                remove_boolean(boolean)
 
     def person_visited(person, branch, day):
         return person in days[branch][day]
