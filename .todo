@@ -5,10 +5,10 @@ BLACKMIND TODO
             - Big tasks:
                 // Tuesday
                 - Flow chart testing
-                    - Jump to A-2-2, we can't visit the destination we went to on A-2-1. If we then immediately jump to A-2-3 before selecting anything (and prolly before finishing the scene) we still can't visit the A-2-1 location, but A-2-2 hasn't been repopulated from the flow chart.
-
                     - Test upgrades functionality - run through all of A branch, then jump back to A-2-0. What's the upgrade screen look like?
                         - Assumption correct; jumping back we have mind reads selected but neither of the other two. Work out what I need to write to the timeline variable and clear/re-add it when we jump, similar to the other stuff
+                        - Updoot: might not need to set it in the timeline; we have when we upgraded in the name of the boolean. Have a think about it but might be able to unset/reset it based on where we are; it's sorta like a contained timeline
+                            in and of itself
                     - Run through the entire game, and try to fill out the entire flow chart. End of each run, jump back to A-1-0 and go to the next branch; see if there are any issues
                     - After running through the entire game and filling out the flow chart, jump to A-1-0, get to the location chooser, then jump to A-1-4, A-2-4, etc. and see what options are available
                 
