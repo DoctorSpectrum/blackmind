@@ -438,7 +438,7 @@ init python:
             destination_label = "branch_a_2_4"
         elif (node == "a_2_4_game_over"):
             refresh_past_nodes(["a_0", "a_1"], generate_boolean_names(["prologue_1", "a_1", "a_2"]))
-            clear_future_nodes(generate_day_names(["a_2", "a_3", "b"]), [])
+            clear_future_nodes([], [])
             destination_label = "branch_a_2_4_game_over"
         elif (node == "a_2_4"):
             refresh_past_nodes(["a_0", "a_1"], generate_boolean_names(["prologue_1", "a_1", "a_2"]))
@@ -466,7 +466,7 @@ init python:
             destination_label = "branch_a_3_4"
         elif (node == "a_3_4_game_over"):
             refresh_past_nodes(["a_0", "a_1", "a_2"], generate_boolean_names(["prologue_1", "a_1", "a_2", "a_3"]))
-            clear_future_nodes(generate_day_names(["a_3"]), [])
+            clear_future_nodes([], [])
             destination_label = "branch_a_3_4_game_over"
         elif (node == "a_3_4"):
             refresh_past_nodes(["a_0", "a_1", "a_2"], generate_boolean_names(["prologue_1", "a_1", "a_2", "a_3"]))
@@ -576,7 +576,7 @@ init python:
             destination_label = "branch_c_3_4"
         elif (node == "c_3_4_game_over"):
             refresh_past_nodes(["a_0", "c_0", "c_1"], generate_boolean_names(["prologue_1", "a_1", "c_2", "c_3"]))
-            clear_future_nodes(generate_day_names(["c_2"]), [])
+            clear_future_nodes([], [])
             destination_label = "branch_c_3_4_game_over"
         elif (node == "c_3_4"):
             refresh_past_nodes(["a_0", "c_0", "c_1"], generate_boolean_names(["prologue_1", "a_1", "c_2", "c_3"]))
@@ -603,53 +603,101 @@ init python:
             clear_future_nodes([], ["c_4_4"])
             destination_label = "branch_c_4_4"
         elif (node == "d_2_4"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0"], generate_boolean_names(["prologue_1", "a_1", "c_2"]))
+            clear_future_nodes(generate_day_names(["d", "e"]), generate_boolean_names(["d_2_4", "d_3", "d_4", "e_4"]))
+            destination_label = "branch_d_2_4"
         elif (node == "d_3_0"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0"], generate_boolean_names(["prologue_1", "a_1", "c_2"]))
+            clear_future_nodes(generate_day_names(["d", "e"]), generate_boolean_names(["d_3", "d_4", "e_4"]))
+            destination_label = "branch_d_3_0"
         elif (node == "d_3_1"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0"], generate_boolean_names(["prologue_1", "a_1", "c_2"]))
+            clear_future_nodes(generate_day_names(["d", "e"]), generate_boolean_names(["d_3", "d_4", "e_4"]))
+            destination_label = "move_location"
         elif (node == "d_3_2"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3_1"]))
+            clear_future_nodes(generate_day_names(["d_1", "e"]), generate_boolean_names(["d_3_2", "d_3_3", "d_4", "e_4"]))
+            destination_label = "move_location"
         elif (node == "d_3_3"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3_1", "d_3_2"]))
+            clear_future_nodes(generate_day_names(["d_1", "e"]), generate_boolean_names(["d_3_3", "d_4", "e_4"]))
+            destination_label = "move_location"
         elif (node == "d_3_4_restaurant"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0", "d_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3"]))
+            clear_future_nodes(generate_day_names(["d_1", "e"]), generate_boolean_names(["d_4", "e_4"]))
+            destination_label = "branch_d_3_4"
         elif (node == "d_3_4_game_over"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0", "d_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3"]))
+            clear_future_nodes([], [])
+            destination_label = "branch_d_3_4_game_over"
         elif (node == "d_3_4"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0", "d_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3"]))
+            clear_future_nodes(generate_day_names(["d_1"]), generate_boolean_names(["d_4"]))
+            destination_label = "branch_d_3_4_eddie"
         elif (node == "d_4_0"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0", "d_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3"]))
+            clear_future_nodes(generate_day_names(["d_1"]), generate_boolean_names(["d_4"]))
+            destination_label = "branch_d_4_0"
         elif (node == "d_4_1"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0", "d_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3"]))
+            clear_future_nodes(generate_day_names(["d_1"]), generate_boolean_names(["d_4"]))
+            destination_label = "move_location"
         elif (node == "d_4_2"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0", "d_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3", "d_4_1"]))
+            clear_future_nodes([], generate_boolean_names(["d_4_2", "d_4_3"]))
+            destination_label = "move_location"
         elif (node == "d_4_3"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0", "d_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3", "d_4_1", "d_4_2"]))
+            clear_future_nodes([], generate_boolean_names(["d_4_3"]))
+            destination_label = "move_location"
         elif (node == "d_end"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0", "d_0", "d_1"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3", "d_4"]))
+            clear_future_nodes([], [])
+            destination_label = "branch_d_4_4"
         elif (node == "e_3_4"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0", "d_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3"]))
+            clear_future_nodes(generate_day_names(["e"]), generate_boolean_names(["e_4"]))
+            destination_label = "branch_e_3_4"
         elif (node == "e_4_0"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0", "d_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3"]))
+            clear_future_nodes(["e_0"], generate_boolean_names(["e_4"]))
+            destination_label = "branch_e_4_0"
         elif (node == "e_4_1"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0", "d_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3"]))
+            clear_future_nodes(["e_0"], generate_boolean_names(["e_4"]))
+            destination_label = "move_location"
         elif (node == "e_4_2"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0", "d_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3", "e_4_1"]))
+            clear_future_nodes([], generate_boolean_names(["e_4_2", "e_4_3"]))
+            destination_label = "move_location"
         elif (node == "e_4_3"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0", "d_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3", "e_4_1", "e_4_2"]))
+            clear_future_nodes([], generate_boolean_names(["e_4_3"]))
+            destination_label = "move_location"
         elif (node == "e_4_4_afternoon"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0", "d_0", "e_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3", "e_4"]))
+            clear_future_nodes([], [])
+            destination_label = "branch_e_4_4"
         elif (node == "e_4_4"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0", "d_0", "e_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3", "e_4"]))
+            clear_future_nodes([], [])
+            destination_label = "branch_e_4_4_killian"
         elif (node == "e_end"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0", "d_0", "e_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3", "e_4"]))
+            clear_future_nodes([], [])
+            destination_label = "branch_e_4_4_end"
         elif (node == "f_4_4"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0", "d_0", "e_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3", "e_4"]))
+            clear_future_nodes([], [])
+            destination_label = "branch_f_4_4"
         elif (node == "f_end"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0", "d_0", "e_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3", "e_4"]))
+            clear_future_nodes([], [])
+            destination_label = "branch_f_ending"
         elif (node == "g_end"):
-            renpy.log(node)
+            refresh_past_nodes(["a_0", "c_0", "d_0", "e_0"], generate_boolean_names(["prologue_1", "a_1", "c_2", "d_3", "e_4"]))
+            clear_future_nodes([], [])
+            destination_label = "branch_g_4_4"
         else:
             renpy.log("error")
 

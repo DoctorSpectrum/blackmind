@@ -353,17 +353,17 @@ label branch_c_2_4_venue:
             $ current_thought = "cat_thought_112"
             lloyd_narrating neutral "As I get closer I’m surprised to see that it’s Cat."
             lloyd_thinking thinking "What’s she doing here?"
-            jump branch_c_2_4_cat
+            jump branch_c_2_4_cat_venue
         else:
             $ current_thought = "cat_thought_113"
             lloyd_narrating neutral "As I get closer I’m surprised to see that it’s the librarian."
             lloyd_thinking thinking "What’s she doing here?"
-            jump branch_c_2_4_cat
+            jump branch_c_2_4_cat_venue
     else:
-        jump branch_c_2_4_cat
+        jump branch_c_2_4_cat_venue
 
-label branch_c_2_4_cat:
-    $ rewind_point = "branch_c_2_4_cat"
+label branch_c_2_4_cat_venue:
+    $ rewind_point = "branch_c_2_4_cat_venue"
     $ swap_sprites("cat_neutral")
     if (person_visited("cat", "a", 0) or person_visited("cat", "c", 0)):
         if (check_boolean("cat_name_discovered")):

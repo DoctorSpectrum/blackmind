@@ -10,6 +10,11 @@ BLACKMIND TODO
                         - we'll also need to add labels for each node; some of the game overs at least will need their own labels so we can jump there
                         - Test the upgrades functionality too - I'll prolly need to updoot it so we save them to the timeline variable and can reapply/remove them per branch as necessary
 
+                - Testing
+                    - Test upgrades functionality - run through all of A branch, then jump back to A-2-0. What's the upgrade screen look like?
+                    - Run through the entire game, and try to fill out the entire flow chart. End of each run, jump back to A-1-0 and go to the next branch; see if there are any issues
+                    - After running through the entire game and filling out the flow chart, jump to A-1-0, get to the location chooser, then jump to A-1-4, A-2-4, etc. and see what options are available
+
                 // Tuesday
                 - Add in future vision/keywords for all scenes
                     - Can potentially replace the character variable by reading the current_mind_read_block

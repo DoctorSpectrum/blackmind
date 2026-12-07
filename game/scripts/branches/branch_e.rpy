@@ -133,6 +133,8 @@ label branch_e_4_4:
             jump branch_f_4_4
         "No":
             jack_possessing_thinking smug "Yeah, didn’t think so.[wait_1] Alright, let’s get this shit done and dusted."
+   
+label branch_e_4_4_killian:
     # SFX - doorbell
     $ swap_sprites("killian_smiling")
     $ current_thought_block = "mind_read_killian"
@@ -188,6 +190,8 @@ label branch_e_4_4:
     jack_possessing_thinking smug "Set myself up with a new body, new life, and enough cash to keep me going for a while?[wait_1] Check, check, and check."
     jack_possessing_thinking smug "Things are looking like they’ll be pretty good for Jack Usbourne."
     $ add_boolean("e_4_4_complete")
+
+label branch_e_4_4_end:
     scene black_bg
     call screen chapter_breaks("LATER", "Jack has a new lease on life and new opportunities. He has a fresh new start that few are ever given.\n\nNobody actually believes that he’s going to use it wisely though, right?")
     scene bar with slow_dissolve

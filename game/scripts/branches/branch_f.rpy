@@ -231,7 +231,7 @@ label branch_f_4_4:
     lloyd_ws_thinking neutral "...Now!"
     lloyd_ws_narrating neutral "I throw myself to the side and out of the way of the bullet.[wait_1] Killian fires the gun exactly as I saw him do with my precognition, which misses me."
     $ swap_sprites("killian_shocked")
-    $ rewind_point = "branch_f_ending"
+    $ rewind_point = "branch_f_defeat_killian"
     killian "What?![wait_1] How did you do that?[wait_1] You can’t have read my mind!"
     lloyd_ws neutral "Trade secret."
     killian "..."
@@ -248,7 +248,7 @@ label branch_f_4_4_rewind:
     show screen psychic_powers
     return
 
-label branch_f_ending:
+label branch_f_defeat_killian:
     show screen psychic_powers
     lloyd_ws_thinking worried "He’s been taken off guard –[wait_05] this might be the most vulnerable he’ll get!"
     # TODO: Set up abstract art and colours and stuff here?
@@ -277,6 +277,8 @@ label branch_f_ending:
     $ add_boolean("f_4_4_complete")
     hide killian_despairing with quick_dissolve
     hide screen psychic_powers
+
+label branch_f_ending:
     scene black_bg with slow_dissolve
     scene bar with slow_dissolve
     $ swap_sprites("barbara_smiling")

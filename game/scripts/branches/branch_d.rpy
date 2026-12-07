@@ -225,43 +225,46 @@ label branch_d_3_4:
     lloyd_thinking thinking "There will still be a few hours left in the evening after I finish eating.[wait_1] What should I do with them?"
     menu:
         "Return home":
-            lloyd_narrating neutral "It’s not as though I have any other option.[wait_1] I may as well retire for the night and hope that inspiration strikes me come the morning."
-            lloyd_thinking thinking "Maybe I’ll try forcing another vision with my powers."
-            lloyd_thinking thinking "I’d rather not given how excruciating the pain was last time, but it would be worth it to get more insight into Docherty’s actions."
-            lloyd_narrating neutral "It’s not something that I’m looking forward to, but if I have to do it I will.[wait_1] If I can’t stop Docherty then at the very least I want to warn his next victim."
-            lloyd_thinking thinking "Where will he strike next?[wait_1] And more importantly, how will I find the next target?"
-            scene black_bg with slow_dissolve
-            lloyd_narrating neutral "All of these thoughts and more go through my head as I travel home."
-            lloyd_narrating neutral "By the time I’ve arrived I’ve convinced myself to look more deeply into the future, no matter the cost to myself."
-            scene apartment_night with slow_dissolve
-            lloyd_narrating neutral "I’m sitting cross-legged on my bed."
-            lloyd_narrating neutral "I’ve spent the better part of the last hour meditating and focusing my mind."
-            lloyd_narrating neutral "But no matter how hard I concentrate or try to recreate the conditions of my last vision, I’m unable to pierce the veil of the future."
-            lloyd_narrating neutral "Matters aren’t helped by my concentration constantly being broken by all of the different sounds finding their way into the apartment.[wait_1] I’m realising now that it’s a bit of a miracle that I was able to trigger my future vision last time."
-            lloyd_narrating neutral "For the umpteenth time I’ve slowed my breathing down."
-            lloyd_narrating neutral "I’m concentrating on my skull and imagining the flow of energy going to and from it."
-            lloyd_narrating neutral "I’m feeling my psychic abilities as a tangible force."
-            lloyd_narrating neutral "I get a sense of dizziness and begin to slip into a trance –"
-            # SFX - door knocking
-            lloyd_narrating neutral "– and then it’s broken by a knocking at the door."
-            # What if we did a CG of Docherty at the door here? Kinda a waste for a one-off dead end but it'd be a good way to build tension
-            lloyd neutral "I’m coming."
-            lloyd_narrating neutral "I assume that it’s one of my neighbours coming to ask me for something, or to invite me to an event."
-            lloyd_narrating neutral "It’s happened before in the past, with the events usually being related to a matter in the building."
-            lloyd_narrating neutral "My assumption turns out to be incorrect, though.[wait_1] I’m dead wrong."
-            $ swap_sprites("docherty_neutral")
-            $ current_thought = "docherty_thought_01"
-            show screen psychic_powers
-            lloyd_thinking scared "Shit!"
-            lloyd scared "Docherty![wait_1] You –"
-            docherty "I aim to make this painless."
-            $ play_sound("gunshot.mp3", pause=0.75, transition=white_flash)
-            hide screen psychic_powers
-            scene black_bg
-            $ add_boolean("d_3_4_game_over_complete")
-            call screen ending_screen("GAME OVER", "Lloyd was found by Docherty and killed.", "Visit Eddie during the day and read his mind when he brings up Docherty. Then visit him in the evening.")
+            jump branch_d_3_4_game_over
         "Visit Eddie" (locked=not person_visited("eddie", "d", 0) or not check_boolean("eddie_investigates_docherty2"), message=("You did not visit Eddie today" if not person_visited("eddie", "d", 0) else "You did not convince Eddie to help you")):
             jump branch_d_3_4_eddie
+
+label branch_d_3_4_game_over:
+    lloyd_narrating neutral "It’s not as though I have any other option.[wait_1] I may as well retire for the night and hope that inspiration strikes me come the morning."
+    lloyd_thinking thinking "Maybe I’ll try forcing another vision with my powers."
+    lloyd_thinking thinking "I’d rather not given how excruciating the pain was last time, but it would be worth it to get more insight into Docherty’s actions."
+    lloyd_narrating neutral "It’s not something that I’m looking forward to, but if I have to do it I will.[wait_1] If I can’t stop Docherty then at the very least I want to warn his next victim."
+    lloyd_thinking thinking "Where will he strike next?[wait_1] And more importantly, how will I find the next target?"
+    scene black_bg with slow_dissolve
+    lloyd_narrating neutral "All of these thoughts and more go through my head as I travel home."
+    lloyd_narrating neutral "By the time I’ve arrived I’ve convinced myself to look more deeply into the future, no matter the cost to myself."
+    scene apartment_night with slow_dissolve
+    lloyd_narrating neutral "I’m sitting cross-legged on my bed."
+    lloyd_narrating neutral "I’ve spent the better part of the last hour meditating and focusing my mind."
+    lloyd_narrating neutral "But no matter how hard I concentrate or try to recreate the conditions of my last vision, I’m unable to pierce the veil of the future."
+    lloyd_narrating neutral "Matters aren’t helped by my concentration constantly being broken by all of the different sounds finding their way into the apartment.[wait_1] I’m realising now that it’s a bit of a miracle that I was able to trigger my future vision last time."
+    lloyd_narrating neutral "For the umpteenth time I’ve slowed my breathing down."
+    lloyd_narrating neutral "I’m concentrating on my skull and imagining the flow of energy going to and from it."
+    lloyd_narrating neutral "I’m feeling my psychic abilities as a tangible force."
+    lloyd_narrating neutral "I get a sense of dizziness and begin to slip into a trance –"
+    # SFX - door knocking
+    lloyd_narrating neutral "– and then it’s broken by a knocking at the door."
+    # What if we did a CG of Docherty at the door here? Kinda a waste for a one-off dead end but it'd be a good way to build tension
+    lloyd neutral "I’m coming."
+    lloyd_narrating neutral "I assume that it’s one of my neighbours coming to ask me for something, or to invite me to an event."
+    lloyd_narrating neutral "It’s happened before in the past, with the events usually being related to a matter in the building."
+    lloyd_narrating neutral "My assumption turns out to be incorrect, though.[wait_1] I’m dead wrong."
+    $ swap_sprites("docherty_neutral")
+    $ current_thought = "docherty_thought_01"
+    show screen psychic_powers
+    lloyd_thinking scared "Shit!"
+    lloyd scared "Docherty![wait_1] You –"
+    docherty "I aim to make this painless."
+    $ play_sound("gunshot.mp3", pause=0.75, transition=white_flash)
+    hide screen psychic_powers
+    scene black_bg
+    $ add_boolean("d_3_4_game_over_complete")
+    call screen ending_screen("GAME OVER", "Lloyd was found by Docherty and killed.", "Visit Eddie during the day and read his mind when he brings up Docherty. Then visit him in the evening.")
 
 label branch_d_3_4_eddie:
     lloyd_narrating neutral "It’s not as though I have any other viable options."
@@ -325,26 +328,7 @@ label branch_d_3_4_eddie_rewind:
     lloyd_thinking thinking "Will Eddie be safe out there?"
     menu:
         "Prioritise my safety":
-            lloyd_thinking thinking "Eddie was confident when he left the room.[wait_1] If he wanted my help or needed me to assist him he would have asked for it."
-            lloyd_narrating neutral "There’s a part of me that feels guilty.[wait_1] I don’t know what Eddie’s planning, nor do I know what the outcome of his action will be."
-            lloyd_narrating neutral "But I’m clearly the target of the shooter.[wait_1] If I stay in here and draw their attention then he can enact whatever plan he has."
-            lloyd_narrating neutral "It makes more sense for me to stay here.[wait_1] If I leave the room then things will go awry."
-            lloyd_narrating neutral "It’ll mess up whatever he’s planning.[wait_1] It’s for the best if I stay here."
-            lloyd_thinking thinking "Unless his plan doesn’t benefit me."
-            lloyd_narrating neutral "The thought comes into my head unbidden.[wait_1] Eddie might be acting in his own interests."
-            lloyd_narrating neutral "He said that he would deal with this, but that could mean anything.[wait_1] He might be calling the police and trusting me to survive on my own."
-            lloyd_narrating neutral "He could be using me as bait while he escapes to safety."
-            lloyd_thinking thinking "What’s the most likely way that Eddie would stop an armed gunman?"
-            lloyd_narrating neutral "Nothing comes to mind and I’m unsure what to do next."
-            lloyd_narrating neutral "Should I try to sneak out and elude the gunman?[wait_1] Or should I stay here and trust him to deal with it?"
-            lloyd_thinking thinking "Knowing Eddie...[wait_05]I think that he’s more likely to have left."
-            lloyd_thinking thinking "He’s probably sold me out and wants me to draw the gunman’s attention.[wait_1] I need to find a way to –"
-            $ play_sound("gunshot.mp3", pause=0.75, transition=white_flash)
-            lloyd_narrating scared "The sound of a gun firing startles me."
-            lloyd_narrating scared "But more startling is that it wasn’t fired into this room.[wait_1] It was fired somewhere in the newspaper office."
-            lloyd_thinking thinking "What’s happened to Eddie?[wait_1] Was he caught?"
-            lloyd_narrating neutral "I receive my answer a moment later."
-            jump branch_d_3_4_eddie_safety
+            jump branch_d_3_4_eddie_safety_1
         "Back him up" (locked=not person_visited("graves", "d", 0), message="You are not selfless enough"):
             jump branch_e_3_4
 
@@ -356,8 +340,29 @@ label branch_d_3_4_eddie_docherty_rewind:
     lloyd_thinking thinking "I need Eddie right now. I shouldn't do that."
     return
 
-label branch_d_3_4_eddie_safety:
-    $ rewind_point = "branch_d_3_4_eddie_safety"
+label branch_d_3_4_eddie_safety_1:
+    lloyd_thinking thinking "Eddie was confident when he left the room.[wait_1] If he wanted my help or needed me to assist him he would have asked for it."
+    lloyd_narrating neutral "There’s a part of me that feels guilty.[wait_1] I don’t know what Eddie’s planning, nor do I know what the outcome of his action will be."
+    lloyd_narrating neutral "But I’m clearly the target of the shooter.[wait_1] If I stay in here and draw their attention then he can enact whatever plan he has."
+    lloyd_narrating neutral "It makes more sense for me to stay here.[wait_1] If I leave the room then things will go awry."
+    lloyd_narrating neutral "It’ll mess up whatever he’s planning.[wait_1] It’s for the best if I stay here."
+    lloyd_thinking thinking "Unless his plan doesn’t benefit me."
+    lloyd_narrating neutral "The thought comes into my head unbidden.[wait_1] Eddie might be acting in his own interests."
+    lloyd_narrating neutral "He said that he would deal with this, but that could mean anything.[wait_1] He might be calling the police and trusting me to survive on my own."
+    lloyd_narrating neutral "He could be using me as bait while he escapes to safety."
+    lloyd_thinking thinking "What’s the most likely way that Eddie would stop an armed gunman?"
+    lloyd_narrating neutral "Nothing comes to mind and I’m unsure what to do next."
+    lloyd_narrating neutral "Should I try to sneak out and elude the gunman?[wait_1] Or should I stay here and trust him to deal with it?"
+    lloyd_thinking thinking "Knowing Eddie...[wait_05]I think that he’s more likely to have left."
+    lloyd_thinking thinking "He’s probably sold me out and wants me to draw the gunman’s attention.[wait_1] I need to find a way to –"
+    $ play_sound("gunshot.mp3", pause=0.75, transition=white_flash)
+    lloyd_narrating scared "The sound of a gun firing startles me."
+    lloyd_narrating scared "But more startling is that it wasn’t fired into this room.[wait_1] It was fired somewhere in the newspaper office."
+    lloyd_thinking thinking "What’s happened to Eddie?[wait_1] Was he caught?"
+    lloyd_narrating neutral "I receive my answer a moment later."
+
+label branch_d_3_4_eddie_safety_2:
+    $ rewind_point = "branch_d_3_4_eddie_safety_2"
     $ swap_sprites("eddie_arrogant")
     $ current_thought = "eddie_thought_223"
     show screen psychic_powers
