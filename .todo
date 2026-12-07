@@ -54,7 +54,6 @@ BLACKMIND TODO
                 - Modal prompt a save before we jump to the fourth scene of each day
                 - Add in the corner lines to the flow chart (like an upside-down L-shape)
                 - Take note of a decent site for free, attribution-free icons: https://uxwing.com (add to credits?)
-                - Change the load option in the game over stuff to be flow chart and open that up
 
             - Delivery FYIs:
                 - Unsure about quality of script; took me a little while to get the hang of things
@@ -67,6 +66,7 @@ BLACKMIND TODO
                 - Potential idea: unlocking info gets you XP or upgrade points; you can upgrade abilities further beyond one point for each
                 - Currently not showing you how far through a convo you are - do people think this should be added, or does the keywords stuff kind of offset it?
                 - Do people want notes? psychic powers? characters?
+                - Choose your own music in scenes; this is not permanent but lemme know what music you think works for each scene; does anything have no viable options?
 
     - Feedback Phase
         - Delivery Date: 30/03/2027
