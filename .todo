@@ -11,6 +11,8 @@ BLACKMIND TODO
                             in and of itself
                     - Run through the entire game, and try to fill out the entire flow chart. End of each run, jump back to A-1-0 and go to the next branch; see if there are any issues
                     - After running through the entire game and filling out the flow chart, jump to A-1-0, get to the location chooser, then jump to A-1-4, A-2-4, etc. and see what options are available
+                    - If we swap nodes around (e.g. A-1 Barbara-Cat-Graves, then jump back and visit Graves on A-1-1 so it's Graves-Cat-Barbara), does that fuck up the booleans stuff in the timeline? Better check this to be safe; I might have to shift
+                        items in the timeline booleans key around
                 
                 - Add in future vision/keywords for all scenes
                     - Can potentially replace the character variable by reading the current_mind_read_block
