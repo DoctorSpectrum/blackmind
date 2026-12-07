@@ -382,8 +382,7 @@ init python:
         if (node[4] in ["0", "1"]):
             days[branch][day_index].clear()
         elif (node[4] in ["2", "3"]):
-            days[branch][day_index].extend(days[branch][day_index][0:int(node[4]) - 1])
-            #days[branch][day_index] = days[branch][day_index][0:int(node[4]) - 1]
+            days[branch][day_index] = days[branch][day_index][0:int(node[4]) - 1].copy()
 
         destination_label = "error_handling"
 

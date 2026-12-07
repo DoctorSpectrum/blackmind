@@ -3,19 +3,15 @@ BLACKMIND TODO
         - Delivery Date: 31/12/2027
         - Deliverables:
             - Big tasks:
-                // Monday
-                - Flow chart
-                    - Add in functionality so that we can jump to a node
-                        - Keep working through the node list - I think that I've sorted out most of what I need
-                        - we'll also need to add labels for each node; some of the game overs at least will need their own labels so we can jump there
-                        - Test the upgrades functionality too - I'll prolly need to updoot it so we save them to the timeline variable and can reapply/remove them per branch as necessary
+                // Tuesday
+                - Flow chart testing
+                    - Jump to A-2-2, we can't visit the destination we went to on A-2-1. If we then immediately jump to A-2-3 before selecting anything (and prolly before finishing the scene) we still can't visit the A-2-1 location, but A-2-2 hasn't been repopulated from the flow chart.
 
-                - Testing
                     - Test upgrades functionality - run through all of A branch, then jump back to A-2-0. What's the upgrade screen look like?
+                        - Assumption correct; jumping back we have mind reads selected but neither of the other two. Work out what I need to write to the timeline variable and clear/re-add it when we jump, similar to the other stuff
                     - Run through the entire game, and try to fill out the entire flow chart. End of each run, jump back to A-1-0 and go to the next branch; see if there are any issues
                     - After running through the entire game and filling out the flow chart, jump to A-1-0, get to the location chooser, then jump to A-1-4, A-2-4, etc. and see what options are available
-
-                // Tuesday
+                
                 - Add in future vision/keywords for all scenes
                     - Can potentially replace the character variable by reading the current_mind_read_block
                         - deffo do this - it should fix up docherty showing up if we jump back to prologue_01
@@ -37,6 +33,7 @@ BLACKMIND TODO
 
                 // Saturday (?)
                 - Add in placeholder music
+                    - Add in functionality so you can choose what song is currently playing, then load in stuff from 428/Ghost Trick/AI: The Somnium Files/Gunpoint, and ask people to let me know which ones they think work
 
             // Sunday (?)
             - Smol tasks:
@@ -50,6 +47,8 @@ BLACKMIND TODO
                 - Fix up sprites to not have transparent spots
                 - Add in no-rewind points (talking to Docherty, Sergei, Killian, possessed Eddie)
                 - Add in a modal with multiple slides, Fortune's Weave style, for the info at the start if nothing else
+                    - Add in a slide explaining that we've unlocked the flow chart
+                - Add in a modal explaining how to use the flow chart the first time we open it
                 - Modal prompt a save before we jump to the fourth scene of each day
                 - Add in the corner lines to the flow chart (like an upside-down L-shape)
                 - Take note of a decent site for free, attribution-free icons: https://uxwing.com (add to credits?)
