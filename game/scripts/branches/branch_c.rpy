@@ -215,34 +215,39 @@ label branch_c_2_4:
         "Graves" (locked=not person_visited("graves", "c", 0), message="You did not visit the detective agency today"):
             lloyd_thinking thinking "Graves was confident that he could find this person even with little information.[wait_1] I hope that his confidence isn’t unfounded."
             $ c_2_4_visited = "graves"
+
+label branch_c_2_4_pre_venue:
     scene black_bg with slow_dissolve
     lloyd_narrating neutral "I finish my meal and pay for it, then begin travelling.[wait_1] It’s getting cold, and at times like these I wish that I had a car."
     lloyd_narrating neutral "But I’ve always prioritised spending money on my camera, and there’s plenty of equipment that I want to buy before I think about purchasing something as expensive as a car."
     lloyd_thinking thinking "Still...[wait_1]the company cars at {i}The Brief{/i} were useful.[wait_1] Sometimes I miss working there."
     lloyd_narrating neutral "I recall my last few days at the newspaper.[wait_1] There were also plenty of times that I didn’t enjoy working there."
     if (c_2_4_visited == "cat"):
-        scene library_night with slow_dissolve
-        lloyd_narrating neutral "Fortunately for me, the library is still open despite the hour."
-        lloyd_narrating neutral "I wander around for a few minutes, trying to find Cat.[wait_1] I assumed that she would be here, but now that I’m here it occurs to me that her shift may have ended earlier."
-        lloyd_narrating neutral "I begin my second lap of the silent library when I see something that takes me by surprise."
-        scene cg7_0 with slow_dissolve
-        lloyd_thinking thinking "It’s the man in the loud suit![wait_1] And it’s telling me where to find him!"
-        lloyd_narrating neutral "According to the flyer, the man’s name is Sergei Maskelyne, and he’s performing a “one-of-a-kind magic act” tonight."
-        lloyd_narrating neutral "I don’t know whether the flyer was here during the day and I missed it, or whether it was placed up after I left."
-        lloyd_narrating neutral "It doesn’t matter.[wait_1] I now know where I can find Sergei, so that I can warn him." 
-        lloyd_narrating neutral "There’s just one issue."
-        lloyd_thinking thinking "This venue...[wait_05]it’s in the north end of the city.[wait_1] How long will it take me to get there?"
-        lloyd_narrating neutral "It’s doubtful that I can make it to the venue before the show starts, especially with how long I’ll have to wait for a train."
-        lloyd_narrating neutral "But it’s worth the attempt regardless."
-        scene black_bg with slow_dissolve
-        lloyd_narrating neutral "My heart is racing as I leave the library and run towards the nearest train station."
-        lloyd_narrating neutral "Sergei can be saved.[wait_1] If he’s willing to be open with me I may find out why he’s a target of the unknown assassin."
-        lloyd_narrating neutral "This is a massive leap forwards in stopping the killer."
-        jump branch_c_2_4_venue
+        jump branch_c_2_4_cat
     elif (c_2_4_visited == "eddie"):
         jump branch_c_2_4_eddie
     elif (c_2_4_visited == "graves"):
         jump branch_c_2_4_graves
+
+label branch_c_2_4_cat:
+    scene library_night with slow_dissolve
+    lloyd_narrating neutral "Fortunately for me, the library is still open despite the hour."
+    lloyd_narrating neutral "I wander around for a few minutes, trying to find Cat.[wait_1] I assumed that she would be here, but now that I’m here it occurs to me that her shift may have ended earlier."
+    lloyd_narrating neutral "I begin my second lap of the silent library when I see something that takes me by surprise."
+    scene cg7_0 with slow_dissolve
+    lloyd_thinking thinking "It’s the man in the loud suit![wait_1] And it’s telling me where to find him!"
+    lloyd_narrating neutral "According to the flyer, the man’s name is Sergei Maskelyne, and he’s performing a “one-of-a-kind magic act” tonight."
+    lloyd_narrating neutral "I don’t know whether the flyer was here during the day and I missed it, or whether it was placed up after I left."
+    lloyd_narrating neutral "It doesn’t matter.[wait_1] I now know where I can find Sergei, so that I can warn him." 
+    lloyd_narrating neutral "There’s just one issue."
+    lloyd_thinking thinking "This venue...[wait_05]it’s in the north end of the city.[wait_1] How long will it take me to get there?"
+    lloyd_narrating neutral "It’s doubtful that I can make it to the venue before the show starts, especially with how long I’ll have to wait for a train."
+    lloyd_narrating neutral "But it’s worth the attempt regardless."
+    scene black_bg with slow_dissolve
+    lloyd_narrating neutral "My heart is racing as I leave the library and run towards the nearest train station."
+    lloyd_narrating neutral "Sergei can be saved.[wait_1] If he’s willing to be open with me I may find out why he’s a target of the unknown assassin."
+    lloyd_narrating neutral "This is a massive leap forwards in stopping the killer."
+    jump branch_c_2_4_venue
 
 label branch_c_2_4_eddie:
     scene office_interview_room with slow_dissolve
@@ -466,42 +471,45 @@ label branch_c_3_4:
     lloyd_thinking thinking "And with that in mind...[wait_05]what is my next move from here?[wait_1] What should I do for the remainder of the evening?"
     menu:
         "Visit the venue":
-            if (person_visited("barbara", "c", 1)):
-                lloyd_thinking thinking "Barbara suggested that I travel to the venue where Sergei worked."
-                lloyd_thinking thinking "She suggested that I talk to the owners there and ask what they know about Sergei and what sort of person they are."
-            elif (person_visited("graves", "c", 1)):
-                lloyd_thinking thinking "Graves said that investigating Sergei’s background would take a while, and suggested that I visit the venue where he performed to talk to the owners while he starts his investigation."
-            lloyd_narrating neutral "It’s the obvious decision to make...[wait_05]so obvious, in fact, that I’m annoyed I didn’t think of it myself."
-            lloyd_thinking thinking "I suppose that I was hoping for something more –[wait_05] something with more importance, something more secretive."
-            lloyd_thinking thinking "But a lead is a lead.[wait_1] I’ll finish this meal and visit the venue."
-            scene black_bg with slow_dissolve
-            lloyd_narrating neutral "Once I’m done I wait for a train at the station, the cold wind from the tunnel chilling me.[wait_1] It eventually arrives and I’m brought to my station."
-            lloyd_narrating neutral "There’s nothing else to do from here but walk to the venue."
-            scene venue_exterior with slow_dissolve
-            lloyd_narrating neutral "The police tape is still present but the flashing lights are gone."
-            lloyd_narrating neutral "A handwritten note says that the venue has closed for the next several nights." 
-            lloyd_narrating neutral "I suppose that they have a bit of damage control to do –[wait_05] they can’t have potential attendees fearful that the same incident will repeat itself."
-            lloyd_narrating neutral "I duck under the police tape and enter the venue."
-            lloyd_narrating neutral "If the staff aren’t present I may still be able to find some physical evidence that can tell me what sort of person Sergei was."
-            lloyd_narrating neutral "I doubt that the police will still combing for clues nearly twenty-four hours after the murder, but if I am questioned I can claim to be an employee of the venue."
-            scene venue_interior with slow_dissolve
-            lloyd_narrating neutral "The interior of the venue is more or less what I expected it to be."
-            lloyd_narrating neutral "There’s a stage where Sergei –[wait_05] or a band –[wait_05] could perform while people eat or drink."
-            lloyd_narrating neutral "The atmosphere is dim and moody, but it’s clearly been intentionally cultivated by the owners."
-            lloyd_narrating neutral "Does it lead to more alcoholic purchases?[wait_1] Or it to accompany the act on the stage?"
-            lloyd_narrating neutral "It’s clear that I won’t find any clues around here, but there might be a private locker or storage of Sergei’s in the back of the venue."
-            lloyd_narrating neutral "I step up onto the stage and cross it."
-            unknown "Hey, you![wait_1] What are you doing here?"
-            scene black_bg with slow_dissolve
-            lloyd_narrating neutral "My assumption turns out to be wrong.[wait_1] The police are still here, waiting to see whether the killer will return to the scene of the crime."
-            lloyd_narrating neutral "I’m questioned by the officer who caught me and although I protest my innocence, they stop listening once I’m recognised as the person who was found with the man with the white streak."
-            lloyd_narrating neutral "If I hadn’t gone to Sergei’s venue, I wouldn’t have been locked up for questioning."
-            lloyd_narrating neutral "And while I doubt that I’ll end up with strong charges, for now my role in the investigation is done."
-            $ add_boolean("c_3_4_game_over_complete")
-            call screen ending_screen("GAME OVER", "Lloyd's investigation ended with him being arrested.", "Visit the library during the day. Read the librarian's mind when Lloyd asks about Sergei directly.")
+            jump branch_c_3_4_game_over
         "Visit Cat" (locked=not person_visited("cat", "c", 1) or not check_boolean("cat_retrieves_notes"), message=("You did not visit the library today" if not person_visited("cat", "c", 1) else "You did not convince Cat to retrieve Sergei's notes")):
             jump branch_c_3_4_cat
     return
+
+label branch_c_3_4_game_over:
+    if (person_visited("barbara", "c", 1)):
+        lloyd_thinking thinking "Barbara suggested that I travel to the venue where Sergei worked."
+        lloyd_thinking thinking "She suggested that I talk to the owners there and ask what they know about Sergei and what sort of person they are."
+    elif (person_visited("graves", "c", 1)):
+        lloyd_thinking thinking "Graves said that investigating Sergei’s background would take a while, and suggested that I visit the venue where he performed to talk to the owners while he starts his investigation."
+    lloyd_narrating neutral "It’s the obvious decision to make...[wait_05]so obvious, in fact, that I’m annoyed I didn’t think of it myself."
+    lloyd_thinking thinking "I suppose that I was hoping for something more –[wait_05] something with more importance, something more secretive."
+    lloyd_thinking thinking "But a lead is a lead.[wait_1] I’ll finish this meal and visit the venue."
+    scene black_bg with slow_dissolve
+    lloyd_narrating neutral "Once I’m done I wait for a train at the station, the cold wind from the tunnel chilling me.[wait_1] It eventually arrives and I’m brought to my station."
+    lloyd_narrating neutral "There’s nothing else to do from here but walk to the venue."
+    scene venue_exterior with slow_dissolve
+    lloyd_narrating neutral "The police tape is still present but the flashing lights are gone."
+    lloyd_narrating neutral "A handwritten note says that the venue has closed for the next several nights." 
+    lloyd_narrating neutral "I suppose that they have a bit of damage control to do –[wait_05] they can’t have potential attendees fearful that the same incident will repeat itself."
+    lloyd_narrating neutral "I duck under the police tape and enter the venue."
+    lloyd_narrating neutral "If the staff aren’t present I may still be able to find some physical evidence that can tell me what sort of person Sergei was."
+    lloyd_narrating neutral "I doubt that the police will still combing for clues nearly twenty-four hours after the murder, but if I am questioned I can claim to be an employee of the venue."
+    scene venue_interior with slow_dissolve
+    lloyd_narrating neutral "The interior of the venue is more or less what I expected it to be."
+    lloyd_narrating neutral "There’s a stage where Sergei –[wait_05] or a band –[wait_05] could perform while people eat or drink."
+    lloyd_narrating neutral "The atmosphere is dim and moody, but it’s clearly been intentionally cultivated by the owners."
+    lloyd_narrating neutral "Does it lead to more alcoholic purchases?[wait_1] Or it to accompany the act on the stage?"
+    lloyd_narrating neutral "It’s clear that I won’t find any clues around here, but there might be a private locker or storage of Sergei’s in the back of the venue."
+    lloyd_narrating neutral "I step up onto the stage and cross it."
+    unknown "Hey, you![wait_1] What are you doing here?"
+    scene black_bg with slow_dissolve
+    lloyd_narrating neutral "My assumption turns out to be wrong.[wait_1] The police are still here, waiting to see whether the killer will return to the scene of the crime."
+    lloyd_narrating neutral "I’m questioned by the officer who caught me and although I protest my innocence, they stop listening once I’m recognised as the person who was found with the man with the white streak."
+    lloyd_narrating neutral "If I hadn’t gone to Sergei’s venue, I wouldn’t have been locked up for questioning."
+    lloyd_narrating neutral "And while I doubt that I’ll end up with strong charges, for now my role in the investigation is done."
+    $ add_boolean("c_3_4_game_over_complete")
+    call screen ending_screen("GAME OVER", "Lloyd's investigation ended with him being arrested.", "Visit the library during the day. Read the librarian's mind when Lloyd asks about Sergei directly.")
 
 label branch_c_3_4_cat:
     lloyd_thinking thinking "Visiting Cat is the obvious decision to make."
