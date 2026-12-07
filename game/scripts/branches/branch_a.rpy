@@ -388,25 +388,31 @@ label branch_a_2_4:
     lloyd_thinking neutral "What do I do now?"
 
     if (not check_boolean("cat_investigates_murders")):
-        lloyd_narrating neutral "The answer is obvious."
-        lloyd_narrating neutral "There’s nothing else that I can do."
-        lloyd_narrating neutral "I’m lacking the information I need to find the man in black."
-        lloyd_narrating neutral "Nobody in the city can tell me about my missing memories or how my psychic abilities backfired."
-        lloyd_narrating neutral "Any attempts to uncover the information will get me nowhere."
-        lloyd_thinking thinking "I was hoping to get something out of this investigation...[wait_05]and to save some lives."
-        lloyd_thinking thinking "But there’s wisdom in knowing when to abandon a project."
-        lloyd_narrating neutral "I open up my phone and browse some galleries by some of my favourite photographers."
-        lloyd_narrating neutral "I continue scrolling through them as I finish my meal, making a point to not think about the man in black or anything that I’ve done over the past two days."
-        lloyd_narrating neutral "By the time I’m done at the restaurant I’m feeling good."
-        lloyd_narrating neutral "Focusing on my interests instead of a fruitless cause has loosened a knot of tension in my chest which I hadn’t realised was there."
-        scene black_bg with slow_dissolve
-        lloyd_narrating neutral "I return home, certain that I’m done with the case.[wait_1] And I am."
-        lloyd_narrating neutral "There’s no more investigating, and I turn my focus in the next few days to some personal matters."
-        lloyd_narrating neutral "What I don’t anticipate is that the case isn’t done with me."
-        lloyd_narrating neutral "But without the information I could have discovered, there’s no way for me to avoid my fate."
-        $ add_boolean("a_2_4_game_over_complete")
-        call screen ending_screen("GAME OVER", "Lloyd lost the trail of the killer.", "Visit the library, and be honest to the librarian.")
+        jump branch_a_2_4_game_over
     
+    jump branch_a_2_4_cat_phone
+
+label branch_a_2_4_game_over:
+    lloyd_narrating neutral "The answer is obvious."
+    lloyd_narrating neutral "There’s nothing else that I can do."
+    lloyd_narrating neutral "I’m lacking the information I need to find the man in black."
+    lloyd_narrating neutral "Nobody in the city can tell me about my missing memories or how my psychic abilities backfired."
+    lloyd_narrating neutral "Any attempts to uncover the information will get me nowhere."
+    lloyd_thinking thinking "I was hoping to get something out of this investigation...[wait_05]and to save some lives."
+    lloyd_thinking thinking "But there’s wisdom in knowing when to abandon a project."
+    lloyd_narrating neutral "I open up my phone and browse some galleries by some of my favourite photographers."
+    lloyd_narrating neutral "I continue scrolling through them as I finish my meal, making a point to not think about the man in black or anything that I’ve done over the past two days."
+    lloyd_narrating neutral "By the time I’m done at the restaurant I’m feeling good."
+    lloyd_narrating neutral "Focusing on my interests instead of a fruitless cause has loosened a knot of tension in my chest which I hadn’t realised was there."
+    scene black_bg with slow_dissolve
+    lloyd_narrating neutral "I return home, certain that I’m done with the case.[wait_1] And I am."
+    lloyd_narrating neutral "There’s no more investigating, and I turn my focus in the next few days to some personal matters."
+    lloyd_narrating neutral "What I don’t anticipate is that the case isn’t done with me."
+    lloyd_narrating neutral "But without the information I could have discovered, there’s no way for me to avoid my fate."
+    $ add_boolean("a_2_4_game_over_complete")
+    call screen ending_screen("GAME OVER", "Lloyd lost the trail of the killer.", "Visit the library, and be honest to the librarian.")
+    
+label branch_a_2_4_cat_phone:
     lloyd_narrating neutral "The answer is decided for me as my phone receives a notification."
     # SFX Phone vibrating
     lloyd_thinking thinking "“This should be of interest to you”...?"
@@ -474,24 +480,27 @@ label branch_a_3_4:
         "Travel to Icarus" (locked=not person_visited("barbara", "a", 2) or not check_boolean("barbara_retrieves_footage"), message=("You did not visit the bar today" if not person_visited("barbara", "a", 2) else "You did not convince Barbara to give you the footage")):
             jump branch_b_3_4
         "Return home":
-            lloyd_narrating neutral "I’ve been travelling all around the city today in search of answers and have hit a wall."
-            lloyd_narrating neutral "I’m no closer to discovering the identity of the man with the white streak than I am the identity of the man in black."
-            lloyd_thinking thinking "I’m not going to discover anything new tonight."
-            lloyd_thinking thinking "The best way to progress in the investigation is to get a full night of rest so that I can keep going tomorrow."
-            lloyd_narrating neutral "While eating my meal I’ve worked out what to do tomorrow."
-            lloyd_narrating neutral "I was reluctant to approach the police and find out what they know but it’s clear now that it’s the only path forward."
-            lloyd_narrating neutral "They will have begun their own investigation into the victim and will have more information than me."
-            lloyd_narrating neutral "If I word my questions carefully and use my powers tactically I can learn everything that I need to know about the man with the white streak."
-            lloyd_thinking thinking "It was a mistake not to go to the police in the first place.[wait_1] They’ll have everything that I need to know."
-            scene black_bg with slow_dissolve
-            lloyd_narrating neutral "That’s what I genuinely believe when I go to sleep that night."
-            lloyd_narrating neutral "But when I visit a police station the next day I’m instantly proven wrong."
-            lloyd_narrating neutral "My questions aren’t as subtle as I think they are and I’m soon dismissed as a nuisance."
-            lloyd_narrating neutral "Reading the mind of the officer I’m questioning doesn’t give me anything useful, and things go awry when I push a bit harder."
-            lloyd_narrating neutral "It doesn’t take long for me to be arrested and placed in a holding cell."
-            lloyd_narrating neutral "My investigation is over for good.[wait_1] I won’t be able to stop the man in black or save any of his future victims."
-            $ add_boolean("a_3_4_game_over_complete")
-            call screen ending_screen("GAME OVER", "Lloyd was mistakenly arrested.", "Visit the detective agency, and read the detective's mind when describing the man with the white streak.")
+            jump branch_a_3_4_game_over
+
+label branch_a_3_4_game_over:
+    lloyd_narrating neutral "I’ve been travelling all around the city today in search of answers and have hit a wall."
+    lloyd_narrating neutral "I’m no closer to discovering the identity of the man with the white streak than I am the identity of the man in black."
+    lloyd_thinking thinking "I’m not going to discover anything new tonight."
+    lloyd_thinking thinking "The best way to progress in the investigation is to get a full night of rest so that I can keep going tomorrow."
+    lloyd_narrating neutral "While eating my meal I’ve worked out what to do tomorrow."
+    lloyd_narrating neutral "I was reluctant to approach the police and find out what they know but it’s clear now that it’s the only path forward."
+    lloyd_narrating neutral "They will have begun their own investigation into the victim and will have more information than me."
+    lloyd_narrating neutral "If I word my questions carefully and use my powers tactically I can learn everything that I need to know about the man with the white streak."
+    lloyd_thinking thinking "It was a mistake not to go to the police in the first place.[wait_1] They’ll have everything that I need to know."
+    scene black_bg with slow_dissolve
+    lloyd_narrating neutral "That’s what I genuinely believe when I go to sleep that night."
+    lloyd_narrating neutral "But when I visit a police station the next day I’m instantly proven wrong."
+    lloyd_narrating neutral "My questions aren’t as subtle as I think they are and I’m soon dismissed as a nuisance."
+    lloyd_narrating neutral "Reading the mind of the officer I’m questioning doesn’t give me anything useful, and things go awry when I push a bit harder."
+    lloyd_narrating neutral "It doesn’t take long for me to be arrested and placed in a holding cell."
+    lloyd_narrating neutral "My investigation is over for good.[wait_1] I won’t be able to stop the man in black or save any of his future victims."
+    $ add_boolean("a_3_4_game_over_complete")
+    call screen ending_screen("GAME OVER", "Lloyd was mistakenly arrested.", "Visit the detective agency, and read the detective's mind when describing the man with the white streak.")
 
 label branch_a_3_4_graves:
     $ current_thought_block = "mind_read_graves"

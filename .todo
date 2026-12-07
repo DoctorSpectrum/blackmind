@@ -8,6 +8,7 @@ BLACKMIND TODO
                     - Add in functionality so that we can jump to a node
                         - Keep working through the node list - I think that I've sorted out most of what I need
                         - we'll also need to add labels for each node; some of the game overs at least will need their own labels so we can jump there
+                        - Test the upgrades functionality too - I'll prolly need to updoot it so we save them to the timeline variable and can reapply/remove them per branch as necessary
 
                 // Tuesday
                 - Add in future vision/keywords for all scenes

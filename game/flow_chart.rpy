@@ -1965,16 +1965,16 @@ screen node_selected_display(loaded_node):
             text _("Lloyd thought about where to go next."):
                 style "node_active_text"
                 at trans_fade(0.6, 0.5)
-        elif (loaded_node == "a_2_4"):
-            xpos 500
-            ypos 2290
-            text _("Lloyd received information from Cat about the man in black's past victims."):
-                style "node_active_text"
-                at trans_fade(0.6, 0.5)
         elif (loaded_node == "a_2_4_game_over"):
             xpos 680
             ypos 2290
             text _("Lloyd failed to continue his mission."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_2_4"):
+            xpos 500
+            ypos 2290
+            text _("Lloyd received information from Cat about the man in black's past victims."):
                 style "node_active_text"
                 at trans_fade(0.6, 0.5)
         elif (loaded_node == "a_3_0"):
@@ -2005,6 +2005,12 @@ screen node_selected_display(loaded_node):
             xpos 500
             ypos 3090
             text _("Lloyd thought about where to go next."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "a_3_4_game_over"):
+            xpos 500
+            ypos 3320
+            text _("Lloyd was mistakenly arrested. His investigation came to an end."):
                 style "node_active_text"
                 at trans_fade(0.6, 0.5)
         elif (loaded_node == "a_3_4"):
@@ -2047,12 +2053,6 @@ screen node_selected_display(loaded_node):
             xpos 410
             ypos 4280
             text _("Lloyd returned home, where he found the man in black. He was shot and killed."):
-                style "node_active_text"
-                at trans_fade(0.6, 0.5)
-        elif (loaded_node == "a_3_4_game_over"):
-            xpos 500
-            ypos 3320
-            text _("Lloyd was mistakenly arrested. His investigation came to an end."):
                 style "node_active_text"
                 at trans_fade(0.6, 0.5)
         elif (loaded_node == "b_3_4"):
@@ -2169,6 +2169,12 @@ screen node_selected_display(loaded_node):
             text _("Lloyd thought about where to go next."):
                 style "node_active_text"
                 at trans_fade(0.6, 0.5)
+        elif (loaded_node == "c_3_4_game_over"):
+            xpos 1040
+            ypos 3320
+            text _("Lloyd tried visiting the venue where Sergei had been killed, but was caught and arrested."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
         elif (loaded_node == "c_3_4"):
             xpos 860
             ypos 3320
@@ -2209,12 +2215,6 @@ screen node_selected_display(loaded_node):
             xpos 860
             ypos 4280
             text _("Lloyd realised that the killer would target him for his psychic powers. He chose to flee rather than risk being killed."):
-                style "node_active_text"
-                at trans_fade(0.6, 0.5)
-        elif (loaded_node == "c_3_4_game_over"):
-            xpos 1040
-            ypos 3320
-            text _("Lloyd tried visiting the venue where Sergei had been killed, but was caught and arrested."):
                 style "node_active_text"
                 at trans_fade(0.6, 0.5)
         elif (loaded_node == "d_2_4"):
