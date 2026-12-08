@@ -183,6 +183,7 @@ label branch_d_3_0:
     hide screen calendar
     $ branch = "d"
     $ day = 3
+    $ clear_upgrades(3)
     call screen upgrades_screen with quick_dissolve
     call screen chapter_breaks("THURSDAY", "Lloyd has failed to prevent another murder. He has failed to stop Docherty from escaping.\n\nBy the end of the day, another person will be dead.")
     scene apartment_day with slow_dissolve
@@ -416,6 +417,7 @@ label branch_d_3_4_eddie_safety_2:
 
 label branch_d_4_0:
     hide screen calendar
+    $ clear_upgrades(4)
     call screen upgrades_screen with quick_dissolve
     $ branch = "d"
     $ day = 4

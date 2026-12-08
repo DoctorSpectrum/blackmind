@@ -336,6 +336,7 @@ init python:
         thoughts_read.clear()
 
         renpy.hide_screen("calendar")
+        renpy.hide_screen("psychic_powers")
 
         #renpy.log(timeline["booleans"])
         #renpy.log(generate_day_names(["a", "b", "c", "d", "e"]))
@@ -801,12 +802,19 @@ init python:
     def person_visited(person, branch, day):
         return person in days[branch][day]
 
+    # Upgrades bisso
+
+    def clear_upgrades(day):
+        remove_boolean("upgrade_mind_read_" + branch + "_" + str(day))
+        remove_boolean("upgrade_mind_rewind_" + branch + "_" + str(day))
+        remove_boolean("upgrade_future_sight_" + branch + "_" + str(day))
+
     def max_mind_reads():
         if (branch == None):
             return None
         elif (day == 4):
             return 4
-        elif (branch == "a" and day >= 2):
+        elif (branch in ["a", "b"] and day >= 2):
             if (check_boolean("upgrade_mind_read_a_2")):
                 return 4
             elif (check_boolean("upgrade_mind_read_a_3")):
@@ -832,7 +840,7 @@ init python:
             return None
         elif (day == 4):
             return 2
-        elif (branch == "a" and day >= 2):
+        elif (branch in ["a", "b"] and day >= 2):
             if (check_boolean("upgrade_mind_rewind_a_2")):
                 return 2
             elif (check_boolean("upgrade_mind_rewind_a_3")):
@@ -858,7 +866,7 @@ init python:
             return True
         elif (day == 4):
             return True
-        elif (branch == "a" and day >= 2):
+        elif (branch in ["a", "b"] and day >= 2):
             if (check_boolean("upgrade_future_sight_a_2")):
                 return True
             elif (check_boolean("upgrade_future_sight_a_3")):

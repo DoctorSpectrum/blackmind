@@ -93,6 +93,7 @@ label branch_e_3_4:
 
 label branch_e_4_0:
     hide screen calendar
+    $ clear_upgrades(4)
     call screen upgrades_screen with quick_dissolve
     $ branch = "e"
     $ day = 4

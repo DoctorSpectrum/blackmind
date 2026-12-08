@@ -5,10 +5,6 @@ BLACKMIND TODO
             - Big tasks:
                 // Tuesday
                 - Flow chart testing
-                    - Test upgrades functionality - run through all of A branch, then jump back to A-2-0. What's the upgrade screen look like?
-                        - Assumption correct; jumping back we have mind reads selected but neither of the other two. Work out what I need to write to the timeline variable and clear/re-add it when we jump, similar to the other stuff
-                        - Updoot: might not need to set it in the timeline; we have when we upgraded in the name of the boolean. Have a think about it but might be able to unset/reset it based on where we are; it's sorta like a contained timeline
-                            in and of itself
                     - Run through the entire game, and try to fill out the entire flow chart. End of each run, jump back to A-1-0 and go to the next branch; see if there are any issues
                     - After running through the entire game and filling out the flow chart, jump to A-1-0, get to the location chooser, then jump to A-1-4, A-2-4, etc. and see what options are available
                     - If we swap nodes around (e.g. A-1 Barbara-Cat-Graves, then jump back and visit Graves on A-1-1 so it's Graves-Cat-Barbara), does that fuck up the booleans stuff in the timeline? Better check this to be safe; I might have to shift
@@ -24,6 +20,7 @@ BLACKMIND TODO
                     - Improve camera shutter effect for Lloyd mind read
                     - Opening up the flow chart has it automatically scrolled to where you currently are
                     - Updoot the save screen to show when we've saved (day + period at the very least) when we load a save
+                    - Add branches off the prologue_3 node to the left and right - one for a game over if we don't go to Jack, one for if we don't want to investigate Docherty
 
                 // Thursday/Friday
                 - Run through the notes docco and check what needs to be changed according to that

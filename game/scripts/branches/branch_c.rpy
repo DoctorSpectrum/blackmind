@@ -164,6 +164,7 @@ label branch_c_2_0:
     hide screen calendar
     $ branch = "c"
     $ day = 2
+    $ clear_upgrades(2)
     call screen upgrades_screen with quick_dissolve
     call screen chapter_breaks("WEDNESDAY", "Allan Docherty, the man in black, is dead.\n\nThere shouldn’t be any more murders now. Everything should be fine from here.")
     scene apartment_day with slow_dissolve
@@ -429,6 +430,7 @@ label branch_c_3_0:
     hide screen calendar
     $ branch = "c"
     $ day = 3
+    $ clear_upgrades(3)
     call screen upgrades_screen with quick_dissolve
     call screen chapter_breaks("THURSDAY", "Despite his best efforts, Lloyd was unable to save Sergei Maskelyne from being killed. His psychic powers haven’t shown him any further visions.\n\nHe has no warning of what’s coming.")
     scene apartment_day with slow_dissolve
@@ -641,6 +643,7 @@ label lloyd_pdf_interjection_3:
 
 label branch_c_4_0:
     hide screen calendar
+    $ clear_upgrades(4)
     call screen upgrades_screen with quick_dissolve
     $ branch = "c"
     $ day = 4

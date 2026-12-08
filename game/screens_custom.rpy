@@ -1223,6 +1223,9 @@ screen upgrades_screen():
                     Return()
                 ]
 
+    key ["K_ESCAPE", "mouseup_3", "pad_start_press", "pad_back_press"]:
+        action NullAction()
+
 style upgrade_button is yellow_button:
     yoffset -5
     hover_background Frame("gui/button/button_idle.png")
