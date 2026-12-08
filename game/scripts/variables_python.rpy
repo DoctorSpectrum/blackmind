@@ -305,6 +305,7 @@ init python:
         if (person in timeline[key] and timeline[key].index(person) != index and index < 3):
             person_index = timeline[key].index(person)
             timeline[key][person_index] = timeline[key][index]
+            timeline["booleans"][branch + "_" + str(day + 1) + "_" + str(person_index + 1)] = timeline["booleans"][branch + "_" + str(day + 1) + "_" + str(index + 1)].copy()
 
         if (len(timeline[key]) > index):
             timeline[key][index] = person
