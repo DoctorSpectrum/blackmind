@@ -188,6 +188,7 @@ label cat_a_2:
     $ rewind_point = "cat_a_2_rewind"
 
 label cat_a_2_rewind:
+    $ remove_boolean("cat_investigates_murders")
     if (person_visited("cat", "a", 0)):
         $ swap_sprites("cat_neutral")
         $ current_thought = "cat_thought_29"
@@ -247,6 +248,7 @@ label cat_a_2_rewind:
     
     menu:
         "There's been a death":
+            $ add_boolean("cat_investigates_murders")
             $ current_thought = "cat_thought_34"
             lloyd_thinking "This might scare her off, and I don’t know how to tell her that it’s related to psychic research."
             lloyd_thinking "But if I tell her that somebody’s died, and that these books could help stop somebody else from dying, she might loosen up a bit."
@@ -305,7 +307,6 @@ label cat_a_2_rewind:
             hide screen psychic_powers
             lloyd_narrating neutral "She returns to her pile of books and I take the hint."
             lloyd_narrating neutral "I leave the library, wondering where I could find the way to recover my missing memories."
-            $ add_boolean("cat_investigates_murders")
         "Tell her about my missing memories":
             $ current_thought = "cat_thought_34"
             lloyd_thinking thinking "I won’t tell her about my psychic powers and how they were responsible for removing some of my memories."

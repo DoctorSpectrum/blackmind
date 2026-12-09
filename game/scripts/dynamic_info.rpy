@@ -1,24 +1,136 @@
 init python:
     # Future Sight
-    def get_future_sight_info(id=None):
-        global day, branch, current_thought_block
-        information = [{
-                "person": None,
-                "branch": None,
-                "day": None,
+    def get_future_sight_character():
+        if (current_thought_block == "mind_read_barbara"):
+            return {
+                "picture": "barbara_smiling.png",
+                "title": "BARTENDER",
+                "description": get_future_sight_description(),
+                "current": get_future_sight_keywords("barbara"),
+                "general": (([] if not check_boolean("future_sight_types") else [{
+                        "keyword": "LEGACY",
+                        "discovered": check_boolean("prologue_barbara_history_1")
+                    },
+                    {
+                        "keyword": "QUALITY",
+                        "discovered": check_boolean("prologue_barbara_history_2")
+                    },
+                ]) if branch == None else [])
+            }
+        elif (current_thought_block == "mind_read_cat"):
+            return {
+                "picture": "cat_neutral.png",
+                "title": ("CAT" if check_boolean("cat_name_discovered") else "LIBRARIAN"),
+                "description": get_future_sight_description(),
+                "current": get_future_sight_keywords("cat"),
+                "general": [],
+            }
+        elif (current_thought_block == "mind_read_eddie"):
+            return {
+                "picture": "eddie_arrogant.png",
+                "title": ("EDDIE" if check_boolean("eddie_name_learned") else "EMPLOYEE"),
+                "description": get_future_sight_description(),
+                "current": get_future_sight_keywords("eddie"),
+                "general": [],
+            }
+        elif (current_thought_block == "mind_read_graves"):
+            return {
+                "picture": "graves_smiling.png",
+                "title": "GRAVES",
+                "description": get_future_sight_description(),
+                "current": get_future_sight_keywords("graves"),
+                "general": [],
+            }
+        elif (current_thought_block == "mind_read_docherty"):
+            return {
+                "person": "mind_read_docherty",
+                "picture": "docherty_neutral.png",
+                "title": ("???" if branch in [None, "a", "b"] else "DOCHERTY"),
+                "description": "",
+                "current": [],
+                "general": []
+            }        
+        elif (current_thought_block == "mind_read_killian"):
+            return {
+                "picture": "killian_smiling.png",
+                "title": "KILLIAN",
+                "description": get_future_sight_description(),
+                "current": get_future_sight_keywords("cat"),
+                "general": [],
+            }
+        elif (current_thought_block == "mind_read_sergei"):
+            return {
+                "picture": "sergei_welcoming.png",
+                "title": "SERGEI",
+                "description": "Lloyd wants to find out why Sergei is being targeted",
+                "current": [],
+                "general": [],
+            }
+        else:
+            return {
                 "picture": "jack_smug.png",
                 "title": "UNKNOWN",
                 "description": "Unknown future vision; please report this bug!",
                 "current": [],
                 "general": []
-            }, {
-                "person": "mind_read_barbara",
-                "branch": None,
-                "day": 0,
-                "picture": "barbara_smiling.png",
-                "title": "BARTENDER",
-                "description": "Jack is trying to get a free drink from the bartender",
-                "current": ([
+            }
+
+    def get_future_sight_description():
+        if (branch == None):
+            return "Jack is trying to get a free drink from the bartender"
+        elif (branch == "a"):
+            if (day == 1):
+                return "Lloyd wants help finding out about the man in black"
+            elif (day == 2):
+                return "Lloyd wants to find out why he was at the bar last night"
+            elif (day == 3):
+                return "Lloyd wants to find out who the man with the white streak was"
+            elif (day == 4):
+                return "Lloyd wants to find out more about Jack"
+        elif (branch == "b"):
+            if (day == 4):
+                return "Lloyd wants to find other psychics"
+            else:
+                return "Lloyd wants to find out who the man with the white streak was"
+        elif (branch == "c"):
+            if (day == 1):
+                return "Lloyd wants help finding out about the man in black"
+            elif (day == 2):
+                return "Lloyd wants to find the man in the loud suit"
+            elif (day == 3):
+                return "Lloyd wants to find out more about Sergei"
+            elif (day == 4):
+                return "Lloyd wants to find out more about the killer's victims"
+        elif (branch == "d"):
+            if (day == 2):
+                return "Lloyd wants to find the man in the loud suit"
+            elif (day == 3):
+                return "Lloyd wants to find out who Jack is"
+            elif (day == 4):
+                return "Lloyd wants Barbara to know that the case is wrapped up"
+        elif (branch == "e"):
+            if (day == 3):
+                return "Lloyd wants to find out who Jack is"
+            elif (day == 4):
+                if (current_thought_block == "mind_read_barbara"):
+                    return "Jack wants to score more free drinks"
+                elif (current_thought_block == "mind_read_cat"):
+                    return "Jack wants to score with the librarian"
+                elif (current_thought_block == "mind_read_eddie"):
+                    return "Jack wants to sell Lloyd's photos for money"
+                elif (current_thought_block == "mind_read_graves"):
+                    return "Jack wants to get some money from Graves"
+                else:
+                    return "Jack wants to get his revenge on Killian"
+        elif (branch == "f"):
+            return "Lloyd wants to stop Killian from any further killing"
+        else:
+            return "Lloyd wants to wrap all of this up"
+
+    def get_future_sight_keywords(character):
+        if (character == "barbara"):
+            if (branch == None and day == 0):
+                return ([
                     {
                         "keyword": "ALCOHOL",
                         "discovered": check_boolean("prologue_bar_interested")
@@ -40,48 +152,158 @@ init python:
                         "keyword": "INCORRECT",
                         "discovered": check_boolean("prologue_drink_review")
                     }
-                ]),
-                "general": ([] if not check_boolean("future_sight_types") else [{
-                        "keyword": "LEGACY",
-                        "discovered": check_boolean("prologue_barbara_history_1")
+                ])
+            elif (branch == "a" and day == 1):
+                return [
+                    {
+                        "keyword": "ACCIDENT",
+                        "discovered": check_boolean("barbara_broken_door")
                     },
                     {
-                        "keyword": "QUALITY",
-                        "discovered": check_boolean("prologue_barbara_history_2")
+                        "keyword": "LOCALS",
+                        "discovered": check_boolean("barbara_family_community")
+                    }
+                ]
+            elif (branch == "a" and day == 3):
+                return [
+                    {
+                        "keywork": "PROMOTION",
+                        "discovered": check_boolean("barbara_offer_bribe")
+                    }
+                ]
+            elif (branch == "c" and day == 2):
+                return [
+                    {
+                        "keywork": "HYGIENIC",
+                        "discovered": check_boolean("barbara_cleaning_offer")
                     },
-                ]) 
-            }, {
-                "person": "mind_read_docherty",
-                "branch": None,
-                "day": 0,
-                "picture": "docherty_neutral.png",
-                "title": "???",
-                "description": "",
-                "current": [],
-                "general": []
-            }]
+                    {
+                        "keywork": "DOCUMENTS",
+                        "discovered": check_boolean("barbara_paperwork_offer")
+                    }
+                ]
+            elif (branch == "e" and day == 4):
+                return [
+                    {
+                        "keywork": "COMFORTABLE",
+                        "discovered": check_boolean("barbara_sympathetic")
+                    }
+                ]
+        elif (character == "cat"):
+            if (branch == "a" and day == 1):
+                return [
+                    {
+                        "keyword": "LEAVE",
+                        "discovered": check_boolean("cat_books_missing")
+                    }
+                ]
+            elif (branch == "a" and day == 2):
+                return [
+                    {
+                        "keyword": "MURDER",
+                        "discovered": check_boolean("cat_investigates_murders")
+                    }
+                ]
+            elif (branch == "c" and day == 2):
+                return [
+                    {
+                        "keywork": "AESTHETIC",
+                        "discovered": check_boolean("sergei_name_mentioned")
+                    },
+                ]
+            elif (branch == "c" and day == 3):
+                return [
+                    {
+                        "keywork": "ENTERTAINMENT",
+                        "discovered": check_boolean("cat_knows_sergei")
+                    },
+                    {
+                        "keywork": "KNOWLEDGE",
+                        "discovered": check_boolean("cat_references_community")
+                    },
+                ]
+            elif (branch == "e" and day == 4):
+                return [
+                    {
+                        "keywork": ("ASSISTANCE" if person_visited("cat", "d", 0) else "GREETING"),
+                        "discovered": check_boolean("cat_sympathetic")
+                    }
+                ]
+        elif (character == "eddie"):
+            if (branch == "a" and day == 1):
+                return [
+                    {
+                        "keyword": "INDIFFERENT",
+                        "discovered": check_boolean("eddie_pretend_indifference")
+                    },
+                    {
+                        "keyword": "COWORKER",
+                        "discovered": check_boolean("eddie_name_learned")
+                    }
+                ]
+            elif (branch == "a" and day == 3):
+                return ([
+                    {
+                        "keyword": "TREASURE",
+                        "discovered": check_boolean("eddie_bribeable")
+                    },
+                ] if (person_visited("eddie", "a", 1)) else [])
+            elif (branch == "a" and day == 4):
+                return ([
+                    {
+                        "keyword": "TRANSACTIONS",
+                        "discovered": check_boolean("eddie_bribeable_2")
+                    }
+                ] if (person_visited("eddie", "a", 1) and not person_visited("eddie", "a", 2)) else [])
+            elif (branch == "c" and day == 2):
+                return [
+                    {
+                        "keyword": "IMPORTANCE",
+                        "discovered": check_boolean("eddie_work_unimportant")
+                    }
+                ]
+            elif (branch == "d" and day == 3):
+                return [
+                    {
+                        "keyword": "KILLER",
+                        "discovered": check_boolean("eddie_interested_docherty")
+                    }
+                ]
+            elif (branch == "e" and day == 4):
+                return [
+                    {
+                        "keyword": "SYMPATHETIC",
+                        "discovered": check_boolean("eddie_interested_docherty")
+                    }
+                ]
+        elif (character == "graves"):
+            if (branch == "a" and day == 1):
+                return [
+                    {
+                        "keyword": "IDENTIFICATION",
+                        "discovered": check_boolean("graves_no_cases")
+                    }
+                ]
+            elif (branch == "a" and day == 3):
+                return [
+                    {
+                        "keyword": "DESCRIPTION",
+                        "discovered": check_boolean("graves_recognises_jack")
+                    }
+                ]
+            elif (branch == "e" and day == 4):
+                return [
+                    {
+                        "keyword": "POOR",
+                        "discovered": check_boolean("graves_sympathetic")
+                    }
+                ]
+        return []
 
-        if (id is not None):
-            return information[id]
-
-        for info in information:
-            if (info["person"] == current_thought_block and info["branch"] == branch and info["day"] == day):
-                return info
-
-        return information[0]
-
-    def get_future_sight_history(id=None, person=None):
-        history_list = [{
-            "person": None,
-            "history": [
-                {
-                    "history": "Error loading character's history",
-                    "unlocked": True
-                }
-            ]
-        }, {
-            "person": "mind_read_barbara",
-            "history": [
+    def get_future_sight_history():
+        history = []
+        if (current_thought_block == "mind_read_barbara"):
+            history = [
                 {
                     "history": "The bar has been in the bartender's family for three generations. Profitability has been down lately.",
                     "unlocked": check_boolean("prologue_barbara_history_1")
@@ -91,23 +313,26 @@ init python:
                     "unlocked": check_boolean("prologue_barbara_history_2")
                 }
             ]
-        }, {
-            "person": "mind_read_docherty",
-            "history": []
-        }]
+        elif (current_thought_block == "mind_read_cat"):
+            history = []
+        elif (current_thought_block == "mind_read_eddie"):
+            history = []
+        elif (current_thought_block == "mind_read_graves"):
+            history = []
+        elif (current_thought_block == "mind_read_docherty"):
+            history = []     
+        elif (current_thought_block == "mind_read_killian"):
+            history = []
+        elif (current_thought_block == "mind_read_sergei"):
+            history = []
+        else:
+            history = []
 
-        if (id is not None):
-            return construct_history(history_list[id])
-
-        for history in history_list:
-            if (history["person"] == current_thought_block):
-                return construct_history(history)
-        
-        return construct_history(history_list[0])
+        return construct_history(history)
 
     def construct_history(history):
         history_string = ""
-        for h in history["history"]:
+        for h in history:
             if h["unlocked"] == True:
                 history_string += h["history"] + "\r\n\r\n"
 

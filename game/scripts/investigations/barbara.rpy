@@ -99,9 +99,9 @@ label barbara_a_1_rewind:
     lloyd_thinking thinking "That’s not overly helpful, but it does give me a little to work with."
     lloyd_thinking thinking "The man in black isn’t a patron of this bar –[wait_05] it could mean that he’s not from the area."
     lloyd_thinking thinking "It would be good to get confirmation of that fact."
+    lloyd neutral "Thanks anyway."
     $ current_thought = "barbara_thought_13"
     $ pause_for_mind_read()
-    lloyd neutral "Thanks anyway."
     lloyd neutral "Do you know any of the other shop owners around here?[wait_1] Could you ask them if they remember him?"
     $ swap_sprites("barbara_angry")
     barbara "I know them, sure, but I can’t afford to just go around and pester them."

@@ -241,7 +241,7 @@ label mind_read_barbara:
     elif (current_thought == "barbara_thought_05"):
         barbara_thoughts "Did he just dodge the question?[wait_1] What’s he here for?"
     elif (current_thought == "barbara_thought_06"):
-        barbara_thoughts "And I’d better wrap this up quickly, so that I can get back to it - that door won’t fix itself!"
+        barbara_thoughts "And I’d better wrap this up quickly, so that I can get back to it -[wait_05] that door won’t fix itself!"
         $ add_boolean("barbara_broken_door")
     elif (current_thought == "barbara_thought_07"):
         barbara_thoughts "If people can get in so quietly, though, maybe that’s a sign that I should start locking it."

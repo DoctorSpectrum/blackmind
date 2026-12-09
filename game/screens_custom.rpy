@@ -752,7 +752,7 @@ screen future_sight(returnable=False, fadein=True, fadeout=True):
     modal True
     zorder 105
     default viewing = "current"
-    default info = get_future_sight_info()
+    default info = get_future_sight_character()
 
     frame:
         xfill True
@@ -865,7 +865,7 @@ screen future_sight(returnable=False, fadein=True, fadeout=True):
                                         frame:
                                             style ("future_sight_checkbox_checked" if general["discovered"] else "future_sight_checkbox")
                             elif (viewing == "history"):
-                                text _(get_future_sight_history(person=info["person"]))
+                                text _(get_future_sight_history())
 
                     textbutton _("RETURN"):
                         style "yellow_button"
