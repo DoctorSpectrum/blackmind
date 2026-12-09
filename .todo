@@ -3,18 +3,17 @@ BLACKMIND TODO
         - Delivery Date: 31/12/2027
         - Deliverables:
             - Big tasks:
-                // Wednesday
-                - Time permitting:
-                    - Go through all TODOs and updoot/remove them
-
-                // Thursday/Friday
+                // Thursday
+                - Go through all relevant TODOs and updoot/remove them
+                - Crop the pics of Lloyd for the psychic splash if necessary so it fits inside the frame neatly
                 - Improve camera shutter effect for Lloyd mind read
+
+                // Friday
                 - Run through the notes docco and check what needs to be changed according to that
 
                 // Monday - Friday
                 - Finish placeholder CGs
                     - Add in CGs to gallery and add in functionality for unlocking them
-                - Add in Lloyd pic for psychic effects, plus a version with the white streak
 
                 // Saturday (?)
                 - Add in placeholder music
@@ -26,7 +25,6 @@ BLACKMIND TODO
                 - Flag to stop psychic effects occurring when we use them (for use during CGs)
                 - Stop fast-forwarding when we go to the location selection
                 - Block fast-forwarding on the location selection screen
-                - Move prologue thoughts to Barbara and Docherty's thoughts, re-spec-tively
                 - Try making a selected radio option black instead of dark yellow
                 - Set vbar default to be yellow on black
                 - Fix up sprites to not have transparent spots
