@@ -1,7 +1,7 @@
 init python:
     # Future Sight
     def get_future_sight_info(id=None):
-        global day, branch, person
+        global day, branch, current_thought_block
         information = [{
                 "person": None,
                 "branch": None,
@@ -12,27 +12,18 @@ init python:
                 "current": [],
                 "general": []
             }, {
-                "person": "barbara_prologue",
+                "person": "mind_read_barbara",
                 "branch": None,
                 "day": 0,
                 "picture": "barbara_smiling.png",
                 "title": "BARTENDER",
                 "description": "Jack is trying to get a free drink from the bartender",
-                "current": [
+                "current": ([
                     {
                         "keyword": "ALCOHOL",
                         "discovered": check_boolean("prologue_bar_interested")
                     }
-                ],
-                "general": []
-            }, {
-                "person": "barbara_prologue_02",
-                "branch": None,
-                "day": 0,
-                "picture": "barbara_smiling.png",
-                "title": "BARTENDER",
-                "description": "Jack is trying to get a free drink from the bartender",
-                "current": [
+                ] if not check_boolean("future_sight_types") else [
                     {
                         "keyword": "EMPLOYER",
                         "discovered": check_boolean("prologue_bar_history")
@@ -49,8 +40,8 @@ init python:
                         "keyword": "INCORRECT",
                         "discovered": check_boolean("prologue_drink_review")
                     }
-                ],
-                "general": [{
+                ]),
+                "general": ([] if not check_boolean("future_sight_types") else [{
                         "keyword": "LEGACY",
                         "discovered": check_boolean("prologue_barbara_history_1")
                     },
@@ -58,9 +49,9 @@ init python:
                         "keyword": "QUALITY",
                         "discovered": check_boolean("prologue_barbara_history_2")
                     },
-                ]
+                ]) 
             }, {
-                "person": "docherty_prologue",
+                "person": "mind_read_docherty",
                 "branch": None,
                 "day": 0,
                 "picture": "docherty_neutral.png",
@@ -74,7 +65,7 @@ init python:
             return information[id]
 
         for info in information:
-            if (info["person"] == person and info["branch"] == branch and info["day"] == day):
+            if (info["person"] == current_thought_block and info["branch"] == branch and info["day"] == day):
                 return info
 
         return information[0]
@@ -89,7 +80,7 @@ init python:
                 }
             ]
         }, {
-            "person": "barbara_prologue_02",
+            "person": "mind_read_barbara",
             "history": [
                 {
                     "history": "The bar has been in the bartender's family for three generations. Profitability has been down lately.",
@@ -101,7 +92,7 @@ init python:
                 }
             ]
         }, {
-            "person": "docherty_prologue",
+            "person": "mind_read_docherty",
             "history": []
         }]
 
@@ -109,7 +100,7 @@ init python:
             return construct_history(history_list[id])
 
         for history in history_list:
-            if (history["person"] == person):
+            if (history["person"] == current_thought_block):
                 return construct_history(history)
         
         return construct_history(history_list[0])

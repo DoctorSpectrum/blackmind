@@ -1,5 +1,9 @@
 label mind_read_docherty:
-    if (current_thought == "docherty_thought_01"):
+    if (current_thought == "mind_read_barbara"):
+        man_in_black_thoughts "..."
+        $ jack_partial("confused_02")
+        jack worried "(No...[wait_05]my powers still aren’t working...[wait_05]I can’t read this guy’s mind!)"
+    elif (current_thought == "docherty_thought_01"):
         man_in_black_thoughts "..."
         lloyd_thinking scared "I’m being blocked![wait_1] Somehow..."
     elif (current_thought == "docherty_thought_02"):
@@ -8,6 +12,14 @@ label mind_read_docherty:
     elif (current_thought == "docherty_thought_03"):
         docherty_thoughts "{size=-8}Pain...[wait_1]hurts...[wait_1]to breathe...{/size}"
 
+    $ ignore_thoughts_length()
+    return
+
+label prologue_docherty_wipe:
+    $ progress_convo = False
+    man_in_black_thoughts "..."
+    $ jack_partial("confused_01")
+    jack worried "(He...[wait_05]I don't think that did anything to him?)"
     $ ignore_thoughts_length()
     return
 

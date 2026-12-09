@@ -18,7 +18,7 @@ label prologue_01:
     $ play_music("neutral_1")
     scene street with slow_dissolve
     $ scene_setup(16, "Monday", True, 1, 2, True, True)
-    $ current_thought_block = "mind_read_prologue"
+    $ current_thought_block = "mind_read_barbara"
 
     $ jack_partial("irritated_01")
     jack angry "(God, it took the cops long enough to let me go.)"
@@ -182,7 +182,6 @@ label prologue_05:
             jack worried "(I need to make her forget this, then use my future vision. [wait_1]That’ll help get me to where I want.)"
             call screen psychic_powers
         "Talk about the bar" (locked=not check_boolean("prologue_bar_interested"), message="Read the thought related to alcohol to unlock this option"):
-            $ person = "barbara_prologue_02"
             $ add_boolean("call_future_sight")
             $ add_boolean("future_sight_types")
             call screen modal_popup("You’ve managed to move a little further to your goal, but Jack won’t be getting a free drink just yet. Use your future vision again to see what keywords will help you proceed.")
@@ -544,7 +543,7 @@ label prologue_12:
     jack worried "How -[wait_05] how did you know?[wait_1] You -[wait_05] you shouldn’t know...[wait_05]you couldn’t know..."
     $ barbara_partial("angry_01")
     bartender "I have no clue what you’re talking about, but that’s enough.[wait_1] Get out of my bar."
-    $ update_timeline_booleans(None, 0, 0, ["prologue_bar_interested", "prologue_bar_history", "prologue_interior_designing", "prologue_interior_designing_2", "prologue_drink_policies", "prologue_drink_discounts", "prologue_drink_review"])
+    $ update_timeline_booleans(None, 0, 0, ["psychic_powers_available", "reread_thought_tutorial", "mind_wipe_available", "jack_tutorial_psychic_explanation", "future_sight_available", "future_sight_tutorial_1", "future_sight_tutorial_2", "call_future_sight", "future_sight_types", "prologue_bar_interested", "prologue_bar_history", "prologue_interior_designing", "prologue_interior_designing_2", "prologue_drink_policies", "prologue_drink_discounts", "prologue_drink_review"])
 
 label prologue_13:
     scene black_bg with quick_dissolve
@@ -552,7 +551,6 @@ label prologue_13:
     $ _history_list = []
     $ play_music("ambient_1")
     $ jack_partial("dismissive_02")
-    $ person = "docherty_prologue"
     jack angry "(Whaddo I care about what she thinks anyway...[wait_1]she’s not even that good a bartender!)"
     jack angry "(Anyway, there’s better places to go to around here...I bet it’ll be easier to get free shit there, too.)"
     $ hide_history()
@@ -668,8 +666,9 @@ label prologue_14:
     jack thinking "(Why are they -[wait_05] who would want to hurt me?[wait_1] I -[wait_05] I’ve never even hurt a fly!)"
     $ rewind_point = "prologue_docherty_wipe"
     $ swap_sprites("docherty_neutral")
-    show screen psychic_powers
+    $ current_thought_block = "mind_read_docherty"
     $ current_thought = "docherty_thought_pr_1"
+    show screen psychic_powers
     $ jack_partial("scared_02")
     jack worried "You...[wait_05]can you -[wait_05] can you help me?[wait_1] Please!"
     jack worried "There’s -[wait_05] somebody’s after me, and they’re -[wait_05] I -[wait_05] I don’t know if I can get away without some help."

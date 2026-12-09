@@ -327,7 +327,7 @@ init python:
 
     def node_jump(node):
         #renpy.log(node)
-        global progress_convo, reading_mind, rewound_mind, minds_rewound, minds_read, thoughts_read, branch, day, days, timeline, c_2_4_visited
+        global progress_convo, reading_mind, rewound_mind, minds_rewound, minds_read, thoughts_read, branch, day, days, timeline, c_2_4_visited, booleans
 
         progress_convo = True
         reading_mind = False
@@ -338,6 +338,7 @@ init python:
 
         renpy.hide_screen("calendar")
         renpy.hide_screen("psychic_powers")
+        remove_boolean("call_future_sight")
 
         #renpy.log(timeline["booleans"])
         #renpy.log(generate_day_names(["a", "b", "c", "d", "e"]))
@@ -352,6 +353,7 @@ init python:
             day = 0
 
             clear_future_nodes(generate_day_names(["a", "b", "c", "d", "e"]), generate_boolean_names(["prologue_1", "a_1", "a_2", "a_3", "a_4", "c_2", "c_3", "c_4_4", "d_2_4", "d_3", "d_4", "e_4"]))
+            add_boolean("call_future_sight")
             renpy.jump_out_of_context("prologue_01")
         elif (node == "prologue_2"):
             branch = None
