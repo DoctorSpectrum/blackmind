@@ -1,10 +1,14 @@
 init python:
     _game_menu_screen = "pause_menu"
 
+    def save_timeline_data(data):
+        data["day"] = day
+
     config.fade_music = 1.0
     config.autosave_on_choice = False
     config.pass_joystick_events = True
     config.overlay_screens.append("input_checker")
+    config.save_json_callbacks.append(save_timeline_data)
 
     import datetime, random, math
 
@@ -340,35 +344,33 @@ init python:
         renpy.hide_screen("psychic_powers")
         remove_boolean("call_future_sight")
 
-        #renpy.log(timeline["booleans"])
-        #renpy.log(generate_day_names(["a", "b", "c", "d", "e"]))
-        #renpy.log(generate_day_names(["a_0", "c_0", "d"]))
-        #renpy.log(generate_boolean_names(["a_1", "a_2", "a_3", "a_4", "c_4_4", "d_2_4"]))
-
-        # we always clear the booleans/days for future nodes from our destination
-        # we always fill in the booleans/days for past nodes from our destination
+        branch = None
+        day = 0
 
         if (node == "prologue_1"):
-            branch = None
-            day = 0
-
             clear_future_nodes(generate_day_names(["a", "b", "c", "d", "e"]), generate_boolean_names(["prologue_1", "a_1", "a_2", "a_3", "a_4", "c_2", "c_3", "c_4_4", "d_2_4", "d_3", "d_4", "e_4"]))
             add_boolean("call_future_sight")
             renpy.jump_out_of_context("prologue_01")
         elif (node == "prologue_2"):
-            branch = None
-            day = 0
-            
             refresh_past_nodes([], ["prologue_1"])
             clear_future_nodes(generate_day_names(["a", "b", "c", "d", "e"]), generate_boolean_names(["a_1", "a_2", "a_3", "a_4", "c_2", "c_3", "c_4_4", "d_2_4", "d_3", "d_4", "e_4"]))
             renpy.jump_out_of_context("prologue_13")
         elif (node == "prologue_3"):
-            branch = None
-            day = 0
-
             refresh_past_nodes([], ["prologue_1"])
             clear_future_nodes(generate_day_names(["a", "b", "c", "d", "e"]), generate_boolean_names(["a_1", "a_2", "a_3", "a_4", "c_2", "c_3", "c_4_4", "d_2_4", "d_3", "d_4", "e_4"]))
             renpy.jump_out_of_context("prologue_15")
+        elif (node == "prologue_game_over_1"):
+            refresh_past_nodes([], ["prologue_1"])
+            clear_future_nodes(generate_day_names(["a", "b", "c", "d", "e"]), generate_boolean_names(["a_1", "a_2", "a_3", "a_4", "c_2", "c_3", "c_4_4", "d_2_4", "d_3", "d_4", "e_4"]))
+            renpy.jump_out_of_context("prologue_leave_jack")
+
+            # boolean is prologue_game_over_1
+        elif (node == "prologue_game_over_2"):
+            refresh_past_nodes([], ["prologue_1"])
+            clear_future_nodes(generate_day_names(["a", "b", "c", "d", "e"]), generate_boolean_names(["a_1", "a_2", "a_3", "a_4", "c_2", "c_3", "c_4_4", "d_2_4", "d_3", "d_4", "e_4"]))
+            renpy.jump_out_of_context("prologue_quit_early")
+            # boolean is prologue_game_over_2
+
 
         branch = node[0]
         day = int(node[2])

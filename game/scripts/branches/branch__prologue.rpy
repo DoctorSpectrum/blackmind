@@ -770,6 +770,7 @@ label prologue_leave_jack:
     lloyd_narrating neutral "Within a few weeks I’ve mostly pushed the incident out of my mind."
     lloyd_narrating neutral "I’ve continued with my photography, and I’m expecting something big to come up soon."
     lloyd_narrating neutral "I may not have been of any help, but I’ve been able to focus on and advance my own goals.[wait_1] That’s all that matters, really."
+    $ add_boolean("prologue_game_over_1")
     call screen ending_screen("GAME OVER", "Lloyd chose to focus on himself.")
 
 label prologue_help_jack:
@@ -853,7 +854,7 @@ label prologue_help_jack:
     lloyd_narrating neutral "I keep it going, pretending that the continued whispering of my neighbours isn’t getting on my nerves."
     lloyd_narrating neutral "I focus solely on my breathing and counting, imagining the air travelling in and out of my lungs as I do so."
     lloyd_narrating neutral "And then...the voices get louder."
-    # Show a screen with the voices flying around the place
+    # TODO: Show a screen with the voices flying around the place
         # Have you ever tried washing up without using washing-up liquid?
         # ...stupid idea to invest in it, I should have known that...
         # ...did she get there? It sounded like she did, but she might have faked...
@@ -958,6 +959,7 @@ label prologue_quit_early:
     lloyd_narrating neutral "It’s not something that affects me, or that I should concern myself with."
     lloyd_narrating neutral "At least that’s what I believe."
     lloyd_narrating neutral "As it turns out, though...[wait_1]I’m wrong about that."
+    $ add_boolean("prologue_game_over_2")
     call screen ending_screen("GAME OVER", "Lloyd chose not to stop the killer.")
 
 label prologue_stop_killer:

@@ -1320,8 +1320,12 @@ screen saves_list(title="LOAD", menu_action=None):
 
                             text _(renpy.slot_json("1-" + (str(selected_save + 1))).get('_save_name', '')):
                                 style "save_name"
-                            text _("Prologue"):
-                                style "save_details"
+                            if (FileJson(selected_save + 1, "day") != None):
+                                text _("Prologue" if day == 0 else ("Day #" + str(FileJson(selected_save + 1, "day")))):
+                                    style "save_details"
+                            #else:
+                            #    text _("No day data found"):
+                            #        style "save_details"
                             text _(add_date_suffix(FileTime(selected_save + 1, format="%d", empty=(0))) + FileTime(selected_save + 1, format=_("{#file_time}%B %Y, %H:%M"))):
                                 style "save_date"
 

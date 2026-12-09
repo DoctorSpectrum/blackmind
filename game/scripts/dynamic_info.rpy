@@ -303,7 +303,7 @@ init python:
     def get_future_sight_history():
         history = []
         if (current_thought_block == "mind_read_barbara"):
-            history = [
+            history = ([
                 {
                     "history": "The bar has been in the bartender's family for three generations. Profitability has been down lately.",
                     "unlocked": check_boolean("prologue_barbara_history_1")
@@ -312,7 +312,7 @@ init python:
                     "history": "The bartender has attended business school.",
                     "unlocked": check_boolean("prologue_barbara_history_2")
                 }
-            ]
+            ] if branch == None else [])
         elif (current_thought_block == "mind_read_cat"):
             history = []
         elif (current_thought_block == "mind_read_eddie"):
@@ -331,6 +331,8 @@ init python:
         return construct_history(history)
 
     def construct_history(history):
+        if (len(history) == 0 and branch != None):
+            return "History functionality and general keywords not currently implemented; will add this in a future updoot. Sorry if you bought general keywords before now."
         history_string = ""
         for h in history:
             if h["unlocked"] == True:
@@ -629,7 +631,11 @@ init python:
 
     # Timeline functionality
     def node_active(node):
-        if (node == "a_1_1"):
+        if (node == "prologue_game_over_1"):
+            return check_boolean("prologue_game_over_1")
+        elif (node == "prologue_game_over_2"):
+            return check_boolean("prologue_game_over_2")
+        elif (node == "a_1_1"):
             return len(timeline["day_a_0"]) > 0
         elif (node == "a_1_2"):
             return len(timeline["day_a_0"]) > 1

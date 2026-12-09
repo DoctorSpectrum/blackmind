@@ -4,18 +4,11 @@ BLACKMIND TODO
         - Deliverables:
             - Big tasks:
                 // Wednesday
-                - Add in future vision/keywords for all scenes
-                    - Can potentially replace the character variable by reading the current_mind_read_block
-                        - deffo do this - it should fix up docherty showing up if we jump back to prologue_01
-
                 - Time permitting:
                     - Go through all TODOs and updoot/remove them
-                    - Improve camera shutter effect for Lloyd mind read
-                    - Opening up the flow chart has it automatically scrolled to where you currently are
-                    - Updoot the save screen to show when we've saved (day + period at the very least) when we load a save
-                    - Add branches off the prologue_3 node to the left and right - one for a game over if we don't go to Jack, one for if we don't want to investigate Docherty
 
                 // Thursday/Friday
+                - Improve camera shutter effect for Lloyd mind read
                 - Run through the notes docco and check what needs to be changed according to that
 
                 // Monday - Friday

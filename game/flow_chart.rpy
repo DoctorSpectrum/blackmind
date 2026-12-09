@@ -1,7 +1,7 @@
 screen flow_chart():
     tag menu
     default zoom_level = 1.0
-    default offset = 0
+    default offset = (0 if day == 0 else (-420 if day == 1 else (-1420 if day == 2 else (-2420 if day == 3 else -3420))))
     default zooming_in = False
     default zooming_out = False
     default scrolling_up = False
@@ -133,13 +133,25 @@ screen flow_chart():
                     null
                     null
                     null
-                    null
-                    null
+                    if (node_active("prologue_game_over_1")):
+                        imagebutton:
+                            auto "gui/icons/timeline_node_game_over_%s.png"
+                            action SetScreenVariable("loaded_node", "prologue_game_over_1")
+                    else:
+                        null
+                    frame:
+                        style "timeline_line_horizontal"
                     imagebutton:
                         auto "gui/icons/timeline_node_lloyd_%s.png"
                         action SetScreenVariable("loaded_node", "prologue_3")
-                    null
-                    null
+                    frame:
+                        style "timeline_line_horizontal"
+                    if (node_active("prologue_game_over_2")):
+                        imagebutton:
+                            auto "gui/icons/timeline_node_game_over_%s.png"
+                            action SetScreenVariable("loaded_node", "prologue_game_over_2")
+                    else:
+                        null
                     null
                     null
                     null
@@ -1897,6 +1909,18 @@ screen node_selected_display(loaded_node):
             xpos 850
             ypos 320
             text _("Lloyd encountered a man with a white streak, who died before him. Afterwards, he awoke his psychic powers."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "prologue_game_over_1"):
+            xpos 670
+            ypos 320
+            text _("Lloyd chose not to help the man with the white streak, and to instead focus on himself."):
+                style "node_active_text"
+                at trans_fade(0.6, 0.5)
+        elif (loaded_node == "prologue_game_over_2"):
+            xpos 985
+            ypos 320
+            text _("Lloyd chose not to stop the killer, not realising the consequences of his actions."):
                 style "node_active_text"
                 at trans_fade(0.6, 0.5)
         elif (loaded_node == "a_1_0"):
