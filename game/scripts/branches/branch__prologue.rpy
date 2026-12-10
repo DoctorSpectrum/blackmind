@@ -854,12 +854,7 @@ label prologue_help_jack:
     lloyd_narrating neutral "I keep it going, pretending that the continued whispering of my neighbours isn’t getting on my nerves."
     lloyd_narrating neutral "I focus solely on my breathing and counting, imagining the air travelling in and out of my lungs as I do so."
     lloyd_narrating neutral "And then...the voices get louder."
-    # TODO: Show a screen with the voices flying around the place
-        # Have you ever tried washing up without using washing-up liquid?
-        # ...stupid idea to invest in it, I should have known that...
-        # ...did she get there? It sounded like she did, but she might have faked...
-        # ...better think of a good compliment on his technique...
-        # ...should be getting to bed, but if I can just play one more...
+    call screen psychic_voices
     lloyd neutral "Hello?[wait_1] Is anyone –[wait_05] are you in my apartment?"
     lloyd_narrating neutral "It’s a stupid thing to call out."
     lloyd_narrating neutral "Of course my neighbours aren’t in my apartment –[wait_05] and if they were, they wouldn’t want to answer me.[wait_1] They’d want to stay as quiet as possible."

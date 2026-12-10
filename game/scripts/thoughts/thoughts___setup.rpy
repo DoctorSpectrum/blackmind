@@ -64,6 +64,25 @@ label mind_wipe_pause:
     $ show_history()
     jump expression rewind_point
 
+label mind_wipe_kill_killian:
+    $ _window_hide()
+    hide screen psychic_powers
+
+    if (persistent.psychic_splash == "always" or (persistent.psychic_splash == "scene" and not check_boolean("psychic_splash_rewind"))):
+        $ line = mind_rewind_line()
+        show screen psychic_splash(line)
+        $ renpy.pause(line["time"], hard=True)
+        $ add_boolean("psychic_splash_rewind")
+
+    $ rewound_mind = True
+    $ play_sound("mind_rewind.mp3")
+    show screen psychic_skull
+    $ renpy.pause(2.5, hard=True)
+    $ rewound_mind = False
+    
+    $ show_history()
+    jump branch_e_4_killian_dead
+
 label future_sight:
     if (not check_boolean("future_sight_tutorial_1")):
         show screen future_sight(False, True, False)

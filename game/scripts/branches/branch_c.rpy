@@ -336,8 +336,9 @@ label branch_c_2_4_graves_rewind:
 
 label branch_c_2_4_venue:
     call screen chapter_breaks("LATER", "At 9:11 PM, Lloyd reaches the venue hosting Sergei’s show.\n\nSomebody else reached it at 8:32 PM.")
-    # TODO: Add some red/blue slow flashes here
     scene venue_exterior with slow_dissolve
+    show blue_pulse
+    show red_alt_pulse
     lloyd_narrating neutral "I’m too late."
     lloyd_narrating neutral "Waiting for a train took long enough that I knew I wouldn’t be able to make the show itself.[wait_1] But I thought that the delay wouldn’t affect the evening drastically."
     lloyd_narrating neutral "I thought that I would be able to meet with Sergei, or at least to get his contact details from one of the venue staff."

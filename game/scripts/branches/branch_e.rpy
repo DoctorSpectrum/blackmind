@@ -178,8 +178,11 @@ label branch_e_4_4_killian:
     jack_possessing angry "You fucking kidding?[wait_1] Why the fuck did you think I rocked up here?"
     killian "I –[wait_05] I don’t know."
     jack_possessing angry "It’s because I want you dead, you fucking deadbeat."
-    # TODO: Use powers to kill Killian
     hide screen psychic_powers
+    call screen psychic_powers_skull
+    jump mind_wipe_kill_killian
+
+label branch_e_4_killian_dead:
     hide killian_despairing
     scene cg13_0 with slow_dissolve
     jack_possessing_thinking worried "Whoo...[wait_05]all that energy at once...[wait_05]put a bit of strain on Lloyd’s body...[wait_05]but I’m alright...[wait_05]I think."

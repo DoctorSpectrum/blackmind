@@ -336,6 +336,27 @@ label variables:
             alpha 0.0
         repeat
 
+    transform pulse_alt:
+        alpha 0.0
+        pause 2.0
+
+        block:
+            linear 2.0:
+                alpha 0.75
+            linear 2.0:
+                alpha 0.0
+            repeat
+
+    transform pulse_alt_2:
+        alpha 0.0
+
+        block:
+            linear 2.0:
+                alpha 0.75
+            linear 2.0:
+                alpha 0.0
+            repeat
+
     transform restaurant:
         zoom 1.25
         yoffset -130
@@ -891,6 +912,14 @@ label variables:
     image red_pulse:
         Solid("#cc0000")
         pulse
+
+    image blue_pulse:
+        Solid("#000ac937")
+        pulse_alt_2
+
+    image red_alt_pulse:
+        Solid("#cc000046")
+        pulse_alt
 
     #Other images
     image rewind = Image("gui/icons/mind_wipe_icon_idle.png", tag="rewind")

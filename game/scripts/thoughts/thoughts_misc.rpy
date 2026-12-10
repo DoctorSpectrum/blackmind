@@ -56,6 +56,9 @@ label mind_read_killian:
         lloyd_ws_thinking "No.[wait_1] I’m not going to read his mind.[wait_1] I don’t want to betray his trust."
     elif (current_thought == "killian_thought_09"):
         killian_thoughts "Now now, Lloyd, you shouldn’t go peeking in here.[wait_1] You wouldn’t want to spoil the surprise, would you?"
+    elif (current_thought == "killian_thought_fail"):
+        $ renpy.pause(2.5, hard=True)
+        jump branch_f_4_4_failed_psychic_powers
 
     $ ignore_thoughts_length()
     return

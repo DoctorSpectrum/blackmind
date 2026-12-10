@@ -34,8 +34,6 @@ screen flow_chart():
             timer (0.01):
                 action SetScreenVariable("offset", offset + 4 if offset < 450 else 450)
                 repeat True
-
-        #TODO: Mouse wheel up/down should scroll it up/down; same for controller stuff
                     
         if (show_content):
             #text _(str(offset))
@@ -1697,8 +1695,9 @@ screen flow_chart():
                     else:
                         null
                     if (node_active("g_end")):
-                        frame:
-                            style "timeline_line_vertical" #TODO: change this to be squiggly
+                        image "gui/icons/timeline_g_connecting.png"
+                        #frame:
+                        #    style "timeline_line_vertical"
                     else:
                         null
 
@@ -1845,6 +1844,12 @@ screen flow_chart():
             xalign 0.0125
             yalign 0.95
             at trans_fade(1.5, 0.01)
+
+    key ["mousedown_4", "pad_y_neg", "repeat_pad_leftshoulder_press", "repeat_pad_lefttrigger_pos"]:
+        action SetScreenVariable("offset", offset + 4 if offset < 450 else 450)
+
+    key ["mousedown_5", "pad_y_pos", "repeat_pad_rightshoulder_press", "repeat_pad_righttrigger_pos"]:
+        action SetScreenVariable("offset", offset - 4 if offset > -3900 else -3900)
 
 style timeline_line_vertical:
     xalign 0.5

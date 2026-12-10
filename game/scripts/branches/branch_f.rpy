@@ -1,4 +1,5 @@
 label branch_f_4_4:
+    $ remove_boolean("ending_g_unlocked")
     $ branch = "f"
     jack_possessing_thinking worried "Yeah...[wait_05]still got one thing to do.[wait_1] Kinda don’t want to...[wait_05]but...[wait_05]I guess it’s the right thing to do."
     scene black_bg with slow_dissolve
@@ -58,7 +59,6 @@ label branch_f_4_4:
     lloyd_ws_thinking neutral "I’m here now.[wait_1] There’s no reason to hold off on this any further."
     # SFX - Doorbell
     lloyd_ws_narrating neutral "I approach the door and ring the bell.[wait_1] It feels odd to be approaching the house of the man who masterminded the killings so politely, but I’m not the type to kick the door down and fight my way in."
-    # TODO - make this bring up the option for whether we get ending F or G
     if (check_boolean("ending_g_unlocked")):
         jump branch_g_4_4
     $ swap_sprites("killian_smiling")
@@ -227,8 +227,31 @@ label branch_f_4_4:
     killian "Now, begin!"
     scene killian_house_interior
     $ swap_sprites("killian_cold")
-    # TODO: add in psychic interface where if we choose mind read or mind wipe we get a game over; future sight moves us forwards; timing out also gives us a game over
+    $ current_thought = "killian_thought_fail"
+    $ rewind_point = "branch_f_4_4_failed_psychic_powers"
+    call screen psychic_powers(5.0)
+
+    $ swap_sprites("killian_confident")
+    killian "Out of time, Lloyd."
+    $ play_sound("gunshot.mp3", transition=white_flash)
+    call screen ending_screen("GAME OVER", "Lloyd was killed by Killian.", "There's a way to tell what Killian will do without reading his mind.")
+
+label branch_f_4_4_rewind:
+    killian "No, I think not."
+    show screen psychic_powers
+    return
+
+label branch_f_4_4_failed_psychic_powers:
+    $ swap_sprites("killian_confident")
+    killian "Nice try, Lloyd."
+    $ play_sound("gunshot.mp3", transition=white_flash)
+    call screen ending_screen("GAME OVER", "Lloyd was killed by Killian.", "There's a way to tell what Killian will do without reading his mind.")
+
+label branch_f_4_4_read_future:
+    $ current_thought = "killian_thought_03"
+    show screen psychic_powers
     lloyd_ws_thinking neutral "...Now!"
+    $ play_sound("gunshot.mp3", transition=white_flash)
     lloyd_ws_narrating neutral "I throw myself to the side and out of the way of the bullet.[wait_1] Killian fires the gun exactly as I saw him do with my precognition, which misses me."
     $ swap_sprites("killian_shocked")
     $ rewind_point = "branch_f_defeat_killian"
@@ -236,17 +259,11 @@ label branch_f_4_4:
     lloyd_ws neutral "Trade secret."
     killian "..."
     $ swap_sprites("killian_smiling")
-    $ current_thought = "killian_thought_03"
     $ rewind_point = "branch_f_4_4_rewind"
     killian "Well then –[wait_05] let’s see you dodge this one."
     $ play_sound("gunshot.mp3", pause=0.75, transition=white_flash)
     scene black_bg
     call screen ending_screen("GAME OVER", "Killian murdered Lloyd.", "Killian was taken off-guard when Lloyd avoided his shot. He should be briefly vulnerable.")
-
-label branch_f_4_4_rewind:
-    killian "No, I think not."
-    show screen psychic_powers
-    return
 
 label branch_f_defeat_killian:
     show screen psychic_powers

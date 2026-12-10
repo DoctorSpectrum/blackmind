@@ -381,10 +381,14 @@ screen debug_info():
             yalign 1.0
             action Hide("debug_info")
 
-screen psychic_powers():
+screen psychic_powers(timer_duration=None):
     default icon_hint = None
 
     zorder 20
+
+    if (timer_duration):
+        timer timer_duration:
+            action Return()
 
     if (reading_mind or rewound_mind):
         null
@@ -405,10 +409,6 @@ screen psychic_powers():
 
                 hbox:
                     spacing 20
-
-                    #image "gui/icons/psychic_icon_idle.png":
-                    #    at transform:
-                    #        zoom 0.5
 
                     imagebutton:
                         auto ("gui/icons/mind_read_full_%s.png" if max_mind_reads() == None else "gui/icons/mind_read_" + str(max_mind_reads() - minds_read) + "_" + str(max_mind_reads()) + "_%s.png")
@@ -434,10 +434,10 @@ screen psychic_powers():
                     if (check_boolean("future_sight_available")):
                         imagebutton:
                             auto "gui/icons/future_sight_full_%s.png"
-                            action [
+                            action ([
                                 SetLocalVariable("icon_hint", None),
                                 (Call("future_sight", from_current=False) if (check_boolean("call_future_sight")) else Show("future_sight"))
-                            ]
+                            ] if not timer_duration else (Jump("branch_f_4_4_read_future")))
                             hovered SetLocalVariable("icon_hint", "future_sight")
                             unhovered SetLocalVariable("icon_hint", None)
             
@@ -476,10 +476,68 @@ screen psychic_powers():
 
         if (check_boolean("future_sight_available")):
             key ["K_3", "pad_dpright_press"]:
-                action [
+                action ([
                     SetLocalVariable("icon_hint", None),
                     (Call("future_sight", from_current=False) if (check_boolean("call_future_sight")) else Show("future_sight"))
-                ]
+                ] if not timer_duration else (Jump("branch_f_4_4_read_future")))
+
+screen psychic_powers_skull():
+    default icon_hint = None
+
+    zorder 20
+
+    frame:
+        background None
+        xalign 1.0
+        yalign 0.0
+        yoffset 40
+        xoffset -5
+        xsize 275
+        ysize 82
+
+        frame:
+            background Frame("gui/button/button_idle.png")
+            padding (10, 10, 10, 10)
+            xalign 0.5
+
+            hbox:
+                spacing 20
+
+                imagebutton:
+                    auto "gui/icons/mind_skull_%s.png"
+                    yalign 0.5
+                    action [
+                        SetLocalVariable("icon_hint", None),
+                        Return()
+                    ]
+                    hovered SetLocalVariable("icon_hint", "mind_skull")
+                    unhovered SetLocalVariable("icon_hint", None)
+        
+        if (icon_hint != None):
+            frame:
+                background Frame("gui/namebox.png", xsize=120, ysize=25)
+                xalign 0.5
+                yoffset 35
+                xsize 120
+                ysize 25
+                at transform:
+                    rotate 3
+                    alpha 0.0
+                    linear 0.1:
+                        alpha 1.0
+
+                text _("Kill Killian"):
+                    color "#000"
+                    xalign 0.5
+                    yalign 0.5
+                    size 15
+
+
+    key ["K_1", "pad_dpleft_press"]:
+        action [
+            SetLocalVariable("icon_hint", None),
+            Return()
+        ]
 
 screen psychic_splash(details):
     default character = "jack" if branch == None or (branch == "e" and day == 4) else "lloyd"
@@ -747,6 +805,55 @@ screen psychic_wipe():
                 pause 0.5
                 linear 0.25:
                     alpha 0.0
+
+screen psychic_skull():
+    timer 2.5:
+        action Hide("psychic_wipe")
+
+    image "gui/icons/nail.png":
+        xalign 0.5
+        yalign 0.0
+        yoffset -200
+        at transform:
+
+            linear 0.25:
+                yoffset 400
+            pause 0.5
+            linear 0.25:
+                alpha 0.0
+
+    image "gui/icons/nail.png":
+        xalign 0.25
+        yalign 0.6
+        at transform:
+            rotate -135
+            alpha 0.0
+            pause 0.2
+
+            linear 0.25:
+                alpha 1.0
+                yoffset -345
+                xoffset 430
+            pause 0.5
+            linear 0.25:
+                alpha 0.0
+
+    image "gui/icons/nail.png":
+        xalign 0.75
+        yalign 0.6
+        at transform:
+            #zoom 0.75
+            rotate 135
+            alpha 0.0
+            pause 0.4
+
+            linear 0.25:
+                alpha 1.0
+                yoffset -345
+                xoffset -430
+            pause 0.5
+            linear 0.25:
+                alpha 0.0
 
 screen future_sight(returnable=False, fadein=True, fadeout=True):
     modal True
@@ -2089,6 +2196,93 @@ style convo_progress_bar:
     right_bar Frame("gui/bar/progress_bar_right.png", gui.vbar_borders, tile=gui.bar_tile)
     xmaximum 450
     ysize 30
+
+screen psychic_voices():
+    timer 5.0:
+        action Return()
+
+    text _("Have you ever tried washing up without using washing-up liquid?"):
+        style "psychic_voice"
+        ypos 400
+        size 80
+        at transform:
+            parallel:
+                xpos -1000
+                linear 5.0:
+                    xpos 1200
+            parallel:
+                alpha 1.0
+                pause 4.0
+                linear 1.0:
+                    alpha 0.0
+
+    text _("...stupid idea to invest in it, I should have known that..."):
+        style "psychic_voice"
+        ypos 200
+        size 75
+        at transform:
+            parallel:
+                xpos 2000
+                linear 5.0:
+                    xpos -2000
+            parallel:
+                alpha 1.0
+                pause 4.0
+                linear 1.0:
+                    alpha 0.0
+
+    text _("...did she get there? It sounded like she did, but she might have faked..."):
+        style "psychic_voice"
+        ypos 800
+        size 80
+        at transform:
+            xpos -1000
+            parallel:
+                linear 5.0:
+                    xpos 800
+
+            parallel:
+                alpha 1.0
+                pause 4.0
+                linear 1.0:
+                    alpha 0.0
+
+    text _("...better think of a good compliment on his technique..."):
+        style "psychic_voice"
+        ypos 100
+        size 75
+        at transform:
+            xpos 1500
+            parallel:
+                linear 5.0:
+                    xpos 200
+            
+            parallel:
+                alpha 1.0
+                pause 4.0
+                linear 1.0:
+                    alpha 0.0
+
+    text _("...should be getting to bed, but if I can just play one more..."):
+        style "psychic_voice"
+        ypos 600
+        size 70
+        at transform:
+            parallel:
+                xpos -500
+                linear 5.0:
+                    xpos 2200
+            parallel:
+                alpha 1.0
+                pause 4.0
+                linear 1.0:
+                    alpha 0.0
+
+style psychic_voice:
+    color "#F2EE29"
+    xmaximum 2500
+    outlines [ (4, "#000005", 0, 0) ]
+    layout "nobreak"
 
 screen mobile_articles():
     default article = None
