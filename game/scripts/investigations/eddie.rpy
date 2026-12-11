@@ -1139,7 +1139,7 @@ label eddie_c_3_rewind:
         show screen psychic_powers
         eddie "Alright, Chen.[wait_1] What do you want this time?"
         eddie "Something more to do with the guy from yesterday?"
-        eddie "Correct, Eddie.[wait_1] Let me tell you about my evening."
+        lloyd neutral "Correct, Eddie.[wait_1] Let me tell you about my evening."
     elif (person_visited("eddie", "a", 0)):
         $ swap_sprites("eddie_angry")
         $ current_thought = "eddie_thought_91"
@@ -1157,16 +1157,19 @@ label eddie_c_3_rewind:
         lloyd_narrating neutral "I can’t see his foot, but from the vibrations of his body it’s likely that it’s tapping the carpet simultaneously."
         lloyd neutral "I’m just setting the scene.[wait_1] Let me continue."
     $ current_thought = "eddie_thought_154"
-    lloyd neutral "I discovered that his name was Sergei Maskelyne, and that he worked –[wait_05] likely part-time –[wait_05] as a stage magician."
-    lloyd neutral "Furthermore, I discovered that he was performing a show last night at a venue more commonly used for hosting music gigs."
-    lloyd neutral "I travelled to that venue in the hopes of meeting him."
+    if (timeline["day_c_0"][3] == "eddie"):
+        eddie "Or you could just skip to the part where you went to the venue after I did all that investigating for you.[wait_1] What happened there?"
+    else:
+        lloyd neutral "I discovered that his name was Sergei Maskelyne, and that he worked –[wait_05] likely part-time –[wait_05] as a stage magician."
+        lloyd neutral "Furthermore, I discovered that he was performing a show last night at a venue more commonly used for hosting music gigs."
+        lloyd neutral "I travelled to that venue in the hopes of meeting him."
     if (not person_visited("eddie", "c", 0)):
         $ current_thought = "eddie_thought_155"
         eddie "What did you want from him?"
         lloyd neutral "I’d discovered that there was a high chance of him being killed.[wait_1] I wanted to warn him, and ideally save his life."
         eddie "This is related to the killer that you told me about?"
         lloyd neutral "Correct."
-    else:
+    elif (timeline["day_c_0"][3] != "eddie"):
         $ current_thought = "eddie_thought_156"
         eddie "Given that you’re talking about him in the past tense, you prolly weren’t successful, right?"
         lloyd neutral "I wasn’t."

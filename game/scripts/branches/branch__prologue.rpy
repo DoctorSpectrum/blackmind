@@ -972,6 +972,6 @@ label prologue_stop_killer:
     lloyd_narrating neutral "Within a few minutes, the embrace of sleep is drawing me into its coils."
     scene black_bg with slow_dissolve
     narrator "Several hours later..."
-    mental_jack "Hmm...[wait_1]not a bad apartment."
-    mental_jack "It’s definitely nicer than my last place."
+    mental_jack "So, looks like this Lloyd guy has returned home for the night..."
+    mental_jack "I’ll have to wait for the right moment to present itself."
     jump branch_a_1_0

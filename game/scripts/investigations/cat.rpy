@@ -1091,11 +1091,14 @@ label cat_c_4:
     lloyd_narrating neutral "The research I conducted into Eisenhardt and Telemachus should be useful in the future, but I haven’t learned anything immediately relevant."
     lloyd_narrating neutral "All that I can do is hope that the rest of the files Cat provides unlock further insight into my powers, and that I can control my visions of the future more precisely."
     lloyd_thinking thinking "But first, I need to have some dinner."
-    lloyd_narrating neutral "I return to my favourite restaurant and order a hearty meal."
+    lloyd_narrating neutral "I return to my favourite restaurant and order some crossing-the-bridge noodles.[wait_1] I have to wait for the dish to be cooked, and it’s hardly the cheapest option on the menu."
+    lloyd_narrating neutral "But it’s Friday evening, and I don’t want to even consider anything else."
+    lloyd_narrating neutral "If I had any regrets in ordering the meal, they disappear once it’s served.[wait_1] I’ve ordered a pre-mixed bowl, and while it isn’t particularly fancy, it is very well made."
+    lloyd_narrating neutral "There’s plenty of ginger added to the dish, and the slippery texture of the noodles is exactly what I’m looking for."
     lloyd_narrating neutral "Eating at a restaurant this many days in a row probably isn’t very good for my body.[wait_1] It definitely isn’t good for my wallet."
     lloyd_narrating neutral "But the food is so delicious, and the ease of ordering it so simple, that it’s easy to justify."
     scene black_bg with slow_dissolve
-    lloyd_narrating neutral "After I’ve finished my meal I make my way back to the library."
+    lloyd_narrating neutral "After I’ve finished the soup I make my way back to the library."
     lloyd_narrating neutral "The park is freezing at night, and it’s difficult to see anything.[wait_1] Although there are several lamps along the main path they barely illuminate anything, especially in comparison to the moonlight."
     lloyd_narrating neutral "I wouldn’t want to be here at night during a new moon."
     scene library_night with slow_dissolve

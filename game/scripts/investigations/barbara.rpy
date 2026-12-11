@@ -684,10 +684,11 @@ label barbara_b_4:
     lloyd_thinking thinking "But first, a meal."
     scene restaurant_night with slow_dissolve
     lloyd_narrating neutral "I make my way to my favourite restaurant and order a meal."
-    lloyd_narrating neutral "It’s a soothing presence after the trials of the day."
+    lloyd_narrating neutral "I don’t take the time to consider ordering any other dishes tonight -[wait_05] it’s Friday evening, and I’ve earned myself a serving of crossing-the-bridge noodles."
+    lloyd_narrating neutral "The warmth of the soup is a welcome relief after the trials of the day, and the earthy taste of the noodles is exactly what I need to restore my stamina."
     lloyd_narrating neutral "I can admit that I’ve gotten slack over the past few days and fallen into the habit of eating here by default rather than cooking something at home."
     lloyd_narrating neutral "In my defence it’s been an exhausting week.[wait_1] Tracking down a serial killer is tiring work."
-    lloyd_narrating neutral "Once I’ve finished my meal I head towards the train station and make my way towards Icarus."
+    lloyd_narrating neutral "Once I’ve finished the soup I head towards the train station and make my way towards Icarus."
     scene bar with slow_dissolve
     lloyd_narrating neutral "Icarus is even busier tonight than it was the previous night."
     lloyd_narrating neutral "I find Barbara working the bar, but she tells me that I’ll have to wait until another one of her employees shows up before she can talk to me."
@@ -1236,17 +1237,17 @@ label barbara_c_4:
     lloyd_narrating neutral "I walk down some stairs and into the train station, below the surface of the city."
     lloyd_narrating neutral "The tracks spread all throughout the city like some sort of mechanical artery system.[wait_1] Although many people shun it in favour of travelling by car, I’ve found that its conveniences far outweigh its flaws."
     lloyd_narrating neutral "After waiting for several minutes a train pulls up to the station, screeching its brakes loudly as it slows down. I step onto the train, ready to go to my destination."
-    if (person_visited("cat", "c", 1)):
+    if (person_visited("barbara", "c", 1)):
         scene bar with slow_dissolve
         lloyd_narrating neutral "Barbara lets me in without issue and I seat myself at the bar."
         lloyd_narrating neutral "The stool that I’m sitting on creaks whenever I shift my weight, and I quickly resolve not to move more than necessary."
         $ swap_sprites("barbara_smiling")
-    elif (person_visited("cat", "c", 0)):
+    elif (person_visited("barbara", "c", 0)):
         scene bar with slow_dissolve
         lloyd_narrating neutral "I’m let in by Barbara as I was the other day."
         lloyd_narrating neutral "I surprise myself with how pleased I am to be back in Icarus.[wait_1] It has a pleasant atmosphere and I feel comfortable."
         lloyd_narrating neutral "(Putting aside the fact that my stool isn’t adjustable, of course.)"
-    elif (person_visited("cat", "a", 0)):
+    elif (person_visited("barbara", "a", 0)):
         scene bar with slow_dissolve
         lloyd_narrating neutral "As Barbara said when I previously visited, she’s present in the bar during the day, and is able to let me in."
         lloyd_narrating neutral "I wonder why I haven’t returned here since Tuesday –[wait_05] the bar has a pleasant atmosphere, and Barbara has an even more pleasant attitude."
@@ -1265,7 +1266,7 @@ label barbara_c_4:
 
 label barbara_c_4_rewind:
     $ swap_sprites("barbara_smiling")
-    if (person_visited("cat", "c", 1)):
+    if (person_visited("barbara", "c", 1)):
         $ current_thought = "barbara_thought_198"
         show screen psychic_powers
         barbara "Hiya Lloyd."
@@ -1278,7 +1279,7 @@ label barbara_c_4_rewind:
         barbara "Right, right –[wait_05] probably something to do with the Sergei case.[wait_1] Did you find out anything from Freddy?"
         lloyd neutral "I did make progress, but through a different source to the music venue.[wait_1] As a result, I was hoping to ask you some questions."
         barbara "Well, I’ve still got a bit of tidying up to do, and you’re better company than the podcast I had on, so go ahead![wait_1] Ask me whatever you want, Lloyd."
-    elif (person_visited("cat", "c", 0)):
+    elif (person_visited("barbara", "c", 0)):
         $ current_thought = "barbara_thought_201"
         show screen psychic_powers
         barbara "Hi, Lloyd –[wait_05] it’s been a little while![wait_1] Should that camera of yours be so close to the bar?"
@@ -1297,7 +1298,7 @@ label barbara_c_4_rewind:
         $ current_thought = "barbara_thought_203"
         lloyd neutral "I’d like to ask you something else, however."
         barbara "Can’t say that I’m surprised.[wait_1] Shoot."
-    elif (person_visited("cat", "a", 0)):
+    elif (person_visited("barbara", "a", 0)):
         $ current_thought = "barbara_thought_204"
         show screen psychic_powers
         barbara "Hi, Lloyd –[wait_05] long time no see![wait_1] What do you think of the music?"
@@ -1339,11 +1340,12 @@ label barbara_c_4_rewind:
         barbara "Come to think of it, it’s a bit weird that you know his name."
         lloyd_thinking thinking "...Is that really what she thinks of me?"
     $ current_thought = "barbara_thought_212"
-    lloyd neutral "What I can tell you about him is that he’s a special needs aide.[wait_1] A teacher, who focuses on helping out kids who need assistance and additional care with their education."
-    lloyd neutral "Before that he was a professor at a university, I believe."
-    $ swap_sprites("barbara_smiling")
-    barbara "Well, he sounds like a pretty nice guy, but I’m fairly confident I’ve never met him.[wait_1] What’s your interest in him?"
-    lloyd_thinking thinking "No knowledge of him.[wait_1] Disappointing, but not unexpected."
+    if (person_visited("graves", "c", 2)):
+        lloyd neutral "What I can tell you about him is that he’s a special needs aide.[wait_1] A teacher, who focuses on helping out kids who need assistance and additional care with their education."
+        lloyd neutral "Before that he was a professor at a university, I believe."
+        $ swap_sprites("barbara_smiling")
+        barbara "Well, he sounds like a pretty nice guy, but I’m fairly confident I’ve never met him.[wait_1] What’s your interest in him?"
+        lloyd_thinking thinking "No knowledge of him.[wait_1] Disappointing, but not unexpected."
     lloyd neutral "I’m trying to find out more information about him for a story.[wait_1] I know a few details about him, but the more that I learn, the more that I have to work with."
     $ current_thought = "barbara_thought_213"
     barbara "A story, huh?[wait_1] Like for a newspaper?[wait_1] Or a book?"

@@ -1103,17 +1103,26 @@ label graves_c_3_rewind:
         graves "How can I help you, Lloyd?"
         lloyd neutral "There’s somebody that I’d like you to investigate for me."
     $ current_thought = "graves_thought_172"
-    lloyd neutral "His name is Sergei Maskelyne."
-    lloyd neutral "I can tell you that he did some work as a stage magician, as well as the address of the venue where he performed some of his act last night.[wait_1] Beyond that he’s a complete unknown to me."
-    lloyd neutral "I need to know who exactly he was.[wait_1] Where he was born, how old he was, what his job history consisted of."
+    if (timeline["day_c_0"][3] == "graves"):
+        lloyd neutral "As the poster you showed me said, his name is Sergei Maskelyne."
+        lloyd neutral "You were able to find his location for me, and it was clear from that what his occupation was, but that’s all that I know."
+    else:
+        lloyd neutral "His name is Sergei Maskelyne.[wait_1] I can tell you that he did some work as a stage magician, as well as the address of the venue where he performed some of his act last night."
+    lloyd neutral "Beyond that he’s a complete unknown to me.[wait_1] I need to know who exactly he was.[wait_1] Where he was born, how old he was, what his job history consisted of."
     lloyd neutral "What his favourite food was, his favourite sports team, whether he was left or right-handed."
     lloyd_thinking thinking "I need to find out why the killer targeted him.[wait_1] There are too many unknowns at present."
     lloyd neutral "In short, I need to know this man down to the last molecule.[wait_1] No detail is too minor to know."
     $ swap_sprites("graves_thinking")
     $ current_thought = "graves_thought_173"
     graves "A top-to-bottom investigation, huh?[wait_1] I’ll find out as much as I can, but can you tell me why?"
-    $ current_thought = "graves_thought_174"
-    lloyd neutral "Well, when I said that his name is Sergei Maskelyne...[wait_05]it would have been more appropriate to say that that was his name."
+    if (timeline["day_c_0"][3] == "graves"):
+        graves "Did you learn something at the show?[wait_1] Did you make it in time?"
+        $ current_thought = "graves_thought_174"
+        lloyd neutral "Unfortunately not.[wait_1] I was too late...[wait_05]too late by far."
+        lloyd neutral "You see, when I said that his name is Sergei Maskelyne...[wait_05]it would have been more appropriate to say that that {i}was{/i} his name."
+    else:
+        $ current_thought = "graves_thought_174"
+        lloyd neutral "Well, when I said that his name is Sergei Maskelyne...[wait_05]it would have been more appropriate to say that that was his name."
     graves "“That was...”[wait_1] I’m guessing that this isn’t going to be a situation where he –[wait_05] you’re not going to tell me that he legally changed his name, are you?"
     graves "You’re saying his name in the past tense because...[wait_05]well..."
     lloyd neutral "Yes.[wait_1] He died."
@@ -1489,10 +1498,14 @@ label graves_d_3_rewind:
         lloyd neutral "I’ve been looking into another man over the past several days.[wait_1] I discovered that his name is Allan Docherty, and that he was going to kill Sergei at this venue."
     lloyd neutral "To make a long story short...[wait_05]Docherty succeeded."
     lloyd neutral "I intended to warn Sergei that he was in danger but the circumstances didn’t work out.[wait_1] I encountered Docherty backstage shortly after the deed was done."
-    if (person_visited("graves", "a", 0) and not person_visited("graves", "c", 0)):
+    if (person_visited("graves", "a", 0)):
         $ swap_sprites("graves_thinking")
         $ current_thought = "graves_thought_225"
         graves "But how could he be there?[wait_1] Docherty was supposed to be dead.[wait_1] I saw his death certificate myself."
+        lloyd neutral "Wait...[wait_05]how did {i}you{/i} know that Docherty was supposed to be dead?"
+        graves "I found out about him when you asked me to, the other day.[wait_1] I dismissed him at first precisely because he was dead."
+        graves "But when I couldn’t find any other leads, I circled back to him –[wait_05] he would have been a perfect match for what you’d given me.[wait_1] As part of that further investigation I looked into his death certificate."
+        graves "So how could he have been at the venue?"
         lloyd neutral "I don’t know how.[wait_1] But it was definitely him."
         graves "Are you absolutely certain?[wait_1] I’m guessing that the backstage wouldn’t have been lit that well...[wait_05]and if he was wearing dark clothes –"
         $ current_thought = "graves_thought_226"

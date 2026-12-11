@@ -263,7 +263,7 @@ label branch_a_1_4_graves_rewind:
     jump branch_a_1_4_bar
 
 label branch_a_1_4_bar:
-    mental_jack "Alright...[wait_05]now let’s have a little fun."
+    mental_jack "Alright...[wait_05]his guard is down.[wait_1] Time to have some fun."
     call screen chapter_breaks("HOURS LATER", "Lloyd went to bed with the expectation that when he woke up he would be in a better state for finding the man in black.\n\nHe isn't.")
 
     scene black_bg with quick_dissolve

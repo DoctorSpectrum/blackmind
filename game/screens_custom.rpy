@@ -2612,9 +2612,9 @@ screen read_pdf(full_file=False):
         side ("c r"):
             area (0, 80, 1915, 1000)
             viewport id "pdf_viewport":
-                draggable True 
-                mousewheel True
-                arrowkeys True
+                draggable not renpy.get_screen("say") 
+                mousewheel not renpy.get_screen("say")
+                arrowkeys not renpy.get_screen("say")
                 yadjustment yadj
                 
                 vbox:
@@ -2851,6 +2851,13 @@ screen read_pdf(full_file=False):
                 top_bar Solid ("#000")
                 thumb Solid ("#F2EE29")
                 bottom_bar Solid("#000")
+        
+        if (renpy.get_screen("say")):
+            frame:
+                background Solid ("#00000066")
+                xsize 1920
+                ysize 1020
+                yoffset 60
 
 style pdf_file_text:
     color "#000"

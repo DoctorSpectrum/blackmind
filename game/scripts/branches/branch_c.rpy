@@ -419,13 +419,14 @@ label branch_c_2_4_cat_venue:
     lloyd_thinking thinking "But why was the killer coming for him?[wait_1] What was it about Sergei –[wait_05] and the man with the white streak –[wait_05] that made the killer determined to silence them?"
     lloyd_thinking thinking "I’ll have to look further into Sergei tomorrow –[wait_05] I know his name, but I don’t have enough information about who he is."
     lloyd_narrating neutral "I won’t learn anything else here.[wait_1] I return to the train station and head home."
+    scene black_bg with slow_dissolve
+    lloyd_narrating neutral "By that time a short article has been written and published online, confirming Sergei’s death."
     if (c_2_4_visited == "cat"):
         $ update_timeline_node("cat", "c", 0, 3)
     elif (c_2_4_visited == "eddie"):
         $ update_timeline_node("eddie", "c", 0, 3)
     elif (c_2_4_visited == "graves"):
         $ update_timeline_node("graves", "c", 0, 3)
-    scene black_bg with slow_dissolve
 
 label branch_c_3_0:
     hide screen calendar
@@ -619,6 +620,9 @@ label lloyd_pdf_interjection_3:
     lloyd_narrating neutral "Nothing’s forcing me to see her, but the existing notes have given me insight and motivation into the killer."
     lloyd_thinking thinking "It’s no choice at all.[wait_1] I have to discover what’s in those notes."
     lloyd_thinking thinking "They could contain other important information."
+    lloyd_narrating neutral "From Sergei’s story about how he acquired his abilities, it sounds as if he had a form of precognition, too, and it was able to nudge him to what he needed."
+    lloyd_narrating neutral "Could I control my own precognition in the same way?[wait_1] Could the full version of the notes contain instructions on how to control my abilities?"
+    lloyd_thinking thinking "I have to acquire the notes.[wait_1] If I can control my precognition, I can find the killer of Sergei and the man with the white streak."
     lloyd_narrating neutral "My main priority for tomorrow, then, will be visiting Cat in the evening and retrieving Sergei’s remaining notes from her."
     lloyd_narrating neutral "Or...[wait_05]should I?[wait_1] Waiting around all day would be a waste of my time."
     lloyd_narrating neutral "Every day that passes is a ticking clock until the killer murders once again."

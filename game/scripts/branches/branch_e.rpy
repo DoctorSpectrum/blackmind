@@ -174,7 +174,8 @@ label branch_e_4_4_killian:
     jack_possessing angry "Fuck, you really are everything that Mum said you were.[wait_1] There’s a reason why I switched to her surname, y’know –[wait_05] puts a bit more distance between us."
     $ swap_sprites("killian_despairing")
     killian "But I –[wait_05] Jack, don’t you see?[wait_1] This is our opportunity to –[wait_05] we’ve never had a chance to try and be a family."
-    killian "I haven’t seen you since you were a baby.[wait_1] This –[wait_05] this might not be your original body, but you –[wait_05] surely you’ll give me a chance?[wait_1] Won’t you?"
+    killian "Your mother left me when I told her about my powers, and I –[wait_05] I haven’t seen you since you were a baby."
+    killian "This –[wait_05] this might not be your original body, but you –[wait_05] surely you’ll give me a chance to have a relationship with you?[wait_1] Won’t you?"
     jack_possessing angry "You fucking kidding?[wait_1] Why the fuck did you think I rocked up here?"
     killian "I –[wait_05] I don’t know."
     jack_possessing angry "It’s because I want you dead, you fucking deadbeat."

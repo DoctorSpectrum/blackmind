@@ -3,23 +3,14 @@ BLACKMIND TODO
         - Delivery Date: 31/12/2027
         - Deliverables:
             - Big tasks:
-                // Friday                
-                - Story changes:
-                    - I think I should have Killian tell Lloyd that "my wife left me because she felt she couldn't trust me once I revealed my psychic abilities to her" at some point (during the selfishness lecture, prolly), so we can see that Jack's going off bad info.
-	                    - Killian can say to Jack, "You don't understand - your mother left me when I told her about my powers...she didn't trust me -" but Jack just shrugs it off and assumes he's lying.
-                    - C-2-4, we don't actually get explicit confirmation that Sergei's dead. Updoot it to have Lloyd say that eventually the police confirm there's been a death and Lloyd knows who it is.
-                    - Eddie C-3 and Graves C-3 should have them asking what happened with Sergei if we visited them the previous evening
-                    - C-3-4 should have Lloyd thinking about how in Sergei's recounting of events it sounds like he could control his psychic abilities to an extent, so therefore he's hoping there'll be information about how to do so in the rest of the doccos.
-                    - Barbara C-4 has Lloyd knowing who Eisenhardt is. Rewrite it so that if we've visited Graves the dialogue is the same, otherwise he quickly moves on.
-                    - Rewrite Barbara B-4 and Cat C-4 so that Lloyd says he's rewarding himself with his favourite food (something new) since he's going to make good progress
-                    - Graves D-3 can have him potentially talking about seeing Docherty's death certificate - if we haven't read his thoughts this comes out of nowhere. Let's updoot it so he says something about "ah yes the only lead I found was this Docherty guy who was dead, but I think I should look into it more."
-                    - Reword the mental_jack bit so it's more ambiguous as to who it is - instead of "wow this is a nice apartment" it should be along the lines of "This Lloyd person has entered his apartment...I'll wait for the right moment to present itself." Him fading away should be, "No...I never got the chance..."
-
                 // Monday - Friday
                 - Finish placeholder CGs
                     - Add in CGs to gallery and add in functionality for unlocking them
 
                 // Saturday (?)
+                - C-2, visit Eddie, Cat, Graves. In the evening, visit Cat and fail to get to the venue on time. Get to C-3. Then jump back to C-2 and visit Barbara instead.
+                    We've no longer visited Cat during the day, but the evening node has us visiting her. Same for A-1 - we can jump back and make it so the A-1-4 node is invalid.
+                    - I'll need to set it so that when we replace the person, if it's one of those days and we visited that person in the evening, we change to one of the others. There'll always be at least one valid option.
                 - Add in placeholder music
                     - Add in functionality so you can choose what song is currently playing, then load in stuff from 428/Ghost Trick/AI: The Somnium Files/Gunpoint, and ask people to let me know which ones they think work
 
@@ -27,6 +18,7 @@ BLACKMIND TODO
             - Smol tasks:
                 - Clear the thoughts_read array when we jump back to location selection
                 - Flag to stop psychic effects occurring when we use them (for use during CGs)
+                    - prolly better if I just do an if statement that checks whether any of them are showing
                 - Stop fast-forwarding when we go to the location selection
                 - Block fast-forwarding on the location selection screen
                 - Try making a selected radio option black instead of dark yellow
