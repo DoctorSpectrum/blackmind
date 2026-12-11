@@ -623,76 +623,65 @@ screen psychic_read():
     default character = "jack" if branch == None or (branch == "e" and day == 4) else "lloyd"
 
     if character == "lloyd":
-        timer 1.2:
+        timer 0.7:
             action Hide("psychic_read")
 
-        image "images/menu/shutter.png":            
-            xoffset 600
+        image "images/menu/shutter_1.png":
+            xoffset 1480
+            yoffset -246
+            at transform:
+                linear 0.5:
+                    xoffset -465
+                    yoffset 246
+                linear 0.2:
+                    alpha 0.0
+
+        image "images/menu/shutter_2.png":
+            xoffset 1480
+            yoffset -2
+            at transform:
+                linear 0.5:
+                    xoffset -545
+                linear 0.2:
+                    alpha 0.0
+
+        image "images/menu/shutter_3.png":
+            xoffset 1200
+            yoffset 700
+            at transform:
+                linear 0.5:
+                    xoffset -382
+                    yoffset -467
+                linear 0.2:
+                    alpha 0.0
+
+        image "images/menu/shutter_4.png":
+            xoffset -800
+            yoffset 700
+            at transform:
+                linear 0.5:
+                    xoffset 800
+                    yoffset -560
+                linear 0.2:
+                    alpha 0.0
+
+        image "images/menu/shutter_5.png":
+            xoffset -400
             yoffset -200
             at transform:
-                linear 1.0:
-                    xoffset -465
-                    yoffset -150
+                linear 0.5:
+                    xoffset 400
+                    yoffset 200
                 linear 0.2:
                     alpha 0.0
 
-        image "images/menu/shutter.png":
-            xoffset 950
-            yoffset -270
+        image "images/menu/shutter_6.png":
+            xoffset 550
+            yoffset -100
             at transform:
-                rotate 60
-
-                linear 1.0:
-                    xoffset -485
-                    yoffset -540
-                linear 0.2:
-                    alpha 0.0
-
-        image "images/menu/shutter.png":
-            xoffset 830
-            yoffset 290
-            at transform:
-                rotate 120
-
-                linear 1.0:
-                    xoffset -465
-                    yoffset -550
-                linear 0.2:
-                    alpha 0.0
-
-        image "images/menu/shutter.png":
-            xoffset 250
-            yoffset 480
-            at transform:
-                rotate 180
-
-                linear 1.0:
-                    xoffset 465
-                    yoffset -550
-                linear 0.2:
-                    alpha 0.0
-
-        image "images/menu/shutter.png":
-            xoffset -175
-            yoffset 200
-            at transform:
-                rotate -120
-
-                linear 1.0:
-                    xoffset 465
-                    yoffset -150
-                linear 0.2:
-                    alpha 0.0
-
-        image "images/menu/shutter.png":
-            xoffset -175
-            yoffset -300
-            at transform:
-                rotate -60
-
-                linear 1.0:
-                    xoffset 170
-                    yoffset 85
+                linear 0.5:
+                    xoffset 200
+                    yoffset 100
                 linear 0.2:
                     alpha 0.0
         
