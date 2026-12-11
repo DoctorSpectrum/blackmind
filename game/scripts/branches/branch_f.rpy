@@ -268,11 +268,26 @@ label branch_f_4_4_read_future:
 label branch_f_defeat_killian:
     show screen psychic_powers
     lloyd_ws_thinking worried "He’s been taken off guard –[wait_05] this might be the most vulnerable he’ll get!"
-    # TODO: Set up abstract art and colours and stuff here?
+    show yellow_bg with quick_dissolve
+    show ring at mind_wipe_ring(0.0)
+    show ring as ring2 at mind_wipe_ring(0.2)
+    show ring as ring3 at mind_wipe_ring(0.4)
+    show ring as ring4 at mind_wipe_ring(0.6)
+    show ring as ring5 at mind_wipe_ring(0.8)
+    show ring as ring6 at mind_wipe_ring(1.0)
+    show ring as ring7 at mind_wipe_ring(1.2)
     lloyd_ws_narrating neutral "My mind reaches out and touches his."
     lloyd_ws_narrating neutral "Psychic energies grapple with one another.[wait_1] Mine are victorious."
     lloyd_ws_narrating neutral "I push more power into them than I have before, needing them to be more effective than ever."
     lloyd_ws_narrating neutral "It feels like hours have passed by the time I’m done.[wait_1] I’m unsure whether I’m successful or not."
+    hide ring
+    hide ring2
+    hide ring3
+    hide ring4
+    hide ring5
+    hide ring6
+    hide ring7
+    hide yellow_bg with quick_dissolve
     $ swap_sprites("killian_despairing")
     $ current_thought = "killian_thought_04"
     killian "..."

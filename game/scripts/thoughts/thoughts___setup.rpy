@@ -79,6 +79,7 @@ label mind_wipe_kill_killian:
     show screen psychic_skull
     $ renpy.pause(2.5, hard=True)
     $ rewound_mind = False
+    hide screen psychic_skull
     
     $ show_history()
     jump branch_e_4_killian_dead

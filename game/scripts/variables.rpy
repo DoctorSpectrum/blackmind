@@ -145,6 +145,28 @@ label variables:
         pause (0.2 if pause_time == 3.0 else 0.0)
         repeat
 
+    transform mind_wipe_ring (pause_time):
+        zoom 0.1
+        alpha 0.0
+        xalign 0.5
+        yalign 0.5
+        xanchor 0.5
+        yanchor 0.5
+        pause pause_time
+
+        block:
+            alpha 1.0
+            parallel:
+                linear 3.0:
+                    zoom 2.0
+                    xoffset 100
+            parallel:
+                pause 2.0
+                linear 1.0:
+                    alpha 0.0
+
+        repeat
+
     transform menu_button (delay):
         alpha 0.0
         yoffset -50
@@ -360,6 +382,16 @@ label variables:
     transform restaurant:
         zoom 1.25
         yoffset -130
+
+    transform dramatic_zoom (sprite=False):
+        xanchor 0.5
+        yanchor 0.0
+        xalign 0.5
+        yalign 0.0
+        zoom (0.33 if sprite else 1.0)
+
+        linear 1.0:
+            zoom (0.5 if sprite else 1.5)
 
     define quick_dissolve = Dissolve(0.5)
     define slow_dissolve = Dissolve(2.0)
@@ -1006,6 +1038,7 @@ label variables:
     #Misc. variables
     image black_bg = Solid("#000")
     image white_bg = Solid("#FFF")
+    image yellow_bg = Solid("#F2EE29")
     default red_flash = Fade(0.25, 0.25, 0.25, color='#cc0000')
     default white_flash = Fade(0.05, 0.25, 0.25, color='#FFF')
     default booleans = ["call_future_sight"]

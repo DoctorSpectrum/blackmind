@@ -1778,7 +1778,7 @@ label barbara_e_4_rewind:
     bartender "Sure, give me half a minute."
     jack_possessing_thinking smug "I’ll drink this one after she’s done pouring, then wipe her memory of it.[wait_1] Rinse and repeat, baby."
     $ current_thought = "barbara_thought_299"
-    # TODO: block mind-wiping; Jack thinks that he wants to finish the drink first
+    $ rewind_point = "barbara_e_4_block_rewind"
     bartender "Here you go.[wait_1] Tell me what you think of it."
     $ current_thought = "barbara_thought_300"
     jack_possessing angry "I’ll tell you right now –[wait_05] I saw how much whiskey you put into it.[wait_1] Would it have killed you to put in a bit more than that?"
@@ -1833,3 +1833,8 @@ label barbara_e_4_rewind:
     $ visit_person("barbara", "e", 0)
     $ update_timeline_booleans("e", 4, len(days["e"][0]), ["barbara_sympathetic"])
     jump move_location
+
+label barbara_e_4_block_rewind:
+    jack_possessing_thinking "Better not do that yet...[wait_05]I haven't finished the drink yet."
+    show screen psychic_powers
+    return

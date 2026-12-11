@@ -1860,8 +1860,10 @@ label graves_e_4_rewind:
     $ current_thought = "graves_thought_286"
     graves "Yeah, Jack Usbourne...[wait_05]his case wasn’t anything particularly unusual, but what was an issue is that he didn’t end up paying his invoices."
     graves "I wonder...[wait_05]maybe we should try and track him down..."
-    # TODO: Ideally we do a zoom in on his face (+ the background) here 
-    $ swap_sprites("graves_smiling")
+    hide graves_thinking
+    hide detective_office
+    show detective_office at dramatic_zoom
+    show graves_smiling at dramatic_zoom(True)
     graves "...wherever he might be."
     jack_possessing_thinking worried "...Fuck this shit."
     $ current_thought = "graves_thought_287"
