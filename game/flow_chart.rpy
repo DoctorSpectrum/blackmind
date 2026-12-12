@@ -164,8 +164,11 @@ screen flow_chart():
                     null
                     null
                     null
-                    frame:
-                        style "timeline_line_vertical"
+                    if (node_active("a_1_0")):
+                        frame:
+                            style "timeline_line_vertical"
+                    else:
+                        null
                     null
                     null
                     null
@@ -182,9 +185,12 @@ screen flow_chart():
                     null
                     null
                     null
-                    imagebutton:
-                        auto "gui/icons/timeline_node_morning_%s.png"
-                        action SetScreenVariable("loaded_node", "a_1_0")
+                    if (node_active("a_1_0")):
+                        imagebutton:
+                            auto "gui/icons/timeline_node_morning_%s.png"
+                            action SetScreenVariable("loaded_node", "a_1_0")
+                    else:
+                        null
                     null
                     null
                     null
@@ -1740,13 +1746,14 @@ screen flow_chart():
                     xalign 0.0
                     ypos 0
 
-                frame:
-                    style "day_linebreak"
-                    ypos 455
+                if (node_active("a_1_0")):
+                    frame:
+                        style "day_linebreak"
+                        ypos 455
 
-                text _("DAY 1"):
-                    style "day_title"
-                    ypos 495
+                    text _("DAY 1"):
+                        style "day_title"
+                        ypos 495
 
                 if (node_active("a_2_0") or node_active("c_2_0")):
                     frame:

@@ -1227,7 +1227,7 @@ screen locked_message(message):
             yalign 0.5
             size 25
 
-screen upgrades_screen():
+screen upgrades_screen(day):
     default selected = None
 
     frame:
@@ -1318,6 +1318,17 @@ screen upgrades_screen():
                     AddToSet(booleans, "upgrade_" + selected + "_" + branch + "_" + str(day)),
                     Return()
                 ]
+        elif (max_mind_reads() == 4 and max_rewinds() == 2 and general_future_available()):
+            text _("Error: all abilities being seen as already upgraded; something went wrong. Click continue to resume playing."):
+                size 12
+                yalign 0.825
+                xalign 0.5
+                text_align 0.5
+            textbutton _("Continue"):
+                style "yellow_button_on_yellow"
+                xalign 0.5
+                yalign 1.0
+                action Return()
 
     key ["K_ESCAPE", "mouseup_3", "pad_start_press", "pad_back_press"]:
         action NullAction()

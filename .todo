@@ -3,9 +3,6 @@ BLACKMIND TODO
         - Delivery Date: 31/12/2027
         - Deliverables:
             // Sunday
-            - Since we can't save an upgrade to be upgrade_4, we get two _3 upgrades if we do all of branch a. Doing branch b then doesn't wipe the one at the start of the fourth day before the upgrade, meaning we can't 
-                upgrade since we have all upgrades. Updoot it so that we can pass the day into the upgrade screen and it uses that for what we save the boolean as. 
-                - Same for D-4/E-4, but interestingly not for C-4 (or D-4 I guess). Might be something in when I call the wipe for them.
             - CGs:
                 - Fix up CG functionality so we calculate the number we've unlocked correctly
                 - CG #6 was removed; either draw it and add it back in or remove it from the grid
@@ -65,6 +62,8 @@ BLACKMIND TODO
                 - Flow chart:
                     - Updoot the nodes in the flow chart so that they're more descriptive, and show whether we got all the booleans (marked by a tick)
                     - Fix up the zooming/scrolling so that if we zoom out, scroll down, then zoom in we zoom in to the centre
+                - Upgrading abilities: jumping around the timeline a bit causes issues with wiping our upgrades; I think I'll need to switch it to also use the timeline variable
+                    and we work out our count based on that
                 - Psychic powers:
                     - Buttons need cleaning up:
                         - Read mind has some spots that look to be changing colour too dramatically

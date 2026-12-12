@@ -336,7 +336,7 @@ label branch_a_2_0:
     $ branch = "a"
     $ day = 2
     $ clear_upgrades(2)
-    call screen upgrades_screen with quick_dissolve
+    call screen upgrades_screen(2) with quick_dissolve
     call screen chapter_breaks("WEDNESDAY", "It’s now been more than twenty-four hours since Lloyd vowed to find and stop the man in black.\n\nHe has not made any progress in discovering who the man’s identity or what his aims are.")
     scene apartment_day with slow_dissolve
     lloyd_narrating neutral "I wake up in bed wondering whether my memory of last night was a bad dream."
@@ -440,7 +440,7 @@ label branch_a_3_0:
     $ branch = "a"
     $ day = 3
     $ clear_upgrades(3)
-    call screen upgrades_screen with quick_dissolve
+    call screen upgrades_screen(3) with quick_dissolve
     call screen chapter_breaks("THURSDAY", "After two days of investigating Lloyd hasn’t discovered anything about the man in black. He has no idea of his motivation or who he’s targeted.\n\nToday is the day that changes.")
     scene apartment_day with slow_dissolve
     lloyd_thinking thinking "Investigating the man in black didn’t turn up any information.[wait_1] I have to change things around and look at things from a different angle."
@@ -641,8 +641,8 @@ label branch_a_3_4_graves_rewind:
 label branch_a_4_0:
     hide screen calendar
     $ clear_upgrades(4)
-    call screen upgrades_screen with quick_dissolve
     $ branch = "a"
+    call screen upgrades_screen(4) with quick_dissolve
     $ day = 4
     call screen chapter_breaks("FRIDAY", "Lloyd has found out who the man with the white streak, Jack Usbourne, is, but knows little more than that. He’s going to research Jack further today.\n\nHe has no backup plan for if this plan fails.")
     scene apartment_day with slow_dissolve

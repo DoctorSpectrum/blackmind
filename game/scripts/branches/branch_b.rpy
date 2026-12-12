@@ -171,7 +171,7 @@ label branch_b_4_0:
     hide screen calendar
     $ branch = "b"
     $ clear_upgrades(4)
-    call screen upgrades_screen with quick_dissolve
+    call screen upgrades_screen(4) with quick_dissolve
     $ day = 4
     call screen chapter_breaks("FRIDAY", "Lloyd is trying to find others with psychic abilities. He knows that the man in black is killing them and is determined to warn them.\n\nHe hasn’t considered the obvious yet.")
     scene apartment_day with slow_dissolve

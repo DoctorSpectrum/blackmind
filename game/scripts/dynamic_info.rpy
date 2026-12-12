@@ -635,6 +635,8 @@ init python:
             return check_boolean("prologue_game_over_1")
         elif (node == "prologue_game_over_2"):
             return check_boolean("prologue_game_over_2")
+        elif (node == "a_1_0"):
+            return check_boolean("flow_chart_unlocked")
         elif (node == "a_1_1"):
             return len(timeline["day_a_0"]) > 0
         elif (node == "a_1_2"):
