@@ -2,13 +2,16 @@ BLACKMIND TODO
     - Alpha Phase
         - Delivery Date: 31/12/2027
         - Deliverables:
-            - Big tasks:
-                // Saturday (?)
-                - Add in CGs to gallery and add in functionality for unlocking them
-                - Add in placeholder music
-                    - Add in functionality so you can choose what song is currently playing, then load in stuff from 428/Ghost Trick/AI: The Somnium Files/Gunpoint, and ask people to let me know which ones they think work
-
-            // Sunday (?)
+            // Sunday
+            - Since we can't save an upgrade to be upgrade_4, we get two _3 upgrades if we do all of branch a. Doing branch b then doesn't wipe the one at the start of the fourth day before the upgrade, meaning we can't 
+                upgrade since we have all upgrades. Updoot it so that we can pass the day into the upgrade screen and it uses that for what we save the boolean as. 
+                - Same for D-4/E-4, but interestingly not for C-4 (or D-4 I guess). Might be something in when I call the wipe for them.
+            - CGs:
+                - Fix up CG functionality so we calculate the number we've unlocked correctly
+                - CG #6 was removed; either draw it and add it back in or remove it from the grid
+                - CG bar now doesn't have an edge since I updooted the base image for something else I guess; make a custom bar for the CG unlocked percentage
+            - Add in placeholder music
+                - Add in functionality so you can choose what song is currently playing, then load in stuff from 428/Ghost Trick/AI: The Somnium Files/Gunpoint, and ask people to let me know which ones they think work
             - Smol tasks:
                 - Clear the thoughts_read array when we jump back to location selection
                 - Flag to stop psychic effects occurring when we use them (for use during CGs)
@@ -24,6 +27,8 @@ BLACKMIND TODO
                 - Add in a modal explaining how to use the flow chart the first time we open it
                 - Modal prompt a save before we jump to the fourth scene of each day
                 - Add in the corner lines to the flow chart (like an upside-down L-shape)
+                - If we get a game over on D-4-4 by reading Eddie's mind it doesn't updoot the flow chart
+                - Load screen looks like it always says Prologue when we select a save?
                 - Take note of a decent site for free, attribution-free icons: https://uxwing.com (add to credits?)
 
             - Delivery FYIs:

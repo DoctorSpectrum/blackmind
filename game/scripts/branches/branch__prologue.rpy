@@ -716,6 +716,7 @@ label prologue_15:
     lloyd_narrating thinking "After a few minutes, I’m losing hope of finding whatever caused the loud bang."
     lloyd_narrating thinking "But then...[wait_1]I find him."
     scene cg2_0 with slow_dissolve
+    $ unlock_cg(1, 0)
     lloyd scared "What –[wait_05] what happened here?!"
     lloyd_narrating scared "It’s the most violent and bloody scene I’ve ever encountered in my life."
     lloyd_narrating scared "A white man is lying on the street, along with what looks like most of the blood in his body." 
@@ -823,6 +824,7 @@ label prologue_help_jack:
     lloyd neutral "I’m not, but..."
     lloyd_narrating neutral "The words die in my throat as I look down at the man."
     scene cg2_1 with slow_dissolve
+    $ unlock_cg(1, 1)
     lloyd_narrating neutral "The lack of the tiny bubbling noise betrays the fact that he’s stopped breathing."
     lloyd_narrating neutral "His body is completely still, and it will never move again."
     lloyd neutral "S-sorry, I –[wait_05] I think that this man is –[wait_05] I think that he’s just –[wait_05] he looks dead."
@@ -880,6 +882,7 @@ label prologue_help_jack:
     lloyd_narrating neutral "I pretend that there’s a lump at the back of my head, and that each time I breathe out, it grows a little smaller."
     lloyd_narrating neutral "The pain suddenly disappears – but in its place is a new sensation."
     scene cg3_0 with slow_dissolve
+    $ unlock_cg(2, 0)
     lloyd_narrating neutral "Although I’ve opened my eyes, I can’t see the walls of my apartment."
     lloyd_narrating neutral "Instead, I’m somewhere dark, facing someone with a gun."
     lloyd_narrating neutral "I don’t know what’s happening, or how I’ve gotten here, but I know that it’s not a dream."

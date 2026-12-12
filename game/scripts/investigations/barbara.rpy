@@ -520,7 +520,7 @@ label barbara_a_4_rewind:
         lloyd_narrating neutral "Barbara is looking to be in a good mood.[wait_1] A slight odour of perfume is wafting around her, and I wonder why she’s wearing some during what should be an ordinary work day."
         lloyd_narrating neutral "Am I interrupting some plans of hers?"
         $ current_thought = "barbara_thought_76"
-        lloyd_narrating neutral "Hi, Barbara.[wait_1] Thanks once again for letting me in."
+        lloyd neutral "Hi, Barbara.[wait_1] Thanks once again for letting me in."
         barbara "No worries, Lloyd –[wait_05] I’m always happy to see you."
         barbara "What can I help you with today?[wait_1] You’re not looking for a drink, are you?"
         $ current_thought = "barbara_thought_77"

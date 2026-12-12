@@ -60,6 +60,108 @@ label variables:
                 "file": "cg1_2.png",
                 "locked": True
             }]
+        },
+        {
+            "images": [{
+                "file": "cg2_0.png",
+                "locked": True
+            }, {
+                "file": "cg2_1.png",
+                "locked": True
+            }]
+        },
+        {
+            "images": [{
+                "file": "cg3_0.png",
+                "locked": True
+            }, {
+                "file": "cg3_1.png",
+                "locked": True
+            }]
+        },
+        {
+            "images": [{
+                "file": "cg4_0.png",
+                "locked": True
+            }]
+        },
+        {
+            "images": [{
+                "file": "cg5_0.png",
+                "locked": True
+            }]
+        },
+        {
+            "images": [{
+                "file": "cg6_0.png",
+                "locked": True
+            }]
+        },
+        {
+            "images": [{
+                "file": "cg7_0.png",
+                "locked": True
+            }]
+        },
+        {
+            "images": [{
+                "file": "cg8_0.png",
+                "locked": True
+            }, {
+                "file": "cg8_1.png",
+                "locked": True
+            }]
+        },
+        {
+            "images": [{
+                "file": "cg9_0.png",
+                "locked": True
+            }]
+        },
+        {
+            "images": [{
+                "file": "cg10_0.png",
+                "locked": True
+            }, {
+                "file": "cg10_1.png",
+                "locked": True
+            }]
+        },
+        {
+            "images": [{
+                "file": "cg11_0.png",
+                "locked": True
+            }]
+        },
+        {
+            "images": [{
+                "file": "cg12_0.png",
+                "locked": True
+            }]
+        },
+        {
+            "images": [{
+                "file": "cg13_0.png",
+                "locked": True
+            }]
+        },
+        {
+            "images": [{
+                "file": "cg14_0.png",
+                "locked": True
+            }]
+        },
+        {
+            "images": [{
+                "file": "cg15_0.png",
+                "locked": True
+            }]
+        },
+        {
+            "images": [{
+                "file": "cg16_0.png",
+                "locked": True
+            }]
         }
     ]
     default persistent.music_tracks = [

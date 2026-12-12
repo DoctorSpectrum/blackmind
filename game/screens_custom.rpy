@@ -1911,14 +1911,9 @@ screen ending_screen(title, description, hint=None):
         spacing 10
         at trans_fade(1.25, 1.5), fade_side_to_side(100, 0.75)
 
-        if (check_boolean("flow_chart_unlocked")):
-            textbutton _("FLOW CHART"):
-                style "yellow_button_on_yellow"
-                action ShowMenu("flow_chart")
-        else:
-            textbutton _("LOAD"):
-                style "yellow_button_on_yellow"
-                action ShowMenu("saves_list", menu_action=Return())
+        textbutton _("FLOW CHART"):
+            style "yellow_button_on_yellow"
+            action ShowMenu("flow_chart")
         textbutton _("MAIN MENU"):
             style "yellow_button_on_yellow"
             action MainMenu(confirm=False)
@@ -3018,68 +3013,66 @@ screen gallery():
     else:
         use game_menu("GALLERY", 80, ShowMenu("main_menu", initialised=True, extras=True)):
             if(show_content):
-                grid 1 4:
+                grid 4 4:
                     xalign 0.5
-                    yalign 0.5
+                    yalign 0.475
                     spacing 10
                     at trans_fade(0.0, 0.5)
 
-                    for i in range(4):
-                        if (i < 1):
-                            frame:
-                                background Solid("#3B3B3B")
-                                xsize 320
-                                ysize 179
+                    for i in range(16):
+                        frame:
+                            background Solid("#3B3B3B")
+                            xsize 295
+                            ysize 166
 
-                                button:
-                                    background Frame("images/cgs/" + cg_index_unlocked(i)[0]["file"] if len(cg_index_unlocked(i)) > 0 else "images/cgs/locked.png")
-                                    action ([
-                                            SetScreenVariable("viewing_cg", i),
-                                            SetScreenVariable("viewing_index", 0)
-                                        ] if len(cg_index_unlocked(i)) > 0 else NullAction())
-                                    #focus_mask True
-                                    hovered SetScreenVariable("hover_item", i)
-                                    unhovered SetScreenVariable("hover_item", None)
-                                    at transform:
-                                        on hover:
-                                            matrixcolor TintMatrix("#00000066")
-                                        on idle:
-                                            matrixcolor None
+                            button:
+                                background Frame("images/cgs/" + cg_index_unlocked(i)[0]["file"] if len(cg_index_unlocked(i)) > 0 else "images/cgs/locked.png")
+                                action ([
+                                        SetScreenVariable("viewing_cg", i),
+                                        SetScreenVariable("viewing_index", 0)
+                                    ] if len(cg_index_unlocked(i)) > 0 else NullAction())
+                                #focus_mask True
+                                hovered SetScreenVariable("hover_item", i)
+                                unhovered SetScreenVariable("hover_item", None)
+                                at transform:
+                                    on hover:
+                                        matrixcolor TintMatrix("#00000066")
+                                    on idle:
+                                        matrixcolor None
 
-                                if (len(cg_index_unlocked(i)) > 0):
-                                    frame:
-                                        background Solid("#000")
-                                        xalign 1.0
-                                        yalign 1.0
+                            if (len(cg_index_unlocked(i)) > 0):
+                                frame:
+                                    background Solid("#000")
+                                    xalign 1.0
+                                    yalign 1.0
 
-                                        text _((str(len(cg_index_unlocked(i)))) + "/" + str(len(persistent.cgs[i]["images"]))):
-                                            color "#F2EE29"
-                                            font "gui/Roboto-Medium.ttf"
-                                            size 18
-                        else:
-                            null
+                                    text _((str(len(cg_index_unlocked(i)))) + "/" + str(len(persistent.cgs[i]["images"]))):
+                                        color "#F2EE29"
+                                        font "gui/Roboto-Medium.ttf"
+                                        size 18
+                       
 
                 vbox:
                     xalign 0.5
-                    yalign 0.9
+                    yalign 0.925
                     spacing 10
                     xsize 400
                     at trans_fade(0.0, 0.5)
 
-                    bar value StaticValue(total_cgs_unlocked(), 3):
+                    bar value StaticValue(total_cgs_unlocked(), 22):
                         xsize 300
                         xalign 0.5
                         yalign 0.5
 
-                    text _(str(total_cgs_unlocked()) + "/3 (" + (str(round(total_cgs_unlocked() / 3 * 100, 2))) + "%) Unlocked"):
+                    text _(str(total_cgs_unlocked()) + "/22 (" + (str(round(total_cgs_unlocked() / 22 * 100, 2))) + "%) Unlocked"):
                         color "#000"
                         xalign 0.5
                         text_align 0.5
 
                 if (hover_item is not None):
-                    text _("Locked" if len(cg_index_unlocked(hover_item)) < 1 else "View larger"):
+                    text _("" if len(cg_index_unlocked(hover_item)) < 1 else "View larger"):
                         xalign 0.5
-                        yalign 0.95
+                        yalign 0.975
                         size 40
                         color "#000"
                         font "gui/chubhand.ttf"
