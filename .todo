@@ -4,9 +4,6 @@ BLACKMIND TODO
         - Deliverables:
             - Big tasks:
                 // Saturday (?)
-                - C-2, visit Eddie, Cat, Graves. In the evening, visit Cat and fail to get to the venue on time. Get to C-3. Then jump back to C-2 and visit Barbara instead.
-                    We've no longer visited Cat during the day, but the evening node has us visiting her. Same for A-1 - we can jump back and make it so the A-1-4 node is invalid.
-                    - I'll need to set it so that when we replace the person, if it's one of those days and we visited that person in the evening, we change to one of the others. There'll always be at least one valid option.
                 - Add in CGs to gallery and add in functionality for unlocking them
                 - Add in placeholder music
                     - Add in functionality so you can choose what song is currently playing, then load in stuff from 428/Ghost Trick/AI: The Somnium Files/Gunpoint, and ask people to let me know which ones they think work

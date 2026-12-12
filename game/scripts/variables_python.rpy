@@ -310,6 +310,18 @@ init python:
             person_index = timeline[key].index(person)
             timeline[key][person_index] = timeline[key][index]
             timeline["booleans"][branch + "_" + str(day + 1) + "_" + str(person_index + 1)] = timeline["booleans"][branch + "_" + str(day + 1) + "_" + str(index + 1)].copy()
+        
+        if (day == 0 and branch in ["a", "c"] and len(timeline[key]) > 3 and timeline[key][3] not in days[branch][day]):
+            if (branch == "a"):
+                if ("barbara" in days[branch][day]):
+                    timeline[key][3] = "barbara"
+                else:
+                    timeline[key][3] = "graves"
+            elif (branch == "c"):
+                if ("cat" in days[branch][day]):
+                    timeline[key][3] = "cat"
+                else:
+                    timeline[key][3] = "graves"
 
         if (len(timeline[key]) > index):
             timeline[key][index] = person
@@ -363,14 +375,10 @@ init python:
             refresh_past_nodes([], ["prologue_1"])
             clear_future_nodes(generate_day_names(["a", "b", "c", "d", "e"]), generate_boolean_names(["a_1", "a_2", "a_3", "a_4", "c_2", "c_3", "c_4_4", "d_2_4", "d_3", "d_4", "e_4"]))
             renpy.jump_out_of_context("prologue_leave_jack")
-
-            # boolean is prologue_game_over_1
         elif (node == "prologue_game_over_2"):
             refresh_past_nodes([], ["prologue_1"])
             clear_future_nodes(generate_day_names(["a", "b", "c", "d", "e"]), generate_boolean_names(["a_1", "a_2", "a_3", "a_4", "c_2", "c_3", "c_4_4", "d_2_4", "d_3", "d_4", "e_4"]))
             renpy.jump_out_of_context("prologue_quit_early")
-            # boolean is prologue_game_over_2
-
 
         branch = node[0]
         day = int(node[2])
@@ -705,7 +713,7 @@ init python:
             clear_future_nodes([], [])
             destination_label = "branch_g_4_4"
         else:
-            renpy.log("error")
+            renpy.log("error: no data found for " + node)
 
         renpy.jump_out_of_context(destination_label)
 
