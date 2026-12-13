@@ -4,10 +4,6 @@ BLACKMIND TODO
         - Deliverables:
             // Sunday
             - Smol tasks:
-                - Clear the thoughts_read array when we jump back to location selection
-                - Flag to stop psychic effects occurring when we use them (for use during CGs)
-                    - prolly better if I just do an if statement that checks whether any of them are showing
-                - Stop fast-forwarding when we go to the location selection
                 - Block fast-forwarding on the location selection screen
                 - Try making a selected radio option black instead of dark yellow
                 - Set vbar default to be yellow on black

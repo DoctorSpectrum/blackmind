@@ -554,7 +554,7 @@ label prologue_13:
     jack angry "(Whaddo I care about what she thinks anyway...[wait_1]she’s not even that good a bartender!)"
     jack angry "(Anyway, there’s better places to go to around here...I bet it’ll be easier to get free shit there, too.)"
     $ hide_history()
-    $ renpy.choice_for_skipping()
+    $ renpy.stop_skipping()
     call screen modal_popup("You have enough time to visit one more location before the night is over.")
     call screen map_navigation()
 
@@ -690,7 +690,7 @@ label prologue_14:
     $ jack_partial("scared_01")
     jack worried "(I just wanted to -[wait_05] please, somebody...[wait_05]help me...)"
     scene black_bg with slow_dissolve
-    $ renpy.choice_for_skipping()
+    $ renpy.stop_skipping()
     $ renpy.music.stop()
 
     #$ play_music("neutral_2")

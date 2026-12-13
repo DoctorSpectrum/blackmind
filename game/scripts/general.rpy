@@ -1,5 +1,6 @@
 label move_location():
-    $ renpy.choice_for_skipping()
+    $ renpy.stop_skipping()
+    $ thoughts_read.clear()
     $ minds_read = 0
     $ minds_rewound = 0
 

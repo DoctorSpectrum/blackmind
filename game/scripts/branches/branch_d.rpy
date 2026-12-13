@@ -207,6 +207,7 @@ label branch_d_3_0:
     lloyd_narrating neutral "He seemed to be nothing more than an amateur magician using his abilities to wow crowds."
     lloyd_thinking thinking "Who would be the best person to help me find Jack?"
 
+    $ renpy.stop_skipping()
     call screen map_navigation()
 
 label branch_d_3_4:
@@ -300,6 +301,7 @@ label branch_d_3_4_eddie:
     
 label branch_d_3_4_eddie_rewind:
     $ rewind_point = "branch_d_3_4_eddie_rewind"
+    $ current_thought_block = "mind_read_eddie"
     $ current_thought = "eddie_thought_215"
     show screen psychic_powers
     lloyd neutral "Thanks for doing this, Eddie."
@@ -451,6 +453,7 @@ label branch_d_4_0:
     lloyd_narrating neutral "Irrespective of his activities, I’ve got the day to myself."
     lloyd_thinking thinking "Where should I go today?"
 
+    $ renpy.stop_skipping()
     call screen map_navigation()
 
 label branch_d_4_4:

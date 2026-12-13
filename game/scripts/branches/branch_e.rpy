@@ -122,6 +122,7 @@ label branch_e_4_0:
     jack_possessing_thinking smug "Anyway, the best way to get used to my new life is to get out there and start practicing.[wait_1] Meet with some of Lloyd’s friends and get the hang of interacting with them."
     jack_possessing_thinking smug "Who should I start with?"
 
+    $ renpy.stop_skipping()
     call screen map_navigation()
 
 label branch_e_4_4:

@@ -2,7 +2,7 @@ label mind_read_effects:
     hide screen psychic_powers
     $ hide_history()
     
-    $ renpy.choice_for_skipping()
+    $ renpy.stop_skipping()
 
     $ _window_hide()
     if (persistent.psychic_splash == "always" or (persistent.psychic_splash == "scene" and not check_boolean("psychic_splash_read"))):
@@ -23,7 +23,8 @@ label mind_read_effects:
         $ play_sound("mind_read.mp3", volume=0.5)
     else:
         $ play_sound("camera_shutter.mp3", volume=1.0)
-    show screen psychic_read
+    if (show_psychic_effect()):
+        show screen psychic_read
     $ show_history()
     jump expression current_thought_block
 
@@ -51,7 +52,8 @@ label mind_wipe_pause:
             $ play_sound("camera_flash.mp3", volume=1.0)
         $ narrator.add_history(kind="adv", who=None, what=_("__breakpoint__"))
         
-        show screen psychic_wipe
+        if (show_psychic_effect()):
+            show screen psychic_wipe
         $ renpy.pause(2.5, hard=True)
         $ rewound_mind = False
     else:

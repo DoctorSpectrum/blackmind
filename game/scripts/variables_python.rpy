@@ -15,7 +15,7 @@ init python:
     #Functions
     def pause_for_mind_read():
         if (config.developer):
-            renpy.choice_for_skipping()
+            renpy.stop_skipping()
 
     def swap_sprites(new_sprite, transition = None, position = center):
         visible = False
@@ -165,6 +165,30 @@ init python:
                     "line": "YOUR\n MIND\n GROWS\n HAZY..."
                 }
 
+    def show_psychic_effect():
+        return (not renpy.showing("cg1_0") 
+            and not renpy.showing("cg1_1") 
+            and not renpy.showing("cg1_2") 
+            and not renpy.showing("cg2_0") 
+            and not renpy.showing("cg2_1") 
+            and not renpy.showing("cg3_0") 
+            and not renpy.showing("cg3_1") 
+            and not renpy.showing("cg4_0") 
+            and not renpy.showing("cg5_0")
+            and not renpy.showing("cg6_0")
+            and not renpy.showing("cg7_0")
+            and not renpy.showing("cg8_0")
+            and not renpy.showing("cg8_1")
+            and not renpy.showing("cg9_0")
+            and not renpy.showing("cg10_0")
+            and not renpy.showing("cg10_1")
+            and not renpy.showing("cg11_0")
+            and not renpy.showing("cg12_0")
+            and not renpy.showing("cg13_0")
+            and not renpy.showing("cg14_0")
+            and not renpy.showing("cg15_0")
+            and not renpy.showing("cg16_0"))
+
     def unlock_music(handle):
         tracks = list(filter(lambda x: x["handle"] == handle, persistent.music_tracks))
         if (len(tracks) > 0):
@@ -292,7 +316,7 @@ init python:
         remove_boolean("psychic_splash_read")
         remove_boolean("psychic_splash_rewind")
         
-        renpy.choice_for_skipping()
+        renpy.stop_skipping()
 
         if (calendar):
             renpy.show_screen("calendar", day=calendar_day, section=calendar_section, sections=calendar_sections)
