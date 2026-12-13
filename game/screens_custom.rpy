@@ -1527,7 +1527,7 @@ style light_yellow_button_small is light_yellow_button:
 
 style light_yellow_button_small_text is light_yellow_button_text
 
-screen modal_base(short=True, vbox_spacing=45):
+screen modal_base(short=True, use_vbox=True, vbox_spacing=45):
     modal True
     zorder 200
 
@@ -1551,11 +1551,14 @@ screen modal_base(short=True, vbox_spacing=45):
                 xalign 0.5
                 yalign 0.5
 
-                vbox:
-                    xalign .5
-                    yalign .5
-                    spacing vbox_spacing
+                if (use_vbox):
+                    vbox:
+                        xalign .5
+                        yalign .5
+                        spacing vbox_spacing
 
+                        transclude
+                else:
                     transclude
 
 screen modal_popup(message, option_labels=["OK"], option_actions=[Return()], short=True):
@@ -1582,6 +1585,52 @@ screen modal_popup(message, option_labels=["OK"], option_actions=[Return()], sho
     if (len(option_labels) == 1):
         key ["K_ESCAPE", "K_RETURN", "K_SPACE", "pad_a_press"]:
             action option_actions[0]
+
+screen modal_slides(slides=[], action=Return()):
+    default current_slide = 0
+    modal True
+    zorder 110
+
+    use modal_base(True, False):
+        label _(slides[current_slide]):
+            style "confirm_prompt"
+            yalign 0.25
+            text_color "#000"
+            xalign 0.5
+
+        hbox:
+            xalign 0.5
+            yalign 0.85
+            spacing 5
+            for i in range(len(slides)):
+                frame: 
+                    background Solid("#000")
+                    xsize 15
+                    ysize 15
+                    padding (3, 3, 3, 3)
+                    at transform:
+                        rotate -45
+
+                    if (i == current_slide):
+                        image Solid("#F2EE29")
+
+        hbox:
+            xsize 600
+            xalign 0.5
+            yalign 1.0
+            spacing 10
+
+            if (current_slide > 0):
+                textbutton _("Previous"):
+                    xalign 0.0
+                    action IncrementScreenVariable("current_slide", -1)
+
+            textbutton _("Next" if (current_slide < len(slides) - 1) else "Continue"):
+                xalign 1.0
+                action (IncrementScreenVariable("current_slide") if (current_slide < len(slides) - 1) else action)
+
+    key ["K_ESCAPE", "K_RETURN", "K_SPACE", "pad_a_press"]:
+        action (IncrementScreenVariable("current_slide") if (current_slide < len(slides) - 1) else action)
 
 screen save_name(filename):
     modal True
@@ -1730,7 +1779,15 @@ screen pause_menu():
         at trans_fade(1.0, 0.5), fade_side_to_side(-1000, 0.5)
         textbutton _("Flow Chart" if check_boolean("flow_chart_unlocked") else "Locked"):
             style "yellow_button_on_yellow"
-            action ((ShowMenu("flow_chart") if check_boolean("flow_chart_unlocked") else Show("modal_popup", message="You have not unlocked this function yet", option_actions=[Hide("modal_popup")])) if clickable_button() else NullAction())        
+            action (([
+                (Show("modal_slides", slides=[
+                    "Welcome to the Flow Chart. From here, you can review the locations you've chosen to visit and see how your actions affect the story.",
+                    "You can click on a node to review information, and click the Jump button to revisit that moment.",
+                    "After jumping to a moment in the flow chart, you can make different decisions to achieve a different outcome, including visiting a different location."
+                ], action=Hide("modal_slides")) if not check_boolean("flow_chart_tutorial_shown") else NullAction()),
+                Function(add_boolean, "flow_chart_tutorial_shown"),
+                ShowMenu("flow_chart")
+            ] if check_boolean("flow_chart_unlocked") else Show("modal_popup", message="You have not unlocked this function yet", option_actions=[Hide("modal_popup")])) if clickable_button() else NullAction())        
         #textbutton _("Locked"): #"Characters"):
         #    style "yellow_button_on_yellow"
             #action ShowMenu("characters")
@@ -1926,7 +1983,15 @@ screen ending_screen(title, description, hint=None):
 
         textbutton _("FLOW CHART"):
             style "yellow_button_on_yellow"
-            action ShowMenu("flow_chart")
+            action [
+                (Show("modal_slides", slides=[
+                    "Welcome to the Flow Chart. From here, you can review the locations you've chosen to visit and see how your actions affect the story.",
+                    "You can click on a node to review information, and click the Jump button to revisit that moment.",
+                    "After jumping to a moment in the flow chart, you can make different decisions to achieve a different outcome, including visiting a different location."
+                ], action=[Hide("modal_slides"), ShowMenu("flow_chart")]) if not check_boolean("flow_chart_tutorial_shown") else NullAction()),
+                Function(add_boolean, "flow_chart_tutorial_shown"),
+                (ShowMenu("flow_chart") if check_boolean("flow_chart_tutorial_shown") else NullAction())
+            ]
         textbutton _("MAIN MENU"):
             style "yellow_button_on_yellow"
             action MainMenu(confirm=False)

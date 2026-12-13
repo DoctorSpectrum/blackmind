@@ -4,15 +4,12 @@ BLACKMIND TODO
         - Deliverables:
             // Sunday
             - Smol tasks:
-                - Add in no-rewind points (talking to Docherty, Sergei, Killian, possessed Eddie)
-                - Add in a modal with multiple slides, Fortune's Weave style, for the info at the start if nothing else
-                    - Add in a slide explaining that we've unlocked the flow chart
-                - Add in a modal explaining how to use the flow chart the first time we open it
                 - Modal prompt a save before we jump to the fourth scene of each day
                 - Add in the corner lines to the flow chart (like an upside-down L-shape)
                 - If we get a game over on D-4-4 by reading Eddie's mind it doesn't updoot the flow chart
                 - Load screen looks like it always says Prologue when we select a save?
                 - Take note of a decent site for free, attribution-free icons: https://uxwing.com (add to credits?)
+                - Add in no-rewind points (talking to Docherty, Sergei, Killian, possessed Eddie)
 
             - Delivery FYIs:
                 - Unsure about quality of script; took me a little while to get the hang of things
