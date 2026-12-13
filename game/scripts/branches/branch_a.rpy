@@ -697,7 +697,8 @@ label branch_a_b_4_4:
     lloyd_narrating neutral "It’s the last thought that goes through my head before the bullet follows."
     hide screen psychic_powers
     $ play_sound("gunshot.mp3", transition=white_flash)
-    #scene cg6_0 with slow_dissolve
+    scene cg6_0 with slow_dissolve
+    $ unlock_cg(5, 0)
     
     if (branch == "a"):
         $ add_boolean("a_end_complete")

@@ -200,7 +200,7 @@ init python:
 
     def total_cgs_unlocked():
         total = 0
-        for i in range(1):
+        for i in range(16):
             total += len(cg_index_unlocked(i))
 
         return total
@@ -342,7 +342,7 @@ init python:
                 timeline["booleans"][key].append(boolean)
 
     def node_jump(node):
-        #renpy.log(node)
+        renpy.log(node)
         global progress_convo, reading_mind, rewound_mind, minds_rewound, minds_read, thoughts_read, branch, day, days, timeline, c_2_4_visited, booleans
 
         progress_convo = True
@@ -381,23 +381,25 @@ init python:
             renpy.jump_out_of_context("prologue_quit_early")
 
         branch = node[0]
-        day = int(node[2])
-        day_index = day
+        if (node in ["a_end", "b_end", "c_end", "d_end", "e_end", "f_end", "g_end"]):
+            day = 4
+        else:
+            day = int(node[2])
+            day_index = day
 
-        if (branch == "a"):
-            day_index = day - 1
-        elif (branch == "c"):
-            day_index = day - 2
-        elif (branch == "d"):
-            day_index = day -3
-        elif (branch in ["b", "e"]):
-            day_index = day -4
+            if (branch == "a"):
+                day_index = day - 1
+            elif (branch == "c"):
+                day_index = day - 2
+            elif (branch == "d"):
+                day_index = day -3
+            elif (branch in ["b", "e"]):
+                day_index = day -4
 
-        if (node[4] in ["0", "1"]):
-            days[branch][day_index].clear()
-        elif (node[4] in ["2", "3"]):
-            days[branch][day_index] = timeline["day_" + branch + "_" + str(day_index)][0:int(node[4]) - 1].copy()
-            #renpy.log(timeline["day_" + branch + "_" + str(day_index)])
+            if (node[4] in ["0", "1"]):
+                days[branch][day_index].clear()
+            elif (node[4] in ["2", "3"]):
+                days[branch][day_index] = timeline["day_" + branch + "_" + str(day_index)][0:int(node[4]) - 1].copy()  
 
         destination_label = "error_handling"
 

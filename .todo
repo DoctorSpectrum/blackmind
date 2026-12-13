@@ -3,10 +3,6 @@ BLACKMIND TODO
         - Delivery Date: 31/12/2027
         - Deliverables:
             // Sunday
-            - CGs:
-                - Fix up CG functionality so we calculate the number we've unlocked correctly
-                - CG #6 was removed; either draw it and add it back in or remove it from the grid
-                - CG bar now doesn't have an edge since I updooted the base image for something else I guess; make a custom bar for the CG unlocked percentage
             - Add in placeholder music
                 - Add in functionality so you can choose what song is currently playing, then load in stuff from 428/Ghost Trick/AI: The Somnium Files/Gunpoint, and ask people to let me know which ones they think work
             - Smol tasks:

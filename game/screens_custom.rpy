@@ -1728,7 +1728,7 @@ screen pause_menu():
         at trans_fade(1.0, 0.5), fade_side_to_side(-1000, 0.5)
         textbutton _("Flow Chart" if check_boolean("flow_chart_unlocked") else "Locked"):
             style "yellow_button_on_yellow"
-            action ((ShowMenu("flow_chart") if check_boolean("flow_chart_unlocked") else Show("modal_popup", message="You have not unlocked this function yet", option_actions=[Hide("modal_popup")])) if clickable_button() else NullAction())
+            action ((ShowMenu("flow_chart") if check_boolean("flow_chart_unlocked") else Show("modal_popup", message="You have not unlocked this function yet", option_actions=[Hide("modal_popup")])) if clickable_button() else NullAction())        
         #textbutton _("Locked"): #"Characters"):
         #    style "yellow_button_on_yellow"
             #action ShowMenu("characters")
@@ -3072,6 +3072,7 @@ screen gallery():
 
                     bar value StaticValue(total_cgs_unlocked(), 22):
                         xsize 300
+                        left_bar "gui/bar/left_smol.png"
                         xalign 0.5
                         yalign 0.5
 
