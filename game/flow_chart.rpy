@@ -356,8 +356,7 @@ screen flow_chart():
                     null
                     null
                     if (node_active("a_1_4_restaurant")):
-                        frame:
-                            style "timeline_line_horizontal_half"
+                        image "gui/timeline_left_frame.png"
                         frame:
                             style "timeline_line_horizontal"
                         frame:
@@ -369,8 +368,7 @@ screen flow_chart():
                             style "timeline_line_horizontal"
                         frame:
                             style "timeline_line_horizontal"
-                        frame:
-                            style "timeline_line_horizontal_half"
+                        image "gui/timeline_right_frame.png"
                     else:
                         null
                         null
@@ -674,13 +672,11 @@ screen flow_chart():
                     # Row #27
                     null
                     if (node_active("a_2_4_restaurant")):
-                        frame:
-                            style "timeline_line_horizontal_half"
+                        image "gui/timeline_left_frame.png"
                         imagebutton:
                             auto "gui/icons/timeline_node_evening_%s.png"
                             action SetScreenVariable("loaded_node", "a_2_4_restaurant")
-                        frame:
-                            style "timeline_line_horizontal_half"
+                        image "gui/timeline_right_frame.png"
                     else:
                         null
                         null
@@ -688,8 +684,7 @@ screen flow_chart():
                     null
                     null
                     if (node_active("c_2_4_restaurant")):
-                        frame:
-                            style "timeline_line_horizontal_half"
+                        image "gui/timeline_left_frame.png"
                         frame:
                             style "timeline_line_horizontal"
                         imagebutton:
@@ -697,8 +692,7 @@ screen flow_chart():
                             action SetScreenVariable("loaded_node", "c_2_4_restaurant")
                         frame:
                             style "timeline_line_horizontal"
-                        frame:
-                            style "timeline_line_horizontal_half"
+                        image "gui/timeline_right_frame.png"
                     else:
                         null
                         null
@@ -1054,13 +1048,11 @@ screen flow_chart():
 
                     # Row #39
                     if (node_active("a_3_4_restaurant")):
-                        frame: 
-                            style "timeline_line_horizontal_half"
+                        image "gui/timeline_left_frame.png"
                         imagebutton:
                             auto "gui/icons/timeline_node_evening_%s.png"
                             action SetScreenVariable("loaded_node", "a_3_4_restaurant")
-                        frame: 
-                            style "timeline_line_horizontal_half"
+                        image "gui/timeline_right_frame.png"
                     else:
                         null
                         null
@@ -1068,20 +1060,17 @@ screen flow_chart():
                     null
                     null
                     if (node_active("c_3_4_restaurant")):
-                        frame: 
-                            style "timeline_line_horizontal_half"
+                        image "gui/timeline_left_frame.png"
                         imagebutton:
                             auto "gui/icons/timeline_node_evening_%s.png"
                             action SetScreenVariable("loaded_node", "c_3_4_restaurant")
-                        frame: 
-                            style "timeline_line_horizontal_half"
+                        image "gui/timeline_right_frame.png"
                     else:
                         null
                         null
                         null
                     if (node_active("d_3_4_restaurant")):
-                        frame: 
-                            style "timeline_line_horizontal_half"
+                        image "gui/timeline_left_frame.png"
                         frame: 
                             style "timeline_line_horizontal"
                         imagebutton:
@@ -1089,8 +1078,7 @@ screen flow_chart():
                             action SetScreenVariable("loaded_node", "d_3_4_restaurant")
                         frame: 
                             style "timeline_line_horizontal"
-                        frame: 
-                            style "timeline_line_horizontal_half"
+                        image "gui/timeline_right_frame.png"
                     else:
                         null
                         null
@@ -1585,13 +1573,11 @@ screen flow_chart():
                     null
                     null
                     if (node_active("e_4_4_afternoon")):
-                        frame:
-                            style "timeline_line_horizontal_half"
+                        image "gui/timeline_left_frame.png"
                         imagebutton:
                             auto "gui/icons/timeline_node_evening_%s.png"
                             action SetScreenVariable("loaded_node", "e_4_4_afternoon")
-                        frame:
-                            style "timeline_line_horizontal_half"
+                        image "gui/timeline_right_frame.png"
                     else:
                         null
                         null
@@ -1702,8 +1688,6 @@ screen flow_chart():
                         null
                     if (node_active("g_end")):
                         image "gui/icons/timeline_g_connecting.png"
-                        #frame:
-                        #    style "timeline_line_vertical"
                     else:
                         null
 

@@ -498,7 +498,9 @@ label mind_read_eddie:
         lloyd neutral "What?"
         $ play_sound("gunshot.mp3", pause=0.75, transition=white_flash)
         scene black_bg
+        $ add_boolean("d_end_complete")
         $ renpy.stop_skipping()
+        $ play_music("neutral_2")
         call screen ending_screen("ENDING D", "Lloyd was killed by Eddie.")
 
     # E-3-4
