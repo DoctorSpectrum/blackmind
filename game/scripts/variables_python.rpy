@@ -341,6 +341,7 @@ init python:
         renpy.show_screen("psychic_powers")
 
     def visit_person(person, branch, day):
+        renpy.retain_after_load()
         days[branch][day].append(person)
         update_timeline_node(person, branch, day, len(days[branch][day]) - 1)
 

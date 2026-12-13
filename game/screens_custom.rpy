@@ -1358,7 +1358,7 @@ screen saves_list(title="LOAD", menu_action=None):
     timer 1.2:
         action SetScreenVariable("show_content", True)
 
-    use game_menu(title, 96, Return() if title == "SAVE" else menu_action):
+    use game_menu(title, 96, Return() if title == "SAVE" and menu_action is None else menu_action):
 
         if (show_content):
             vbox:
