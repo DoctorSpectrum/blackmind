@@ -165,6 +165,7 @@ label branch_c_1_4_rewind:
 
 label branch_c_2_0:
     $ renpy.music.stop()
+    $ renpy.stop_skipping()
     hide screen calendar
     $ branch = "c"
     $ day = 2
@@ -349,6 +350,7 @@ label branch_c_2_4_graves_rewind:
 
 label branch_c_2_4_venue:
     $ renpy.music.stop()
+    $ renpy.stop_skipping()
     call screen chapter_breaks("LATER", "At 9:11 PM, Lloyd reaches the venue hosting Sergei’s show.\n\nSomebody else reached it at 8:32 PM.")
     $ play_music("tense_1")
     scene venue_exterior with slow_dissolve
@@ -445,6 +447,7 @@ label branch_c_2_4_cat_venue:
 
 label branch_c_3_0:
     $ renpy.music.stop()
+    $ renpy.stop_skipping()
     hide screen calendar
     $ branch = "c"
     $ day = 3
@@ -533,6 +536,7 @@ label branch_c_3_4_game_over:
     lloyd_narrating neutral "And while I doubt that I’ll end up with strong charges, for now my role in the investigation is done."
     $ add_boolean("c_3_4_game_over_complete")
     $ play_music("neutral_2")
+    $ renpy.stop_skipping()
     call screen ending_screen("GAME OVER", "Lloyd's investigation ended with him being arrested.", "Visit the library during the day. Read the librarian's mind when Lloyd asks about Sergei directly.")
 
 label branch_c_3_4_cat:
@@ -671,6 +675,7 @@ label lloyd_pdf_interjection_3:
 
 label branch_c_4_0:
     $ renpy.music.stop()
+    $ renpy.stop_skipping()
     hide screen calendar
     $ clear_upgrades(4)
     $ branch = "c"
@@ -755,4 +760,5 @@ label lloyd_pdf_interjection_5:
     
     $ add_boolean("c_end_complete")
     $ play_music("neutral_2")
+    $ renpy.stop_skipping()
     call screen ending_screen("ENDING C", "Lloyd fled the city out of fear.", "On Day 2, visit the bar. Read the bartender's mind when she describes her tasks, and find the task she doesn't like. Then visit her in the evening.")

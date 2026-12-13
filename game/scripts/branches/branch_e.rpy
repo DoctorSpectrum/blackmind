@@ -97,6 +97,7 @@ label branch_e_3_4:
 
 label branch_e_4_0:
     $ renpy.music.stop()
+    $ renpy.stop_skipping()
     hide screen calendar
     $ branch = "e"
     $ clear_upgrades(4)
@@ -229,6 +230,7 @@ label branch_e_4_4_end:
     scene black_bg
     $ add_boolean("e_end_complete")
     $ play_music("neutral_2")
+    $ renpy.stop_skipping()
     call screen ending_screen("ENDING E", "Jack got away with it.", "Find the thoughts related to how people feel about Lloyd while playing as Jack. Enough of them will make him rethink his plan.")
 
 label branch_e_4_4_rewind:

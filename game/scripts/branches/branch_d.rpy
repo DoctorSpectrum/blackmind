@@ -187,6 +187,7 @@ label branch_d_2_4_sergei_rewind:
 
 label branch_d_3_0:
     $ renpy.music.stop()
+    $ renpy.stop_skipping()
     hide screen calendar
     $ branch = "d"
     $ day = 3
@@ -277,6 +278,7 @@ label branch_d_3_4_game_over:
     scene black_bg
     $ add_boolean("d_3_4_game_over_complete")
     $ play_music("neutral_2")
+    $ renpy.stop_skipping()
     call screen ending_screen("GAME OVER", "Lloyd was found by Docherty and killed.", "Visit Eddie during the day and read his mind when he brings up Docherty. Then visit him in the evening.")
 
 label branch_d_3_4_eddie:
@@ -435,6 +437,7 @@ label branch_d_3_4_eddie_safety_2:
 
 label branch_d_4_0:
     $ renpy.music.stop()
+    $ renpy.stop_skipping()
     hide screen calendar
     $ clear_upgrades(4)
     $ branch = "d"
@@ -521,4 +524,5 @@ label branch_d_4_4:
     scene black_bg
     $ add_boolean("d_end_complete")
     $ play_music("neutral_2")
+    $ renpy.stop_skipping()
     call screen ending_screen("ENDING D", "Lloyd was killed by Eddie, the mastermind behind Docherty.", "In addition to Eddie, visit the detective on Day 3. Then help Eddie when Docherty attacks.")

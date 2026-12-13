@@ -12,6 +12,7 @@ label prologue_01:
     $ play_sound("gunshot.mp3", pause=0.75, transition=white_flash)
     $ unlock_cg(0, 1)
     hide cg1_1 with quick_dissolve
+    $ renpy.stop_skipping()
     call screen chapter_breaks("PROLOGUE", "A young man has just been released from police custody. He is trying to work out where best to use his psychic powers.\n\nElsewhere, another man is loading bullets into a gun.")
     $ quick_menu = True
 
@@ -697,6 +698,7 @@ label prologue_14:
     #call screen cta with slow_dissolve
 
 label prologue_15:
+    $ renpy.stop_skipping()
     call screen chapter_breaks("EARLIER...", "Losing two or more litres of blood is usually fatal.\n\nIf the victim is brought to a hospital fast enough, though, they might just be able to be saved.")
     $ play_music("lloyd")
     scene street with slow_dissolve
@@ -774,6 +776,7 @@ label prologue_leave_jack:
     lloyd_narrating neutral "I may not have been of any help, but I’ve been able to focus on and advance my own goals.[wait_1] That’s all that matters, really."
     $ add_boolean("prologue_game_over_1")
     $ play_music("neutral_2")
+    $ renpy.stop_skipping()
     call screen ending_screen("GAME OVER", "Lloyd chose to focus on himself.")
 
 label prologue_help_jack:
@@ -839,6 +842,7 @@ label prologue_help_jack:
     scene black_bg
     
     $ renpy.music.stop()
+    $ renpy.stop_skipping()
     call screen chapter_breaks("HOURS LATER", "People react to stress in different ways. Some people crumple and fold, unable to cope with excessive pressure to their systems.\n\nOthers respond by evolving.")
     $ play_music("lloyd")
     scene apartment_night with slow_dissolve
@@ -963,6 +967,7 @@ label prologue_quit_early:
     lloyd_narrating neutral "As it turns out, though...[wait_1]I’m wrong about that."
     $ add_boolean("prologue_game_over_2")
     $ play_music("neutral_2")
+    $ renpy.stop_skipping()
     call screen ending_screen("GAME OVER", "Lloyd chose not to stop the killer.")
 
 label prologue_stop_killer:

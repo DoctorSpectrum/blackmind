@@ -3,6 +3,7 @@ label branch_a_1_0:
     $ day = 1
     $ add_boolean("flow_chart_unlocked")
     $ renpy.music.stop()
+    $ renpy.stop_skipping()
     call screen chapter_breaks("TUESDAY", "There are millions of residents in the city, comprising a diverse range of ages, genders, and jobs.\n\nThat means that there are millions of potential victims.")
     $ play_music("ambient_1")
     scene apartment_day with slow_dissolve
@@ -272,6 +273,7 @@ label branch_a_1_4_graves_rewind:
 label branch_a_1_4_bar:
     $ renpy.music.stop()
     mental_jack "Alright...[wait_05]his guard is down.[wait_1] Time to have some fun."
+    $ renpy.stop_skipping()
     call screen chapter_breaks("HOURS LATER", "Lloyd went to bed with the expectation that when he woke up he would be in a better state for finding the man in black.\n\nHe isn't.")
     $ play_music("tense_1")
 
@@ -342,6 +344,7 @@ label branch_a_1_4_bar_rewind:
     
 label branch_a_2_0:
     $ renpy.music.stop()
+    $ renpy.stop_skipping()
     hide screen calendar
     $ branch = "a"
     $ day = 2
@@ -425,6 +428,7 @@ label branch_a_2_4_game_over:
     lloyd_narrating neutral "But without the information I could have discovered, there’s no way for me to avoid my fate."
     $ add_boolean("a_2_4_game_over_complete")
     $ play_music("neutral_2")
+    $ renpy.stop_skipping()
     call screen ending_screen("GAME OVER", "Lloyd lost the trail of the killer.", "Visit the library, and be honest to the librarian.")
     
 label branch_a_2_4_cat_phone:
@@ -455,6 +459,7 @@ label branch_a_3_0:
     $ day = 3
     $ clear_upgrades(3)
     $ renpy.music.stop()
+    $ renpy.stop_skipping()
     call screen upgrades_screen(3) with quick_dissolve
     call screen chapter_breaks("THURSDAY", "After two days of investigating Lloyd hasn’t discovered anything about the man in black. He has no idea of his motivation or who he’s targeted.\n\nToday is the day that changes.")
     $ play_music("ambient_1")
@@ -521,6 +526,7 @@ label branch_a_3_4_game_over:
     lloyd_narrating neutral "My investigation is over for good.[wait_1] I won’t be able to stop the man in black or save any of his future victims."
     $ add_boolean("a_3_4_game_over_complete")
     $ play_music("neutral_2")
+    $ renpy.stop_skipping()
     call screen ending_screen("GAME OVER", "Lloyd was mistakenly arrested.", "Visit the detective agency, and read the detective's mind when describing the man with the white streak.")
 
 label branch_a_3_4_graves:
@@ -661,6 +667,7 @@ label branch_a_3_4_graves_rewind:
 
 label branch_a_4_0:
     $ renpy.music.stop()
+    $ renpy.stop_skipping()
     hide screen calendar
     $ clear_upgrades(4)
     $ branch = "a"
@@ -726,6 +733,7 @@ label branch_a_b_4_4:
     scene cg6_0 with slow_dissolve
     $ unlock_cg(5, 0)
     $ play_music("neutral_2")
+    $ renpy.stop_skipping()
     
     if (branch == "a"):
         $ add_boolean("a_end_complete")

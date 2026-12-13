@@ -171,6 +171,7 @@ label branch_b_3_4_rewind:
 
 label branch_b_4_0:
     $ renpy.music.stop()
+    $ renpy.stop_skipping()
     hide screen calendar
     $ branch = "b"
     $ clear_upgrades(4)

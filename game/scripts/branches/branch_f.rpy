@@ -238,6 +238,7 @@ label branch_f_4_4:
     $ swap_sprites("killian_confident")
     killian "Out of time, Lloyd."
     $ play_sound("gunshot.mp3", transition=white_flash)
+    $ renpy.stop_skipping()
     call screen ending_screen("GAME OVER", "Lloyd was killed by Killian.", "There's a way to tell what Killian will do without reading his mind.")
 
 label branch_f_4_4_rewind:
@@ -249,6 +250,7 @@ label branch_f_4_4_failed_psychic_powers:
     $ swap_sprites("killian_confident")
     killian "Nice try, Lloyd."
     $ play_sound("gunshot.mp3", transition=white_flash)
+    $ renpy.stop_skipping()
     call screen ending_screen("GAME OVER", "Lloyd was killed by Killian.", "There's a way to tell what Killian will do without reading his mind.")
 
 label branch_f_4_4_read_future:
@@ -267,6 +269,7 @@ label branch_f_4_4_read_future:
     killian "Well then –[wait_05] let’s see you dodge this one."
     $ play_sound("gunshot.mp3", pause=0.75, transition=white_flash)
     scene black_bg
+    $ renpy.stop_skipping()
     call screen ending_screen("GAME OVER", "Killian murdered Lloyd.", "Killian was taken off-guard when Lloyd avoided his shot. He should be briefly vulnerable.")
 
 label branch_f_defeat_killian:
@@ -449,6 +452,7 @@ label branch_f_ending:
     hide screen psychic_powers
     scene black_bg with slow_dissolve
     $ add_boolean("f_end_complete")
+    $ renpy.stop_skipping()
     call screen ending_screen("ENDING F", "Lloyd stopped the killer, and vowed to make the world a better place.", "What does Jack think about Lloyd?")
 
 label branch_f_4_4_female_rewind:
@@ -500,4 +504,5 @@ label branch_g_4_4:
     scene cg16_0 with slow_dissolve
     $ unlock_cg(15, 0)
     $ add_boolean("g_end_complete")
+    $ renpy.stop_skipping()
     call screen ending_screen("ENDING G", "Lloyd had the best birthday ever!")

@@ -1167,7 +1167,9 @@ screen map_navigation():
                             textbutton _("RETURN"):
                                 style "destination_option"
                                 action SetScreenVariable("selected_destination", None)
-            
+
+    key "K_TAB":
+        action NullAction()
 
 style map_y_coord:
     xmaximum 2
@@ -1330,7 +1332,7 @@ screen upgrades_screen(day):
                 yalign 1.0
                 action Return()
 
-    key ["K_ESCAPE", "mouseup_3", "pad_start_press", "pad_back_press"]:
+    key ["mouseup_3", "K_ESCAPE", "pad_guide_press", "pad_start_press", "pad_back_press", "K_TAB"]:
         action NullAction()
 
 style upgrade_button is yellow_button:
@@ -1869,7 +1871,7 @@ screen chapter_breaks(title, paragraph):
 
         use any_key(Return())
     
-    key "mouseup_3":
+    key ["mouseup_3", "K_ESCAPE", "pad_guide_press", "pad_start_press", "pad_back_press", "K_TAB"]:
         action NullAction()
 
 screen ending_screen(title, description, hint=None):
@@ -1977,7 +1979,7 @@ screen ending_screen(title, description, hint=None):
                 action ToggleScreenVariable("show_hint")
                 at trans_fade(1.75, 1.5), fade_side_to_side(-100, 0.75)
     
-    key "mouseup_3":
+    key ["mouseup_3", "K_ESCAPE", "pad_guide_press", "pad_start_press", "pad_back_press", "K_TAB"]:
         action NullAction()
 
 screen calendar(day, section, sections=4):

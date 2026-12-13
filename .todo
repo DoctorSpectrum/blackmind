@@ -4,7 +4,6 @@ BLACKMIND TODO
         - Deliverables:
             // Sunday
             - Smol tasks:
-                - Block fast-forwarding on the location selection screen
                 - Try making a selected radio option black instead of dark yellow
                 - Set vbar default to be yellow on black
                 - Fix up sprites to not have transparent spots
