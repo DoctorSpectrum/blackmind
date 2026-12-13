@@ -23,6 +23,12 @@ label prologue_docherty_wipe:
     $ ignore_thoughts_length()
     return
 
+label docherty_mind_wipe:
+    $ progress_convo = False
+    $ ignore_thoughts_length()
+    show screen psychic_powers
+    return
+
 label mind_read_jack:
     if (current_thought == "jack_thought_01"):
         lloyd_thinking neutral "...It doesn’t look like I can read his mind."

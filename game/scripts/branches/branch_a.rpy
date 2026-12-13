@@ -729,6 +729,7 @@ label branch_a_b_4_4:
     lloyd_narrating neutral "I’m fumbling for the light switch when I notice a shape in the darkness that’s out of place."
     
     $ current_thought_block = "mind_read_docherty"
+    $ rewind_point = "docherty_mind_wipe"
     $ swap_sprites("docherty_neutral")
     $ play_music("tense_2")
     $ current_thought = "docherty_thought_01"

@@ -146,6 +146,7 @@ label branch_d_2_4_rewind:
     lloyd_narrating neutral "Most of the audience seems mildly confused, no doubt mistaking the weapon’s discharge for something falling over.[wait_1] I would have thought the same if it weren’t for my vision."
     lloyd_narrating neutral "I cross into the backstage and see something that shouldn’t be possible."
     $ swap_sprites("docherty_neutral")
+    $ rewind_point = "docherty_mind_wipe"
     $ current_thought_block = "mind_read_docherty"
     $ current_thought = "docherty_thought_02"
     show screen psychic_powers
@@ -267,6 +268,7 @@ label branch_d_3_4_game_over:
     lloyd_narrating neutral "It’s happened before in the past, with the events usually being related to a matter in the building."
     lloyd_narrating neutral "My assumption turns out to be incorrect, though.[wait_1] I’m dead wrong."
     $ swap_sprites("docherty_neutral")
+    $ rewind_point = "docherty_mind_wipe"
     $ play_music("tense_2")
     $ current_thought = "docherty_thought_01"
     show screen psychic_powers
@@ -352,10 +354,12 @@ label branch_d_3_4_eddie_rewind:
 
 label branch_d_3_4_eddie_bullet_rewind:
     lloyd_thinking scared "This isn't the time for that!"
+    show screen psychic_powers
     return
 
 label branch_d_3_4_eddie_docherty_rewind:
     lloyd_thinking thinking "I need Eddie right now. I shouldn't do that."
+    show screen psychic_powers
     return
 
 label branch_d_3_4_eddie_safety_1:

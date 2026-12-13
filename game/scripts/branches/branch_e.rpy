@@ -21,6 +21,7 @@ label branch_e_3_4:
     lloyd_thinking thinking "But where is Eddie?[wait_1] And what is he planning to do?"
     lloyd_narrating neutral "As I think the words I see the shooter."
     $ swap_sprites("docherty_neutral")
+    $ rewind_point = "docherty_mind_wipe"
     lloyd_narrating neutral "Unsurprisingly it’s Docherty.[wait_1] I don’t know how he knew I would be here."
     lloyd_narrating neutral "I don’t know why he wants me dead.[wait_1] All that matters is that I stop him."
     lloyd_narrating neutral "If I can do that then his threat will be over."

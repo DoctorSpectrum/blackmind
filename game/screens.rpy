@@ -1220,6 +1220,13 @@ screen about():
                                     style "credit_heading"
                                 text _("Map Generator"):
                                     style "credit_person"
+
+                            vbox:
+                                spacing 10
+                                text _("{a=https://uxwing.com}{font=gui/chubhand.ttf}uxwing.com{/font}{/a}"):
+                                    style "credit_heading"
+                                text _("Icons"):
+                                    style "credit_person"
                         elif (selected_tab == "other"):
                             vbox:
                                 spacing 10
