@@ -1,4 +1,5 @@
 label cat_investigation:
+    $ play_music("cat")
     $ current_thought_block = "mind_read_cat"
     if (branch == "a" and day == 1):
         jump cat_a_1

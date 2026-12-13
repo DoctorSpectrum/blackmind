@@ -6,6 +6,7 @@ label branch_d_2_4:
     lloyd_narrating neutral "I finish off my meal and pay.[wait_1] I manage to reach the station just as a train pulls in."
     lloyd_narrating neutral "I’m grateful for the timing of it; missing a train in the evening often leads to waits of up to half an hour.[wait_1] Eventually I reach my station and walk towards Icarus."
     scene bar with slow_dissolve
+    $ play_music("neutral_1")
     lloyd_narrating neutral "The bar seems moderately popular tonight."
     lloyd_narrating neutral "A few tables are occupied, but it’s not so busy that I have to wait in line at the bar."
     lloyd_narrating neutral "I have to wait a few moments for Barbara to finish restocking some ice before she comes over to me."
@@ -60,6 +61,7 @@ label branch_d_2_4_rewind:
     scene black_bg with slow_dissolve
     lloyd_narrating neutral "I walk downstairs into the venue and purchase a ticket at the door."
     scene venue_interior with slow_dissolve
+    $ play_music("sergei")
     lloyd_narrating neutral "With the exception of the stage the lighting inside the venue is dim enough that I can’t make out the features of any other patrons."
     lloyd_narrating neutral "The architecture and age of the place would make for some interesting photos, although I wouldn’t be able to take any good pictures without a flashgun at the very least, if not a studio strobe."
     lloyd_narrating neutral "Some seats and tables that look easy to move have been set up for tonight’s audience."
@@ -136,6 +138,7 @@ label branch_d_2_4_rewind:
     lloyd_narrating neutral "The cynic in me wonders whether the reason for it is that Sergei has to look up more simple tricks on the internet and get some quick practice in."
     lloyd_narrating neutral "I drum my fingers across the table in my impatience.[wait_1] The sooner that the show is over, the sooner that I can have a proper conversation with Sergei."
     lloyd_narrating neutral "If nothing else, I need to warn him that –"
+    $ play_music("tense_2")
     $ play_sound("gunshot.mp3")
     $ renpy.pause(1.0, hard=True)
     lloyd_thinking scared "That sounded like a gunshot![wait_1] And I know who the target is!"
@@ -171,6 +174,7 @@ label branch_d_2_4_rewind:
     lloyd_narrating neutral "But I’m not thinking about any of that.[wait_1] Only one thought is going through my head."
     lloyd_thinking thinking "Who the hell is Jack?"
     scene black_bg with slow_dissolve
+    $ renpy.music.stop()
     mental_jack "Another one dead...[wait_05]bastard."
     $ update_timeline_booleans("d", 2, 4, ["sergei_mind_read"])
     $ add_boolean("d_2_4_complete")
@@ -182,12 +186,14 @@ label branch_d_2_4_sergei_rewind:
     return
 
 label branch_d_3_0:
+    $ renpy.music.stop()
     hide screen calendar
     $ branch = "d"
     $ day = 3
     $ clear_upgrades(3)
     call screen upgrades_screen(3) with quick_dissolve
     call screen chapter_breaks("THURSDAY", "Lloyd has failed to prevent another murder. He has failed to stop Docherty from escaping.\n\nBy the end of the day, another person will be dead.")
+    $ play_music("ambient_1")
     scene apartment_day with slow_dissolve
     lloyd_narrating neutral "I wake up in my bed feeling renewed.[wait_1] It’s a good feeling."
     lloyd_narrating neutral "I’ll need the energy for the long day ahead of me."
@@ -205,6 +211,7 @@ label branch_d_3_0:
 
 label branch_d_3_4:
     $ scene_setup(0, "Thursday", True, 4, 4, True, True)
+    $ play_music("ambient_1")
     scene restaurant_night with slow_dissolve
     lloyd_narrating neutral "Today has been nothing but a waste of time.[wait_1] I’ve learned nothing valuable about Sergei or his associate, and the investigation has hit a dead end."
     lloyd_narrating neutral "All that I can do for now is take a break, visit my favourite restaurant, and hope that inspiration hits me while I’m eating."
@@ -258,6 +265,7 @@ label branch_d_3_4_game_over:
     lloyd_narrating neutral "It’s happened before in the past, with the events usually being related to a matter in the building."
     lloyd_narrating neutral "My assumption turns out to be incorrect, though.[wait_1] I’m dead wrong."
     $ swap_sprites("docherty_neutral")
+    $ play_music("tense_2")
     $ current_thought = "docherty_thought_01"
     show screen psychic_powers
     lloyd_thinking scared "Shit!"
@@ -267,6 +275,7 @@ label branch_d_3_4_game_over:
     hide screen psychic_powers
     scene black_bg
     $ add_boolean("d_3_4_game_over_complete")
+    $ play_music("neutral_2")
     call screen ending_screen("GAME OVER", "Lloyd was found by Docherty and killed.", "Visit Eddie during the day and read his mind when he brings up Docherty. Then visit him in the evening.")
 
 label branch_d_3_4_eddie:
@@ -284,6 +293,7 @@ label branch_d_3_4_eddie:
     lloyd_narrating neutral "I arrive at the newspaper and ask whether Eddie is still in.[wait_1] Once again I’m directed to a side room for interviews."
     lloyd_narrating neutral "My back is placed to the rest of the office, a glass door behind me."
     scene office_interview_room with slow_dissolve
+    $ play_music("eddie")
     lloyd_narrating neutral "Eddie sticks his head in the door briefly and tells me to wait while he gets some information together."
     lloyd_narrating neutral "From the way he words it I’m expecting to be waiting for five minutes, maybe ten at most.[wait_1] But when he finally returns it’s been over half an hour of waiting."
     $ swap_sprites("eddie_angry")
@@ -308,6 +318,7 @@ label branch_d_3_4_eddie_rewind:
     $ current_thought = "eddie_thought_219"
     lloyd neutral "Tell me what you’ve discovered."
     lloyd_narrating neutral "Eddie opens his mouth and begins talking, but I can’t hear him over the noise that erupts."
+    $ play_music("tense_2")
     $ play_sound("gunshot.mp3", pause=0.75, transition=white_flash)
     $ current_thought = "eddie_thought_220"
     $ rewind_point = "branch_d_3_4_eddie_bullet_rewind"
@@ -367,6 +378,7 @@ label branch_d_3_4_eddie_safety_1:
 label branch_d_3_4_eddie_safety_2:
     $ rewind_point = "branch_d_3_4_eddie_safety_2"
     $ swap_sprites("eddie_arrogant")
+    $ play_music("eddie")
     $ current_thought = "eddie_thought_223"
     show screen psychic_powers
     eddie "Come out, Chen.[wait_1] I stopped him."
@@ -413,18 +425,21 @@ label branch_d_3_4_eddie_safety_2:
     lloyd_narrating neutral "Docherty has been stopped.[wait_1] He can’t threaten anyone again."
     lloyd_narrating neutral "Everything might not have been wrapped up with a neat bow, but there will be time to discover answers in the aftermath of it all."
     scene black_bg with slow_dissolve
+    $ renpy.music.stop()
     mental_jack "{size=-8}(Dammit...[wait_05]I’m too weak.){/size}"
     mental_jack "{size=-8}(I thought I could build up my strength more...[wait_05]but I can’t.[wait_1] It’s all over. ){/size}"
     mental_jack "{size=-8}(Still...[wait_05]at least...[wait_05]that fucker was offed...[wait_05]That’ll show him...)"
     $ add_boolean("d_3_4_complete")
 
 label branch_d_4_0:
+    $ renpy.music.stop()
     hide screen calendar
     $ clear_upgrades(4)
     $ branch = "d"
     call screen upgrades_screen(4) with quick_dissolve
     $ day = 4
     call screen chapter_breaks("FRIDAY", "Docherty has been killed. There will be no more murders now.\n\nAll that Lloyd needs to do is tidy up some loose ends, and the case will be over.")
+    $ play_music("ambient_1")
     scene apartment_day with slow_dissolve
     lloyd_narrating neutral "I wake up in my apartment feeling tired but satisfied."
     lloyd_narrating neutral "I was questioned by the police until the early hours of the morning, but they eventually released me."
@@ -440,6 +455,7 @@ label branch_d_4_0:
 
 label branch_d_4_4:
     $ scene_setup(0, "Friday", True, 4, 4, True, True)
+    $ play_music("ambient_1")
     scene black_bg with slow_dissolve
     lloyd_narrating neutral "It’s evening.[wait_1] If this were one of the past few days I would be making my way to my favourite restaurant for a meal after a busy day of investigating."
     lloyd_narrating neutral "I’m a little tempted to do so; a habit formed after several days of eating a prepared meal for dinner."
@@ -455,6 +471,7 @@ label branch_d_4_4:
     lloyd_narrating neutral "I doubt that Eddie will believe me.[wait_1] I’d prefer it if he didn’t make the information public."
     lloyd_narrating neutral "But he has a right to know what I can do and where I acquired my information.[wait_1] It’s up to him to decide what to do with that."
     scene office_interview_room with slow_dissolve
+    $ play_music("eddie")
     lloyd_narrating neutral "I’ve been directed to a different yet identical interview room as the other one is still having its doors fixed."
     lloyd_narrating neutral "I want this to be the last time that I’m on this side of the table."
     lloyd_narrating neutral "The next time that I enter this building I want to be asking which desk I should sit at as I begin work for the day."
@@ -481,6 +498,7 @@ label branch_d_4_4:
     lloyd neutral "I –[wait_05] I didn’t have a source that I was getting my information from."
     lloyd neutral "I was –[wait_05] I’d had a vision of the future."
     lloyd neutral "It sounds improbable, but I knew that it was real, because I had –[wait_05] I have psychic abilities."
+    $ play_music("tense_2")
     eddie "I know."
     lloyd scared "You –[wait_05] you know?"
     eddie "Of course I do."
@@ -499,4 +517,5 @@ label branch_d_4_4:
     hide screen psychic_powers
     scene black_bg
     $ add_boolean("d_end_complete")
+    $ play_music("neutral_2")
     call screen ending_screen("ENDING D", "Lloyd was killed by Eddie, the mastermind behind Docherty.", "In addition to Eddie, visit the detective on Day 3. Then help Eddie when Docherty attacks.")

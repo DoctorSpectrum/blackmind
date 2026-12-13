@@ -691,13 +691,14 @@ label prologue_14:
     jack worried "(I just wanted to -[wait_05] please, somebody...[wait_05]help me...)"
     scene black_bg with slow_dissolve
     $ renpy.choice_for_skipping()
+    $ renpy.music.stop()
 
     #$ play_music("neutral_2")
     #call screen cta with slow_dissolve
 
 label prologue_15:
     call screen chapter_breaks("EARLIER...", "Losing two or more litres of blood is usually fatal.\n\nIf the victim is brought to a hospital fast enough, though, they might just be able to be saved.")
-
+    $ play_music("lloyd")
     scene street with slow_dissolve
     lloyd_narrating neutral "I’ve been standing in the alley for about five minutes now, trying to find the right angle for the shot."
     lloyd_narrating neutral "But no matter where I stand, or how I try and frame it, I just can’t make it work.[wait_1] The lighting’s all wrong, and I don’t have the space to set up my tripod properly."
@@ -772,6 +773,7 @@ label prologue_leave_jack:
     lloyd_narrating neutral "I’ve continued with my photography, and I’m expecting something big to come up soon."
     lloyd_narrating neutral "I may not have been of any help, but I’ve been able to focus on and advance my own goals.[wait_1] That’s all that matters, really."
     $ add_boolean("prologue_game_over_1")
+    $ play_music("neutral_2")
     call screen ending_screen("GAME OVER", "Lloyd chose to focus on himself.")
 
 label prologue_help_jack:
@@ -836,7 +838,9 @@ label prologue_help_jack:
     lloyd_narrating neutral "The back of my head is still throbbing."
     scene black_bg
     
+    $ renpy.music.stop()
     call screen chapter_breaks("HOURS LATER", "People react to stress in different ways. Some people crumple and fold, unable to cope with excessive pressure to their systems.\n\nOthers respond by evolving.")
+    $ play_music("lloyd")
     scene apartment_night with slow_dissolve
     lloyd_narrating neutral "The ambulance has come and gone, confirming what I already knew:[wait_05] that the man was dead."
     lloyd_narrating neutral "Because of the nature of the wound I had to talk to some police, but they were fairly sympathetic; they know how stressful seeing that sort of thing is."
@@ -958,6 +962,7 @@ label prologue_quit_early:
     lloyd_narrating neutral "At least that’s what I believe."
     lloyd_narrating neutral "As it turns out, though...[wait_1]I’m wrong about that."
     $ add_boolean("prologue_game_over_2")
+    $ play_music("neutral_2")
     call screen ending_screen("GAME OVER", "Lloyd chose not to stop the killer.")
 
 label prologue_stop_killer:

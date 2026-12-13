@@ -25,7 +25,7 @@ label prologue_docherty_wipe:
 
 label mind_read_jack:
     if (current_thought == "jack_thought_01"):
-        lloyd_thinking "...It doesn’t look like I can read his mind."
+        lloyd_thinking neutral "...It doesn’t look like I can read his mind."
     elif (current_thought == "jack_thought_02"):
         unknown_thoughts "What I really hope...[wait_05]is that you enjoy the surprise."
         $ add_boolean("ending_g_unlocked")

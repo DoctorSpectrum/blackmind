@@ -1,4 +1,5 @@
 label barbara_investigation:
+    $ play_music("neutral_1")
     $ current_thought_block = "mind_read_barbara"
     if (branch == "a" and day == 1):
         jump barbara_a_1

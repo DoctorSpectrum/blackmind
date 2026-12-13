@@ -1,4 +1,5 @@
 label graves_investigation:
+    $ play_music("graves")
     $ current_thought_block = "mind_read_graves"
     if (branch == "a" and day == 1):
         jump graves_a_1

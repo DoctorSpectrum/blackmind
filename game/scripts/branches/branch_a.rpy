@@ -2,7 +2,9 @@ label branch_a_1_0:
     $ branch = "a"
     $ day = 1
     $ add_boolean("flow_chart_unlocked")
+    $ renpy.music.stop()
     call screen chapter_breaks("TUESDAY", "There are millions of residents in the city, comprising a diverse range of ages, genders, and jobs.\n\nThat means that there are millions of potential victims.")
+    $ play_music("ambient_1")
     scene apartment_day with slow_dissolve
     lloyd_narrating neutral "It’s taken me a bit of time to research, but I’ve found four potential places to visit today that can hopefully help me out."
     lloyd_narrating neutral "I’m not sure that I’ll have time for all of them, though, so I’ll need to prioritise carefully."
@@ -12,6 +14,7 @@ label branch_a_1_0:
 
 label branch_a_1_4:
     $ scene_setup(0, "Tuesday", True, 4, 4, True, True)
+    $ play_music("ambient_1")
     scene black_bg with quick_dissolve
     lloyd_narrating neutral "The sun is starting to set, the day coming to a close."
     lloyd_narrating neutral "I’ve travelled all across the city today but still haven’t found anything solid about the identity of the man in black."
@@ -59,6 +62,7 @@ label branch_a_1_4_barbara:
     lloyd_narrating neutral "I return to Icarus, the walk from the station already feeling more familiar."
     lloyd_narrating neutral "The bar is open to the public at this hour, but it’s quiet anyway, with only a few patrons huddled away in the corner."
     scene bar with slow_dissolve
+    $ play_music("neutral_1")
     $ current_thought_block = "mind_read_barbara"
     $ rewind_point = "branch_a_1_4_barbara_rewind"
     
@@ -125,6 +129,7 @@ label branch_a_1_4_cat:
     lloyd_narrating neutral "There are no more laughing families – just silence and shadows."
 
     scene library_night with slow_dissolve
+    $ play_music("cat")
     $ current_thought_block = "mind_read_cat"
     lloyd_narrating neutral "The library is popular enough to justify staying open late."
     lloyd_narrating neutral "Despite this it’s mostly empty."
@@ -185,6 +190,7 @@ label branch_a_1_4_graves:
     lloyd_thinking neutral "I can’t work on that information so the only other option is to try and identify him through his appearance."
     lloyd_thinking neutral "As a detective I’m hoping that Graves has done this before, and has some information by now."
     scene black_bg with quick_dissolve
+    $ play_music("graves")
     lloyd_narrating neutral "I make my way over to the office building that Graves is in, ignoring the busy crowds around me."
     lloyd_narrating neutral "It’s getting late and I’m unsure whether he’ll still be working."
     lloyd_narrating neutral "If he isn’t there then I won’t be able to contact him until tomorrow."
@@ -263,8 +269,10 @@ label branch_a_1_4_graves_rewind:
     jump branch_a_1_4_bar
 
 label branch_a_1_4_bar:
+    $ renpy.music.stop()
     mental_jack "Alright...[wait_05]his guard is down.[wait_1] Time to have some fun."
     call screen chapter_breaks("HOURS LATER", "Lloyd went to bed with the expectation that when he woke up he would be in a better state for finding the man in black.\n\nHe isn't.")
+    $ play_music("tense_1")
 
     scene black_bg with quick_dissolve
     lloyd_thinking neutral "What the...[wait_05]what’s that...[wait_05]noise?[wait_1] And...[wait_05]feeling?"
@@ -332,6 +340,7 @@ label branch_a_1_4_bar_rewind:
     $ add_boolean("a_1_4_complete")
     
 label branch_a_2_0:
+    $ renpy.music.stop()
     hide screen calendar
     $ branch = "a"
     $ day = 2
@@ -339,6 +348,7 @@ label branch_a_2_0:
     call screen upgrades_screen(2) with quick_dissolve
     call screen chapter_breaks("WEDNESDAY", "It’s now been more than twenty-four hours since Lloyd vowed to find and stop the man in black.\n\nHe has not made any progress in discovering who the man’s identity or what his aims are.")
     scene apartment_day with slow_dissolve
+    $ play_music("ambient_1")
     lloyd_narrating neutral "I wake up in bed wondering whether my memory of last night was a bad dream."
     if (person_visited("barbara", "a", 0)):
         lloyd_narrating neutral "I remember something about being in Icarus and a cold train ride, but it’s indistinct enough that my mind could be playing tricks."
@@ -366,6 +376,7 @@ label branch_a_2_0:
 label branch_a_2_4:
     $ scene_setup(0, "Wednesday", True, 4, 4, True, True)
     scene restaurant_night with slow_dissolve
+    $ play_music("ambient_1")
     lloyd_narrating neutral "The sun is setting on another day.[wait_1] Inversely proportional to its position in the sky is my frustration."
     lloyd_narrating neutral "I’ve spent the entire day trying to discover what exactly happened last night but haven’t made any progress."
     lloyd_narrating neutral "None of my contacts have any clue why I would have gone to the bar and I don’t know how to reverse the damage my psychic powers did to my memories."
@@ -411,6 +422,7 @@ label branch_a_2_4_game_over:
     lloyd_narrating neutral "What I don’t anticipate is that the case isn’t done with me."
     lloyd_narrating neutral "But without the information I could have discovered, there’s no way for me to avoid my fate."
     $ add_boolean("a_2_4_game_over_complete")
+    $ play_music("neutral_2")
     call screen ending_screen("GAME OVER", "Lloyd lost the trail of the killer.", "Visit the library, and be honest to the librarian.")
     
 label branch_a_2_4_cat_phone:
@@ -440,8 +452,10 @@ label branch_a_3_0:
     $ branch = "a"
     $ day = 3
     $ clear_upgrades(3)
+    $ renpy.music.stop()
     call screen upgrades_screen(3) with quick_dissolve
     call screen chapter_breaks("THURSDAY", "After two days of investigating Lloyd hasn’t discovered anything about the man in black. He has no idea of his motivation or who he’s targeted.\n\nToday is the day that changes.")
+    $ play_music("ambient_1")
     scene apartment_day with slow_dissolve
     lloyd_thinking thinking "Investigating the man in black didn’t turn up any information.[wait_1] I have to change things around and look at things from a different angle."
     lloyd_thinking thinking "Namely, who was his victim and why was he killed?"
@@ -455,6 +469,7 @@ label branch_a_3_0:
 label branch_a_3_4:
     $ scene_setup(0, "Thursday", True, 4, 4, True, True)
     scene restaurant_night with slow_dissolve
+    $ play_music("ambient_1")
     lloyd_narrating neutral "It’s been a long day of asking questions and I’m ready to take a break."
     lloyd_narrating neutral "Just as I’ve done the past two days I travel to my favourite restaurant and order a meal while I think it over."
     lloyd_thinking thinking "Tonight, I’ll order some..."
@@ -502,6 +517,7 @@ label branch_a_3_4_game_over:
     lloyd_narrating neutral "It doesn’t take long for me to be arrested and placed in a holding cell."
     lloyd_narrating neutral "My investigation is over for good.[wait_1] I won’t be able to stop the man in black or save any of his future victims."
     $ add_boolean("a_3_4_game_over_complete")
+    $ play_music("neutral_2")
     call screen ending_screen("GAME OVER", "Lloyd was mistakenly arrested.", "Visit the detective agency, and read the detective's mind when describing the man with the white streak.")
 
 label branch_a_3_4_graves:
@@ -514,6 +530,7 @@ label branch_a_3_4_graves:
     lloyd_narrating neutral "I finish my meal and then make my way back to his office building.[wait_1] I’m closing in on the man in black."
     lloyd_narrating neutral "I just need a little more time and information."
     scene detective_office with slow_dissolve
+    $ play_music("graves")
     $ swap_sprites("graves_smiling")
     lloyd_narrating neutral "Graves is as jovial as ever."
     lloyd_narrating neutral "Is this all a game to him?[wait_1] Or does he just need to stay positive so as to forget some of the horrors he no doubt sees in his line of work?"
@@ -632,6 +649,7 @@ label branch_a_3_4_graves_rewind:
     lloyd_narrating neutral "I return to my apartment and think about tomorrow.[wait_1] I’ve learned a little about Jack, but it’s not enough."
     lloyd_narrating neutral "Graves had better come through tomorrow."
     scene black_bg with slow_dissolve
+    $ renpy.music.stop()
     mental_jack "{size=-8}(Dammit...[wait_05]I’m too weak.){/size}"
     mental_jack "{size=-8}(I thought I could build up my strength more...[wait_05]but I can’t.[wait_1] It’s all over.){/size}"
     mental_jack "{size=-8}(At least I had a bit of fun the other night...){/size}"
@@ -639,12 +657,14 @@ label branch_a_3_4_graves_rewind:
     jump branch_a_4_0
 
 label branch_a_4_0:
+    $ renpy.music.stop()
     hide screen calendar
     $ clear_upgrades(4)
     $ branch = "a"
     call screen upgrades_screen(4) with quick_dissolve
     $ day = 4
     call screen chapter_breaks("FRIDAY", "Lloyd has found out who the man with the white streak, Jack Usbourne, is, but knows little more than that. He’s going to research Jack further today.\n\nHe has no backup plan for if this plan fails.")
+    $ play_music("ambient_1")
     scene apartment_day with slow_dissolve
     lloyd_thinking thinking "Jack Usbourne.[wait_1] The man with the white streak."
     lloyd_thinking thinking "Graves said that there was nothing particularly remarkable about him...[wait_05]was his death random?"
@@ -656,6 +676,7 @@ label branch_a_4_0:
 
 label branch_a_b_4_4:
     scene black_bg with slow_dissolve
+    $ play_music("ambient_1")
     if (branch == "a"):
         lloyd_narrating neutral "It’s been a long day and I’m feeling tired as I make my way back home."
         lloyd_narrating neutral "I may not have made any significant progress but the discussion with Graves has helped motivate me to continue."
@@ -690,6 +711,7 @@ label branch_a_b_4_4:
     
     $ current_thought_block = "mind_read_docherty"
     $ swap_sprites("docherty_neutral")
+    $ play_music("tense_2")
     $ current_thought = "docherty_thought_01"
     show screen psychic_powers
     man_in_black "I aim to make this painless."
@@ -699,6 +721,7 @@ label branch_a_b_4_4:
     $ play_sound("gunshot.mp3", transition=white_flash)
     scene cg6_0 with slow_dissolve
     $ unlock_cg(5, 0)
+    $ play_music("neutral_2")
     
     if (branch == "a"):
         $ add_boolean("a_end_complete")

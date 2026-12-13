@@ -6,6 +6,7 @@ label branch_f_4_4:
     lloyd_ws_narrating neutral "I open up my eyes and find myself in a strange place."
     scene killian_house_exterior with slow_dissolve
     show jack_smug at semi_trans, center with slow_dissolve
+    $ play_music("neutral_2")
     $ current_thought_block = "mind_read_jack"
     $ current_thought = "jack_thought_01"
     show screen psychic_powers
@@ -62,6 +63,7 @@ label branch_f_4_4:
     if (check_boolean("ending_g_unlocked")):
         jump branch_g_4_4
     $ swap_sprites("killian_smiling")
+    $ play_music("killian")
     $ current_thought_block = "mind_read_killian"
     $ current_thought = "killian_thought_02"
     $ rewind_point = "branch_f_4_4_rewind"
@@ -214,6 +216,7 @@ label branch_f_4_4:
     lloyd_ws_narrating worried "Killian reaches for the gun and has it in his hand before I can do anything."
     hide killian_cold
     scene cg14_0 with slow_dissolve
+    $ play_music("tense_2")
     $ unlock_cg(13, 0)
     killian "You really shouldn’t look so surprised, Lloyd.[wait_1] You were practically screaming your thoughts at me."
     killian "You should learn how to ward your mind.[wait_1] Or, rather, if you weren’t about to die, you should."
@@ -290,6 +293,7 @@ label branch_f_defeat_killian:
     hide ring7
     hide yellow_bg with quick_dissolve
     $ swap_sprites("killian_despairing")
+    $ play_music("lloyd")
     $ current_thought = "killian_thought_04"
     killian "..."
     lloyd_ws neutral "...Killian?"
@@ -315,6 +319,7 @@ label branch_f_ending:
     scene black_bg with slow_dissolve
     scene bar with slow_dissolve
     $ swap_sprites("barbara_smiling")
+    $ play_music("neutral_1")
     $ current_thought_block = "mind_read_barbara"
     $ current_thought = "barbara_thought_311"
     $ rewind_point = "branch_f_4_4_female_rewind"
@@ -341,6 +346,7 @@ label branch_f_ending:
     scene black_bg with slow_dissolve
     scene library_day with slow_dissolve
     $ swap_sprites("cat_neutral")
+    $ play_music("cat")
     $ current_thought_block = "mind_read_cat"
     $ current_thought = "cat_thought_216"
     show screen psychic_powers
@@ -365,6 +371,7 @@ label branch_f_ending:
     scene black_bg with slow_dissolve
     scene office_interview_room with slow_dissolve
     $ swap_sprites("eddie_unimpressed")
+    $ play_music("eddie")
     $ current_thought_block = "mind_read_eddie"
     $ current_thought = "eddie_thought_254"
     $ rewind_point = "branch_f_4_4_male_rewind"
@@ -394,6 +401,7 @@ label branch_f_ending:
     scene black_bg with slow_dissolve
     scene detective_office with slow_dissolve
     $ swap_sprites("graves_smiling")
+    $ play_music("graves")
     $ current_thought_block = "mind_read_graves"
     $ current_thought = "graves_thought_288"
     show screen psychic_powers
@@ -429,6 +437,7 @@ label branch_f_ending:
     scene black_bg with slow_dissolve
     scene killian_house_interior with slow_dissolve
     $ swap_sprites("killian_smiling")
+    $ play_music("lloyd")
     $ current_thought_block = "mind_read_killian"
     $ current_thought = "killian_thought_08"
     show screen psychic_powers
@@ -452,6 +461,7 @@ label branch_f_4_4_male_rewind:
 
 label branch_g_4_4:
     $ swap_sprites("killian_smiling")
+    $ play_music("killian")
     $ current_thought_block = "mind_read_killian"
     $ current_thought = "killian_thought_09"
     show screen psychic_powers
@@ -466,6 +476,7 @@ label branch_g_4_4:
     lloyd_ws_narrating neutral "I follow Killian inside."
     scene black_bg with slow_dissolve
     lloyd_ws_narrating neutral "What I find next is a complete surprise."
+    $ play_music("g_end")
     scene cg15_0 with slow_dissolve
     $ unlock_cg(14, 0)
     unknown "SURPRISE!" (name="Everyone")

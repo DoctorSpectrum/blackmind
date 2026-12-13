@@ -39,7 +39,23 @@ init python:
             renpy.music.play("audio/music/bitter_memories.mp3", loop=True)
         elif (song_title == "tense_2"):
             renpy.music.play("audio/music/beware_murderer.mp3", loop=True)
-        
+
+        #placeholders
+        elif (song_title == "cat"):
+            renpy.music.play("audio/music/cat_placeholder.mp3", loop=True)
+        elif (song_title == "eddie"):
+            renpy.music.play("audio/music/eddie_placeholder.mp3", loop=True)
+        elif (song_title == "graves"):
+            renpy.music.play("audio/music/graves_placeholder.mp3", loop=True)
+        elif (song_title == "sergei"):
+            renpy.music.play("audio/music/sergei_placeholder.mp3", loop=True)
+        elif (song_title == "killian"):
+            renpy.music.play("audio/music/killian_placeholder.mp3", loop=True)
+        elif (song_title == "lloyd"):
+            renpy.music.play("audio/music/lloyd_placeholder.mp3", loop=True)
+        elif (song_title == "g_end"):
+            renpy.music.play("audio/music/g_end.mp3", loop=True)
+
         unlock_music(song_title)
 
     def play_sound(effect_name, loop=False, volume=1.0, from_time="", pause=None, transition=None):

@@ -33,6 +33,7 @@ label branch_e_3_4:
     lloyd_narrating neutral "The gun drops from Docherty’s hands.[wait_1] He falls to the ground."
     hide docherty_neutral
     $ swap_sprites("eddie_arrogant")
+    $ play_music("eddie")
     $ current_thought = "eddie_thought_233"
     $ rewind_point = "branch_d_3_4_eddie_docherty_rewind"
     show screen psychic_powers
@@ -87,6 +88,7 @@ label branch_e_3_4:
     hide eddie_angry with quick_dissolve
     hide screen psychic_powers
     scene black_bg with slow_dissolve
+    $ renpy.music.stop()
     mental_jack "{size=-8}(Fucking Killian?![wait_1] He was responsible?!){/size}"
     mental_jack "{size=-8}(That bastard...[wait_05]I...[wait_05]I thought that I was too weak, but –[wait_05] no...[wait_05]I can’t just let myself fade away.){/size}"
     mental_jack "({size=-8}I{/size} – I won’t! He won’t get away with this!)"
@@ -94,12 +96,14 @@ label branch_e_3_4:
     jump branch_e_4_0
 
 label branch_e_4_0:
+    $ renpy.music.stop()
     hide screen calendar
     $ branch = "e"
     $ clear_upgrades(4)
     call screen upgrades_screen(4) with quick_dissolve
     $ day = 4
     call screen chapter_breaks("FRIDAY", "Lloyd went to bed determined to find out who Killian Morgensen is.\n\nThe next day, it isn’t Lloyd who wakes up in his body.")
+    $ play_music("ambient_1")
     scene cg12_0 with slow_dissolve
     $ unlock_cg(11, 0)
     jack_possessing_thinking smug "I’m pretty damn good." (name="???")
@@ -122,6 +126,7 @@ label branch_e_4_0:
 
 label branch_e_4_4:
     $ scene_setup(0, "Friday", True, 4, 4, True, True)
+    $ play_music("ambient_1")
     scene black_bg with slow_dissolve
     jack_possessing_thinking smug "I’d call that a pretty successful first day."
     jack_possessing_thinking smug "Pretty safe to say that I do a pretty seamless impersonation of Lloyd;[wait_05] nobody guessed that I wasn’t really him.[wait_1] I guess I’m just that good."
@@ -141,6 +146,7 @@ label branch_e_4_4:
 label branch_e_4_4_killian:
     # SFX - doorbell
     $ swap_sprites("killian_smiling")
+    $ play_music("killian")
     $ current_thought_block = "mind_read_killian"
     $ current_thought = "killian_thought_01"
     show screen psychic_powers
@@ -202,7 +208,9 @@ label branch_e_4_killian_dead:
 
 label branch_e_4_4_end:
     scene black_bg
+    $ renpy.music.stop()
     call screen chapter_breaks("LATER", "Jack has a new lease on life and new opportunities. He has a fresh new start that few are ever given.\n\nNobody actually believes that he’s going to use it wisely though, right?")
+    $ play_music("neutral_1")
     scene bar with slow_dissolve
     $ current_thought_block = "mind_read_barbara"
     $ swap_sprites("barbara_smiling")
@@ -219,6 +227,7 @@ label branch_e_4_4_end:
     hide screen psychic_powers
     scene black_bg
     $ add_boolean("e_end_complete")
+    $ play_music("neutral_2")
     call screen ending_screen("ENDING E", "Jack got away with it.", "Find the thoughts related to how people feel about Lloyd while playing as Jack. Enough of them will make him rethink his plan.")
 
 label branch_e_4_4_rewind:

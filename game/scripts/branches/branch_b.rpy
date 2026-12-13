@@ -10,6 +10,7 @@ label branch_b_3_4:
     lloyd_narrating neutral "The journey is becoming familiar enough that I can recognise the order of stations that we’ll stop at and how long it will take to reach my destination."
     lloyd_narrating neutral "I cut through several alleys on the way to Barbara’s, the shortcuts making themselves more known to me as I visit more and more often."
     scene bar with slow_dissolve
+    $ play_music("neutral_1")
     lloyd_narrating neutral "As we get further into the week Icarus is getting busier and busier."
     lloyd_narrating neutral "The sounds of laughter and exclamations surround me as I make my way up to the bar."
     lloyd_narrating neutral "I wish that there was an unintrusive way to take some photos of the crowd and capture this atmosphere.[wait_1] It feels warm and inviting, the complete opposite of when I visited two days ago."
@@ -162,18 +163,21 @@ label branch_b_3_4_rewind:
     lloyd_thinking thinking "If she can’t then I’ll have to trust in my other contacts."
     lloyd_narrating neutral "It’s a problem to be solved tomorrow.[wait_1] For now there is only the quiet embrace of sleep."
     scene black_bg with slow_dissolve
+    $ renpy.music.stop()
     mental_jack "{size=-8}(Dammit...[wait_05]I’m too weak.){/size}"
     mental_jack "{size=-8}(I thought I could build up my strength more...[wait_05]but I can’t.[wait_1] It’s all over.){/size}"
     mental_jack "{size=-8}(At least I had a bit of fun the other night...){/size}"
     $ add_boolean("b_3_4_complete")
 
 label branch_b_4_0:
+    $ renpy.music.stop()
     hide screen calendar
     $ branch = "b"
     $ clear_upgrades(4)
     call screen upgrades_screen(4) with quick_dissolve
     $ day = 4
     call screen chapter_breaks("FRIDAY", "Lloyd is trying to find others with psychic abilities. He knows that the man in black is killing them and is determined to warn them.\n\nHe hasn’t considered the obvious yet.")
+    $ play_music("ambient_1")
     scene apartment_day with slow_dissolve
     lloyd_thinking thinking "I may not have discovered anything about the man in black, but I was able to find out a little about the man with the white streak."
     lloyd_thinking thinking "He had psychic powers and was killed because of them, but managed to transfer them to me before dying."

@@ -19,7 +19,10 @@ label mind_read_effects:
         if (max_mind_reads() is not None):
             $ minds_read += 1
     
-    $ play_sound("mind_read.mp3", volume=0.5)
+    if (branch == None or (branch == "e" and day == 4)):
+        $ play_sound("mind_read.mp3", volume=0.5)
+    else:
+        $ play_sound("camera_shutter.mp3", volume=1.0)
     show screen psychic_read
     $ show_history()
     jump expression current_thought_block
@@ -41,7 +44,11 @@ label mind_wipe_pause:
         $ rewound_mind = True
         if (max_rewinds() is not None):
             $ minds_rewound += 1
-        $ play_sound("mind_rewind.mp3")
+
+        if (branch == None or (branch == "e" and day == 4)):
+            $ play_sound("mind_rewind.mp3")
+        else:
+            $ play_sound("camera_flash.mp3", volume=1.0)
         $ narrator.add_history(kind="adv", who=None, what=_("__breakpoint__"))
         
         show screen psychic_wipe

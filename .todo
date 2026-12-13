@@ -3,8 +3,6 @@ BLACKMIND TODO
         - Delivery Date: 31/12/2027
         - Deliverables:
             // Sunday
-            - Add in placeholder music
-                - Add in functionality so you can choose what song is currently playing, then load in stuff from 428/Ghost Trick/AI: The Somnium Files/Gunpoint, and ask people to let me know which ones they think work
             - Smol tasks:
                 - Clear the thoughts_read array when we jump back to location selection
                 - Flag to stop psychic effects occurring when we use them (for use during CGs)

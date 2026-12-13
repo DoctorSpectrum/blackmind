@@ -11,6 +11,7 @@ label branch_c_1_4:
     lloyd_narrating neutral "If I did do something that affected him negatively did he keep it to himself?"
     lloyd_narrating neutral "Or does he think that I’m to blame for someone else’s mistake?"
     scene office_interview_room with slow_dissolve
+    $ play_music("eddie")
     lloyd_narrating neutral "Once I reach the newspaper building I ask whether Eddie is still in.[wait_1] I’m told that he’s waiting for me and am brought back to the same room from earlier today."
     lloyd_narrating neutral "I don’t have to wait long before he joins me."
     $ rewind_point = "branch_c_1_4_rewind"
@@ -157,17 +158,20 @@ label branch_c_1_4_rewind:
     lloyd_thinking thinking "If he’s alive I can warn him that he might be in danger, and if he’s dead then I know that I’m seeing the past."
     lloyd_narrating neutral "My migraine continues to hammer its way into my skull, but I eventually drift off to a dreamless sleep."
     scene black_bg with slow_dissolve
+    $ renpy.music.stop()
     mental_jack "Dammit...[wait_05]the migraine is too much...[wait_05]I can’t do it tonight."
     mental_jack "I’ll have to try again another time."
     $ add_boolean("c_1_4_complete")
 
 label branch_c_2_0:
+    $ renpy.music.stop()
     hide screen calendar
     $ branch = "c"
     $ day = 2
     $ clear_upgrades(2)
     call screen upgrades_screen(2) with quick_dissolve
     call screen chapter_breaks("WEDNESDAY", "Allan Docherty, the man in black, is dead.\n\nThere shouldn’t be any more murders now. Everything should be fine from here.")
+    $ play_music("ambient_1")
     scene apartment_day with slow_dissolve
     lloyd_narrating neutral "I wake up the next day with my head feeling somewhat better and a better sense of what to do."
     lloyd_narrating neutral "Although Docherty is dead I saw a vision of him committing a murder.[wait_1] I was able to see a little more of the victim, but not enough to easily identify him."
@@ -179,6 +183,7 @@ label branch_c_2_0:
 
 label branch_c_2_4:
     $ scene_setup(0, "Wednesday", True, 4, 4, True, True)
+    $ play_music("ambient_1")
     scene black_bg with slow_dissolve
     lloyd_narrating neutral "The second day of my hunt for the serial killer has come to a close.[wait_1] I still don’t know whether what I’m doing even matters."
     lloyd_narrating neutral "Docherty is already dead, and the visions I’ve seen seem irrelevant."
@@ -232,6 +237,7 @@ label branch_c_2_4_pre_venue:
         jump branch_c_2_4_graves
 
 label branch_c_2_4_cat:
+    $ play_music("cat")
     scene library_night with slow_dissolve
     lloyd_narrating neutral "Fortunately for me, the library is still open despite the hour."
     lloyd_narrating neutral "I wander around for a few minutes, trying to find Cat.[wait_1] I assumed that she would be here, but now that I’m here it occurs to me that her shift may have ended earlier."
@@ -253,6 +259,7 @@ label branch_c_2_4_cat:
     jump branch_c_2_4_venue
 
 label branch_c_2_4_eddie:
+    $ play_music("eddie")
     scene office_interview_room with slow_dissolve
     lloyd_narrating neutral "I’m slightly surprised when I’m told that Eddie is still present at the newspaper."
     lloyd_narrating neutral "I’m directed to the same interview room as before and asked to wait until he arrives."
@@ -297,6 +304,7 @@ label branch_c_2_4_eddie_rewind:
     jump branch_c_2_4_venue
 
 label branch_c_2_4_graves:
+    $ play_music("graves")
     scene detective_office with slow_dissolve
     lloyd_narrating neutral "I’m incredibly relieved when Graves responds to the intercom and unlocks the door for me.[wait_1] I don’t know what I would have done if he hadn’t been in."
     $ rewind_point = "branch_c_2_4_graves_rewind"
@@ -339,7 +347,9 @@ label branch_c_2_4_graves_rewind:
     jump branch_c_2_4_venue
 
 label branch_c_2_4_venue:
+    $ renpy.music.stop()
     call screen chapter_breaks("LATER", "At 9:11 PM, Lloyd reaches the venue hosting Sergei’s show.\n\nSomebody else reached it at 8:32 PM.")
+    $ play_music("tense_1")
     scene venue_exterior with slow_dissolve
     show blue_pulse
     show red_alt_pulse
@@ -433,12 +443,14 @@ label branch_c_2_4_cat_venue:
         $ update_timeline_node("graves", "c", 0, 3)
 
 label branch_c_3_0:
+    $ renpy.music.stop()
     hide screen calendar
     $ branch = "c"
     $ day = 3
     $ clear_upgrades(3)
     call screen upgrades_screen(3) with quick_dissolve
     call screen chapter_breaks("THURSDAY", "Despite his best efforts, Lloyd was unable to save Sergei Maskelyne from being killed. His psychic powers haven’t shown him any further visions.\n\nHe has no warning of what’s coming.")
+    $ play_music("ambient_1")
     scene apartment_day with slow_dissolve
     lloyd_thinking thinking "I wasn’t able to save Sergei.[wait_1] If I’d found where he was sooner then I could have warned him about the killer."
     lloyd_thinking thinking "But I was too late.[wait_1] Once again I failed to save someone, and their blood is on my hands."
@@ -454,6 +466,7 @@ label branch_c_3_0:
 
 label branch_c_3_4:
     $ scene_setup(0, "Thursday", True, 4, 4, True, True)
+    $ play_music("ambient_1")
     scene restaurant_night with slow_dissolve
     lloyd_narrating neutral "Once again I head to my favourite restaurant for a meal.[wait_1] I wouldn’t normally eat out this much but I want to keep things moving."
     lloyd_narrating neutral "There’s not enough time in the day to talk to everybody that I want to.[wait_1] For now though, I need to slow down and take a break."
@@ -517,6 +530,7 @@ label branch_c_3_4_game_over:
     lloyd_narrating neutral "If I hadn’t gone to Sergei’s venue, I wouldn’t have been locked up for questioning."
     lloyd_narrating neutral "And while I doubt that I’ll end up with strong charges, for now my role in the investigation is done."
     $ add_boolean("c_3_4_game_over_complete")
+    $ play_music("neutral_2")
     call screen ending_screen("GAME OVER", "Lloyd's investigation ended with him being arrested.", "Visit the library during the day. Read the librarian's mind when Lloyd asks about Sergei directly.")
 
 label branch_c_3_4_cat:
@@ -531,6 +545,7 @@ label branch_c_3_4_cat:
     lloyd_narrating neutral "I photograph some trees as I go, silhouetting them against the moon."
     lloyd_narrating neutral "I wonder what information Cat will give me, and how she acquired it."
     scene library_night with slow_dissolve
+    $ play_music("cat")
     $ swap_sprites("cat_neutral")
     lloyd_narrating neutral "Cat is standing off to the side with her back to the wall, every bit a living shadow."
     lloyd_narrating neutral "She doesn’t acknowledge my presence in any way as I approach."
@@ -575,6 +590,7 @@ label branch_c_3_4_cat_rewind:
     lloyd_narrating neutral "The only way that I’ll find out is by seeing what’s on the USB.[wait_1] I exit the library and return to my apartment."
     scene black_bg with slow_dissolve
     scene apartment_night with slow_dissolve
+    $ play_music("lloyd")
     lloyd_narrating neutral "I’ve turned on my computer and connected the USB drive."
     lloyd_narrating neutral "Normally my computer is primarily used for editing my photographs and reading my emails."
     lloyd_narrating neutral "It’s more than up to the task of reading a simple PDF, though."
@@ -643,6 +659,7 @@ label lloyd_pdf_interjection_3:
     lloyd_narrating neutral "With no other information that I can retrieve from the notes I turn off my laptop and go to bed."
     lloyd_narrating neutral "It’s getting late and I want to catch up on my rest."
     scene black_bg with slow_dissolve
+    $ renpy.music.stop()
     mental_jack "{size=-8}(Dammit...[wait_05]I’m too weak.){/size}"
     mental_jack "{size=-8}(I thought I could build up my strength more...[wait_05]but I can’t.[wait_1] It’s all over.){/size}"
     mental_jack "{size=-8}(I didn’t even get to have any fun the other night...){/size}"
@@ -651,12 +668,14 @@ label lloyd_pdf_interjection_3:
     jump branch_c_4_0
 
 label branch_c_4_0:
+    $ renpy.music.stop()
     hide screen calendar
     $ clear_upgrades(4)
     $ branch = "c"
     call screen upgrades_screen(4) with quick_dissolve
     $ day = 4
     call screen chapter_breaks("FRIDAY", "The killer is targeting psychics because he wants their powers for himself.\n\nThat’s what Lloyd believes. He wouldn’t be wrong about something like that.")
+    $ play_music("ambient_1")
     scene apartment_day with slow_dissolve
     lloyd_narrating neutral "I wake up the next day feeling more confident than I have since this business began."
     lloyd_narrating neutral "I’ve discovered the killer’s motive, answered the mystery of why I got psychic powers, and will acquire further information about psychic abilities by the end of the night."
@@ -669,11 +688,13 @@ label branch_c_4_0:
 
 label branch_c_4_4:
     scene black_bg with slow_dissolve
+    $ play_music("ambient_1")
     lloyd_narrating neutral "The journey back home is uneventful.[wait_1] My mind is mostly still thinking about Cat and everything that just happened."
     lloyd_thinking thinking "I managed to get the remaining files from her, and she seems stable enough now."
     lloyd_thinking thinking "Will she stay that way, though?[wait_1] Or will she try something drastic in the future?"
     lloyd_narrating neutral "There’s no way to know for sure.[wait_1] For now I’m more interested in the prize that Cat gave me."
     scene apartment_night with slow_dissolve
+    $ play_music("lloyd")
     lloyd_narrating neutral "By the time I walk through the door it’s a little after ten PM."
     lloyd_narrating neutral "I turn on my computer once more and connect the second USB drive.[wait_1] I’ve been anticipating this all day."
     lloyd_narrating neutral "The first part of Sergei’s notes gave me insight into the killer’s motives and answered questions of my own.[wait_1] What will the second part give me?"
@@ -710,6 +731,7 @@ label lloyd_pdf_interjection_5:
     lloyd_thinking thinking "If the killer is hoping to gain psychic abilities, then why did he leave the man with the white streak for dead?[wait_1] Why not stick around and wait for him to die?"
     lloyd_narrating neutral "It’s possible that he was wary about being caught by the authorities, but if that were the case he could have used a quieter weapon –[wait_05] a knife, for instance."
     lloyd_narrating neutral "Using a gun on your target is asking for trouble if you can’t be certain whether they have the abilities you’re looking for.[wait_1] And then I realise that I’ve had it all backwards."
+    $ play_music("tense_2")
     lloyd_thinking scared "The killer isn’t trying to gain psychic abilities –[wait_05] the killer already has psychic abilities!"
     lloyd_thinking scared "He’s using a gun to guarantee that his targets die –[wait_05] because he wants to increase his own powers!"
     lloyd_narrating scared "In realising these facts I realise something else.[wait_1] Something that leads me to a chilling conclusion."
@@ -729,4 +751,5 @@ label lloyd_pdf_interjection_5:
     $ update_timeline_booleans("c", 4, 4, ["lloyd_pdf_interjection_4"])
     
     $ add_boolean("c_end_complete")
+    $ play_music("neutral_2")
     call screen ending_screen("ENDING C", "Lloyd fled the city out of fear.", "On Day 2, visit the bar. Read the bartender's mind when she describes her tasks, and find the task she doesn't like. Then visit her in the evening.")
