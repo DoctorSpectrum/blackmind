@@ -2532,9 +2532,7 @@ screen mobile_articles():
                                         ]
                             text _("")
                     vbar value YScrollValue("article_viewport"):
-                        top_bar Solid("#000")
-                        thumb Solid("#F2EE29")
-                        bottom_bar Solid("#000")
+                        style "yellow_black_scrollbar"
         
             frame:
                 background Solid("#3b3b3b7b")
@@ -2585,6 +2583,11 @@ style article_text:
 style article_timestamp:
     color "#3B3B3B"
     size 20
+
+style yellow_black_scrollbar is vscrollbar:
+    top_bar Solid("#000")
+    thumb Solid("#F2EE29")
+    bottom_bar Solid("#000")
 
 screen pdf_block():
     frame:
@@ -2856,9 +2859,7 @@ screen read_pdf(full_file=False):
                         ysize 10
         
             vbar value YScrollValue("pdf_viewport"):
-                top_bar Solid ("#000")
-                thumb Solid ("#F2EE29")
-                bottom_bar Solid("#000")
+                style "yellow_black_scrollbar"
         
         if (renpy.get_screen("say")):
             frame:
@@ -3239,6 +3240,9 @@ screen sound_room():
                                 if preferences.get_mute("music"):
                                     bottom_bar Frame("gui/slider/vertical_insensitive_bar.png", gui.vslider_borders, tile=gui.slider_tile)
                                     top_bar "#D5D5D5"
+                                else:
+                                    bottom_bar "gui/bar/bottom_smol.png"
+                                    hover_bottom_bar "gui/bar/bottom_smol_hover.png"
 
                             text _("Volume"):
                                 color ("#000" if not preferences.get_mute("music") else "#707070")

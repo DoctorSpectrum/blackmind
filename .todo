@@ -4,9 +4,6 @@ BLACKMIND TODO
         - Deliverables:
             // Sunday
             - Smol tasks:
-                - Try making a selected radio option black instead of dark yellow
-                - Set vbar default to be yellow on black
-                - Fix up sprites to not have transparent spots
                 - Add in no-rewind points (talking to Docherty, Sergei, Killian, possessed Eddie)
                 - Add in a modal with multiple slides, Fortune's Weave style, for the info at the start if nothing else
                     - Add in a slide explaining that we've unlocked the flow chart
